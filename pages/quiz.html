@@ -7,6 +7,77 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 28px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e6e8ec;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 48px;
+      width: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-link {
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .topbar-link:hover {
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    .topbar-link.is-active {
+      background-color: #7b61ff;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .topbar-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background-color: #fff3c4;
+      color: #1f2937;
+      border: 1.5px solid #1f2937;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .quiz-option {
       display: block;
       width: 100%;
@@ -127,7 +198,7 @@
 <link rel="stylesheet" href="../css/learning.css">
 </head>
 <body>
-  <nav class="navbar">
+  <header class="topbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
@@ -137,20 +208,20 @@
         class="brand-logo-img"
       />
     </a>
-    <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="basics.html">Basics</a></li>
-      <li><a href="colour.html">Colour</a></li>
-      <li><a href="typography.html">Typography</a></li>
-      <li><a href="layout.html">Layout</a></li>
-      <li><a href="lab.html">Lab</a></li>
-      <li><a href="quiz.html" class="active">Quiz</a></li>
-    <li><a href="dashboard.html">My Learning</a></li></ul>
-    <div class="nav-progress-pill">
-      <span>⭐</span>
+    <nav class="topbar-nav" aria-label="Primary Navigation">
+      <a href="../index.html" class="topbar-link">Home</a>
+      <a href="basics.html" class="topbar-link">Basics</a>
+      <a href="colour.html" class="topbar-link">Colour</a>
+      <a href="typography.html" class="topbar-link">Typography</a>
+      <a href="layout.html" class="topbar-link">Layout</a>
+      <a href="lab.html" class="topbar-link">Lab</a>
+      <a href="quiz.html" class="topbar-link is-active" aria-current="page">Quiz &amp; Comments</a>
+    </nav>
+    <div class="topbar-progress-pill" id="globalProgressPill" aria-live="polite">
+      <span aria-hidden="true">⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
-  </nav>
+  </header>
 
   <main class="container">
     <!-- Quiz Section -->
