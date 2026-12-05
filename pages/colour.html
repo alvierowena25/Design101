@@ -35,6 +35,34 @@
       font-size: 0.85rem;
       text-align: center;
     }
+    .swatch-card { font: inherit; color: inherit; width: 100%; text-align: center; }
+    .swatch-card:focus-visible { outline: 3px solid var(--purple-accent); outline-offset: 3px; }
+    .cw-layout { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 2rem; align-items: center; margin: 1.25rem 0; }
+    .cw-wheel svg { width: 100%; height: auto; display: block; }
+    .cw-slice { cursor: pointer; stroke: #fff; stroke-width: 3; transition: transform .2s var(--bounce); transform-box: fill-box; transform-origin: center; }
+    .cw-slice:hover, .cw-slice:focus-visible { transform: scale(1.05); outline: none; stroke: var(--text-dark); }
+    .cw-slice.on { stroke: var(--text-dark); stroke-width: 4; }
+    .cw-detail { background: #fff; border: 2px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem; }
+    .cw-chip { display: block; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--border-dark); margin-bottom: .75rem; }
+    .cw-detail h3 { font-size: 1.5rem; margin-bottom: .25rem; }
+    .cw-detail p { margin: .35rem 0; }
+    .cc-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+    .cc-row label { font-weight: 700; display: inline-flex; align-items: center; gap: .5rem; }
+    .cc-row input[type=color] { width: 52px; height: 40px; padding: 2px; border: 2px solid var(--border-dark); border-radius: 10px; background: #fff; cursor: pointer; }
+    .cc-sample { padding: 1.5rem; border-radius: var(--radius-md); border: 2px solid var(--border-dark); font-size: 1.25rem; font-weight: 600; }
+    .cc-ratio { font: 700 2rem 'Fredoka', sans-serif; margin: .75rem 0 .25rem; }
+    .cc-results { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .cc-results li { padding: .35rem .9rem; border-radius: 999px; border: 2px solid var(--border-dark); font-weight: 700; font-size: .9rem; }
+    .cc-results li.pass { background: var(--mint-bg); }
+    .cc-results li.fail { background: #FFD6D6; }
+    @media (max-width: 768px) { .cw-layout { grid-template-columns: 1fr; } }
+    .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; margin: 1.25rem 0 0; }
+    .extra-card { padding: 1.1rem 1.2rem; border: 2px solid var(--border-dark); border-radius: var(--radius-md); background: var(--lavender-bg); box-shadow: 0 3px 0 rgba(35,33,41,0.25); }
+    .extra-card h3 { font-size: 1.1rem; margin-bottom: .35rem; }
+    .extra-card p { font-size: .92rem; line-height: 1.55; }
+    .extra-card:nth-child(2) { background: var(--pink-bg); }
+    .extra-card:nth-child(3) { background: var(--blue-bg); }
+    .extra-card:nth-child(4) { background: var(--yellow-bg); }
     .media-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -95,6 +123,9 @@
     .design-table tr:last-child td { border-bottom: none; }
     @media (max-width: 768px) { .swatch-grid, .media-grid { grid-template-columns: 1fr; } }
   </style>
+<link rel="stylesheet" href="../css/lesson-player.css">
+<link rel="stylesheet" href="../css/pip-chat.css">
+<link rel="stylesheet" href="../css/learning.css">
 </head>
 <body>
   <nav class="navbar">
@@ -115,14 +146,34 @@
       <li><a href="layout.html">Layout</a></li>
       <li><a href="lab.html">Lab</a></li>
       <li><a href="quiz.html">Quiz</a></li>
-    </ul>
+    <li><a href="dashboard.html">My Learning</a></li></ul>
     <div class="nav-progress-pill">
       <span>⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
   </nav>
 
-  <main class="container">
+  <main class="container"><section class="learn-panel"><h2>Learning objectives</h2><p>Distinguish complementary, analogous and monochromatic palettes.</p></section>
+    <section class="workspace-panel" aria-labelledby="wheelTitle">
+      <h2 id="wheelTitle">The colour wheel</h2>
+      <p>Select any slice of the wheel to see its name, type and what it usually communicates.</p>
+      <div class="cw-layout">
+        <div id="wheelBox" class="cw-wheel"></div>
+        <div class="cw-detail" id="wheelDetail" aria-live="polite">
+          <span class="cw-chip" id="wdChip" style="background:#E63946"></span>
+          <h3 id="wdName">Red</h3>
+          <p id="wdType"><strong>Primary colour</strong> · #E63946</p>
+          <p id="wdMeaning">Energy, urgency and passion. Use it to draw the eye to one important thing.</p>
+        </div>
+      </div>
+      <div class="extra-grid">
+        <div class="extra-card"><h3>Hue, saturation, brightness</h3><p><strong>Hue</strong> is the colour itself (red, blue). <strong>Saturation</strong> is how pure it is: low looks grey, high looks vivid. <strong>Brightness</strong> is how light or dark it is.</p></div>
+        <div class="extra-card"><h3>Colour harmonies</h3><p><strong>Analogous</strong> colours sit side by side. <strong>Complementary</strong> colours sit opposite. <strong>Triadic</strong> uses three evenly spaced colours. <strong>Monochromatic</strong> varies one hue. <strong>Split-complementary</strong> pairs a colour with the two beside its opposite.</p></div>
+        <div class="extra-card"><h3>Warm and cool</h3><p>Reds, oranges and yellows feel warm and close. Blues, greens and violets feel cool and calm. Mix both so a design has energy and rest.</p></div>
+        <div class="extra-card"><h3>Colour psychology</h3><p>Colours carry associations: blue suggests trust, green growth, yellow optimism, red urgency. Meanings change between cultures, so test them with your audience.</p></div>
+      </div>
+    </section>
+
     <div class="workspace-panel reveal">
       <div class="section-header">
         <div>
@@ -137,13 +188,17 @@
       </p>
 
       <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
-        <label style="font-weight: 700;">Base Hue: <span id="hueVal">200</span>°</label>
+        <label style="font-weight: 700;" for="hueSlider">Base Hue: <span id="hueVal">200</span>°</label>
         <input type="range" id="hueSlider" min="0" max="360" value="200" style="flex: 1; min-width: 180px;" />
-        <select id="harmonySelect" class="btn" style="background: #FFF;">
+        <select id="harmonySelect" aria-label="Harmony type" class="btn" style="background: #FFF;">
           <option value="analogous">Analogous Harmony</option>
           <option value="complementary">Complementary Harmony</option>
           <option value="triadic">Triadic Harmony</option>
+          <option value="monochromatic">Monochromatic Harmony</option>
+          <option value="split">Split-complementary Harmony</option>
         </select>
+        <label style="font-weight: 700;" for="satSlider">Saturation: <span id="satVal">76</span>%</label>
+        <input type="range" id="satSlider" min="20" max="100" value="76" style="flex: 1; min-width: 160px;" />
         <button type="button" class="btn btn-yellow" id="randomPaletteBtn">🎲 Surprise Me</button>
       </div>
 
@@ -155,11 +210,25 @@
       </div>
     </div>
 
-    <section class="workspace-panel reveal">
+
+    <section class="workspace-panel" aria-labelledby="contrastTitle">
+      <h2 id="contrastTitle">Contrast checker</h2>
+      <p>Readable text needs enough contrast with its background. WCAG asks for at least 4.5:1 for normal text.</p>
+      <div class="cc-row">
+        <label>Text colour <input type="color" id="ccFg" value="#232129" /></label>
+        <label>Background <input type="color" id="ccBg" value="#FFFFFF" /></label>
+        <button type="button" class="btn btn-yellow" id="ccSwap">⇄ Swap</button>
+      </div>
+      <div class="cc-sample" id="ccSample">The quick brown fox jumps over the lazy dog.</div>
+      <p class="cc-ratio"><span id="ccRatio">0</span>:1</p>
+      <ul class="cc-results" id="ccResults" aria-live="polite"></ul>
+    </section>
+    <section class="learn-panel"><h2>Lesson takeaway</h2><p>Choose a harmony intentionally and check foreground/background contrast.</p></section>
+<section class="workspace-panel reveal">
       <div class="section-header">
         <div>
           <span class="badge-status" style="background: var(--blue-bg);">Colour Media & Videos</span>
-          <h2 style="margin-top: 0.35rem;">🎨 Palette Reference & YouTube Video Table</h2>
+          <h2 style="margin-top: 0.35rem;">🎨 Palette Reference & Video Table</h2>
         </div>
       </div>
 
@@ -182,13 +251,7 @@
         <div class="media-card">
           <h3 id="colourVideoTitle">Choosing Colors with Color Harmonies & the Color Wheel</h3>
           <div class="media-frame">
-            <iframe
-              id="colourYtFrame"
-              src="https://www.youtube.com/embed/HjjIX1m_pGU"
-              title="Colour Theory YouTube Lesson"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <div id="colourYtFrame" class="lesson-player" data-video="HjjIX1m_pGU"></div>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
             Click a row below to switch the video lesson.
@@ -201,7 +264,7 @@
           <thead>
             <tr>
               <th>Compatible Page</th>
-              <th>YouTube Video</th>
+              <th>Lesson Video</th>
               <th>Colour Concept</th>
               <th>Action</th>
             </tr>
@@ -211,7 +274,7 @@
               <td><span class="badge-status" style="background: var(--blue-bg);">colour.html</span></td>
               <td><strong>Choosing Colors with Color Harmonies & the Color Wheel</strong></td>
               <td>Color wheel & harmony rules</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https://www.youtube.com/embed/HjjIX1m_pGU', 'Choosing Colors with Color Harmonies & the Color Wheel')">▶ Play</button></td>
+              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https://youtu.be/YeI6Wqn4I78?si=ldblYkTbnAz6ZKd3', 'Choosing Colors with Color Harmonies & the Color Wheel')">▶ Play</button></td>
             </tr>
             <tr>
               <td><span class="badge-status" style="background: var(--pink-bg);">basics.html</span></td>
@@ -235,10 +298,13 @@
   <script src="../js/colour.js"></script>
   <script>
     function setColourVideo(embedUrl, title) {
-      document.getElementById('colourYtFrame').src = embedUrl;
+      LessonVideo.show(document.getElementById('colourYtFrame'), embedUrl, title);
       document.getElementById('colourVideoTitle').textContent = title;
       Design101.pipSay(`Playing "${title}"!`);
     }
   </script>
+<script src="../js/lesson-video.js"></script>
+<script src="../js/pip-chat.js"></script>
+<script src="../js/learning.js"></script>
 </body>
 </html>
