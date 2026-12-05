@@ -69,9 +69,24 @@ function triggerYeayPop() {
 }
 
 function updateHud() {
-  if ($('liveRightCount')) $('liveRightCount').textContent = rightCount;
-  if ($('liveWrongCount')) $('liveWrongCount').textContent = wrongCount;
-  if ($('liveStreakCount')) $('liveStreakCount').textContent = streak;
+  if ($('liveRightCount')) $('liveRightCount').textContent = String(rightCount);
+  if ($('liveWrongCount')) $('liveWrongCount').textContent = String(wrongCount);
+  if ($('liveStreakCount')) $('liveStreakCount').textContent = String(streak);
+}
+
+function syncFinalCounts(rightVal, wrongVal) {
+  const r = Number(rightVal) || 0;
+  const w = Number(wrongVal) || 0;
+
+  ['endTotalRight', 'totalRightSummary', 'rightCountEnd'].forEach((id) => {
+    const el = $(id);
+    if (el) el.textContent = String(r);
+  });
+
+  ['endTotalWrong', 'totalWrongSummary', 'wrongCountEnd'].forEach((id) => {
+    const el = $(id);
+    if (el) el.textContent = String(w);
+  });
 }
 
 function render() {
@@ -222,14 +237,14 @@ function finish() {
     Design101.saveState(state);
   }
 
-  if ($('finalScoreText')) $('finalScoreText').textContent = pct;
-  if ($('endTotalRight')) $('endTotalRight').textContent = computedRight;
-  if ($('endTotalWrong')) $('endTotalWrong').textContent = computedWrong;
+  if ($('finalScoreText')) $('finalScoreText').textContent = String(pct);
   if ($('accLabel')) $('accLabel').textContent = `${pct}%`;
   if ($('conLabel')) $('conLabel').textContent = `${Math.max(60, pct)}%`;
   if ($('scoreMessage')) {
     $('scoreMessage').textContent = `${computedRight} of ${totalQ} correct.`;
   }
+
+  syncFinalCounts(computedRight, computedWrong);
 
   if ($('endMemeRank') && $('endMemeLine')) {
     if (pct >= 85) {
@@ -259,10 +274,23 @@ function finish() {
   }
 
   setTimeout(() => {
+    syncFinalCounts(computedRight, computedWrong);
     if ($('accBar')) $('accBar').style.width = `${pct}%`;
     if ($('spdBar')) $('spdBar').style.width = '90%';
     if ($('conBar')) $('conBar').style.width = `${Math.max(60, pct)}%`;
   }, 150);
+
+  if (dash && !dash.dataset.tallyGuarded) {
+    dash.dataset.tallyGuarded = '1';
+    const observer = new MutationObserver(() => {
+      const rEl = $('endTotalRight');
+      const wEl = $('endTotalWrong');
+      if ((rEl && rEl.textContent !== String(computedRight)) || (wEl && wEl.textContent !== String(computedWrong))) {
+        syncFinalCounts(computedRight, computedWrong);
+      }
+    });
+    observer.observe(dash, { childList: true, subtree: true, characterData: true });
+  }
 
   window.Design101?.pipSay?.(`You got ${computedRight} right and ${computedWrong} wrong (${weightedScore}/100)!`);
   dash?.scrollIntoView({ block: 'start' });
