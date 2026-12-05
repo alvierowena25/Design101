@@ -6,7 +6,9 @@
   <title>Typography — Design101!</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/lesson-player.css" />
+  <link rel="stylesheet" href="../css/pip-chat.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     .media-grid {
       display: grid;
@@ -15,37 +17,68 @@
       margin-top: 0.75rem;
     }
     .media-card {
-      background: #FAF8F5;
+      background: linear-gradient(180deg, #fffdf8, #faf8f5);
       border: 2px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 1rem;
+      border-radius: 26px;
+      padding: 1.6rem 1rem 1rem;
       box-shadow: var(--shadow-tactile);
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
+      position: relative;
+    }
+    .media-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 92px;
+      height: 24px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(224, 109, 151, 0.55) 0 8px,
+        rgba(255, 241, 193, 0.75) 8px 16px
+      );
+      border-radius: 4px;
+      box-shadow: 0 2px 0 rgba(35, 33, 41, 0.12);
+    }
+    .media-card:nth-child(2)::before {
+      transform: translateX(-50%) rotate(3deg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(124, 93, 250, 0.4) 0 8px,
+        rgba(190, 225, 230, 0.8) 8px 16px
+      );
     }
     .media-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: 18px;
       border: 2px solid var(--border-dark);
       overflow: hidden;
       background: var(--lavender-bg);
     }
     .media-frame img,
-    .media-frame iframe {
+    .media-frame iframe,
+    .media-frame .lesson-player {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border: 0;
       display: block;
     }
+    .media-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     .table-wrap {
       overflow-x: auto;
       margin-top: 1rem;
       border: 2px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      background: #FFF;
+      border-radius: 22px;
+      background: #fff;
     }
     .design-table {
       width: 100%;
@@ -60,118 +93,605 @@
       vertical-align: middle;
     }
     .design-table th {
-      background: var(--lavender-bg);
+      background: linear-gradient(90deg, var(--pink-bg), var(--lavender-bg), var(--blue-bg));
       font-family: 'Fredoka', sans-serif;
       color: var(--text-dark);
       border-bottom: 2px solid var(--border-dark);
     }
-    .design-table tr:last-child td { border-bottom: none; }
-    @media (max-width: 768px) { .media-grid { grid-template-columns: 1fr; } }
+    .design-table tbody tr {
+      transition: background 0.2s;
+    }
+    .design-table tbody tr:hover {
+      background: #fff8fb;
+    }
+    .design-table tr:last-child td {
+      border-bottom: none;
+    }
 
-    /* ===== CUTE LAYER (hanya halaman ini) ===== */
-    .workspace-panel { position: relative; border-radius: 30px; border-width: 2.5px; padding: 2rem 1.75rem; box-shadow: 0 7px 0 rgba(35,33,41,.14), 0 24px 40px rgba(124,93,250,.10); background-image: radial-gradient(rgba(124,93,250,.07) 1.5px, transparent 1.5px); background-size: 22px 22px; }
-    .section-header h1, .section-header h2 { padding-bottom: .5rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%23E06D97' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom / 40px 8px; display: inline-block; }
-    .section-header .badge-status { font-family: 'Fredoka', sans-serif; letter-spacing: .02em; }
-    .section-header .badge-status::before { content: "✦ "; color: var(--pink-accent); }
-    .cute-emoji { display: inline-block; margin-right: .4rem; animation: cuteWiggle 3.2s ease-in-out infinite; transform-origin: 70% 80%; }
-    .cute-deco { position: absolute; pointer-events: none; user-select: none; animation: cuteFloat 5s ease-in-out infinite; }
-    .cute-deco.d1 { top: -16px; right: 28px; font-size: 1.8rem; }
-    .cute-deco.d2 { top: 62px; right: 12px; font-size: 1.1rem; animation-delay: -1.5s; }
-    .cute-deco.d3 { bottom: 14px; left: 16px; font-size: 1.3rem; animation-delay: -3s; opacity: .8; }
-    @keyframes cuteFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(8deg); } }
-    @keyframes cuteWiggle { 0%,90%,100% { transform: rotate(0); } 93% { transform: rotate(-12deg); } 96% { transform: rotate(10deg); } }
-    @media (prefers-reduced-motion: reduce) { .cute-deco, .cute-emoji { animation: none; } }
+    .badge-lavender { background: var(--lavender-bg); }
+    .badge-pink { background: var(--pink-bg); }
+    .badge-mint { background: var(--mint-bg); }
+    .lesson-heading { margin-top: 0.4rem; }
+    .section-sub-heading { margin-top: 0.35rem; }
+    .words-heading { margin-top: 1.75rem; }
+    .studio-intro { margin-bottom: 1.25rem; }
 
-    /* Panel objektif & kesimpulan */
-    .learn-panel.cute-goal, .learn-panel.cute-tip { position: relative; border-radius: 26px; border: 2.5px dashed rgba(35,33,41,.55); padding-left: 5.3rem; }
-    .learn-panel.cute-goal::before, .learn-panel.cute-tip::before { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; border: 2px solid var(--border-dark); box-shadow: 0 3px 0 var(--border-dark); }
-    .learn-panel.cute-goal { background: linear-gradient(135deg, #FFF3F8, #FFF8E3); }
-    .learn-panel.cute-goal::before { content: "🎯"; background: var(--pink-bg); }
-    .learn-panel.cute-tip { background: linear-gradient(135deg, #F1FBF3, #EEF9FB); }
-    .learn-panel.cute-tip::before { content: "💡"; background: var(--yellow-bg); }
-    @media (max-width: 560px) { .cute-goal, .cute-tip { padding-left: 1.5rem; padding-top: 4.2rem; } .learn-panel.cute-goal::before, .learn-panel.cute-tip::before { top: 1rem; transform: none; } }
+    .split-studio {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.5rem;
+    }
+    .cute-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: linear-gradient(180deg, #f3f0ff, #fff3f8);
+      border: 2px solid var(--border-dark);
+      border-radius: 26px;
+      box-shadow: 0 5px 0 rgba(35, 33, 41, 0.16);
+    }
+    .control-label-block {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.35rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+    }
+    .control-label-inline {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+    }
+    .font-select {
+      width: 100%;
+      background: #fff;
+      border-radius: 999px;
+      padding-left: 1.1rem;
+    }
+    .range-input {
+      width: 100%;
+    }
+    .play-btn-compact {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+    }
+    .btn-prev-white {
+      background: #fff;
+    }
 
-    /* Slider comel */
-    main input[type=range] { -webkit-appearance: none; appearance: none; height: 16px; border-radius: 999px; border: 2px solid var(--border-dark); background: linear-gradient(90deg, var(--pink-bg), var(--lavender-bg), var(--blue-bg)); cursor: pointer; }
-    main input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2.5px solid var(--border-dark); box-shadow: 0 3px 0 var(--border-dark); transition: transform .2s var(--bounce); }
-    main input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2.5px solid var(--border-dark); box-shadow: 0 3px 0 var(--border-dark); }
-    main input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.15) rotate(8deg); }
-    main input[type=range]:focus-visible { outline: 3px solid var(--purple-accent); outline-offset: 4px; }
-    main select.btn { border-radius: 999px; padding-left: 1.1rem; }
+    .workspace-panel {
+      position: relative;
+      border-radius: 30px;
+      border-width: 2.5px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 7px 0 rgba(35, 33, 41, 0.14), 0 24px 40px rgba(124, 93, 250, 0.1);
+      background-image: radial-gradient(rgba(124, 93, 250, 0.07) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .workspace-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 36px;
+      right: 36px;
+      height: 9px;
+      border-radius: 0 0 10px 10px;
+      background: linear-gradient(
+        90deg,
+        var(--pink-accent),
+        var(--yellow-accent),
+        var(--mint-accent),
+        var(--blue-accent),
+        var(--purple-accent)
+      );
+      opacity: 0.9;
+    }
+    .section-header h1,
+    .section-header h2 {
+      padding-bottom: 0.5rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%23E06D97' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom / 40px 8px;
+      display: inline-block;
+    }
+    .section-header .badge-status {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.02em;
+    }
+    .section-header .badge-status::before {
+      content: "✦ ";
+      color: var(--pink-accent);
+    }
 
-    /* Kad media & jadual */
-    .media-card { border-radius: 26px; position: relative; padding-top: 1.6rem; background: linear-gradient(180deg, #FFFDF8, #FAF8F5); }
-    .media-card::before { content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: repeating-linear-gradient(45deg, rgba(224,109,151,.55) 0 8px, rgba(255,241,193,.75) 8px 16px); border-radius: 4px; box-shadow: 0 2px 0 rgba(35,33,41,.12); }
-    .media-card:nth-child(2)::before { transform: translateX(-50%) rotate(3deg); background: repeating-linear-gradient(45deg, rgba(124,93,250,.40) 0 8px, rgba(190,225,230,.8) 8px 16px); }
-    .media-frame { border-radius: 18px; }
-    .table-wrap { border-radius: 22px; }
-    .design-table th { background: linear-gradient(90deg, var(--pink-bg), var(--lavender-bg), var(--blue-bg)); }
-    .design-table tbody tr { transition: background .2s; }
-    .design-table tbody tr:hover { background: #FFF8FB; }
-    .cute-hint { margin-top: 1rem; text-align: center; font-weight: 600; color: var(--text-muted); }
+    .cute-emoji {
+      display: inline-block;
+      margin-right: 0.4rem;
+      animation: cuteWiggle 3.2s ease-in-out infinite;
+      transform-origin: 70% 80%;
+    }
+    .cute-deco {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      animation: cuteFloat 5s ease-in-out infinite;
+    }
+    .cute-deco.d1 {
+      top: -16px;
+      right: 28px;
+      font-size: 1.8rem;
+    }
+    .cute-deco.d2 {
+      top: 62px;
+      right: 12px;
+      font-size: 1.1rem;
+      animation-delay: -1.5s;
+    }
 
-    /* ===== TYPOGRAPHY ===== */
-    .cute-controls-col { padding: 1.25rem; background: linear-gradient(180deg, #F3F0FF, #FFF3F8); border: 2px solid var(--border-dark); border-radius: 26px; box-shadow: 0 5px 0 rgba(35,33,41,.16); }
-    .cute-controls-col label { font-family: 'Fredoka', sans-serif; font-size: 1.02rem; }
-    #sizeReadout, #leadingReadout { display: inline-block; min-width: 2.6rem; text-align: center; padding: .05rem .55rem; background: #fff; border: 2px solid var(--border-dark); border-radius: 999px; font-family: 'Fredoka', sans-serif; box-shadow: 0 2px 0 var(--border-dark); }
-    .cute-specimen { position: relative; background-color: #FFFDF8; background-image: radial-gradient(rgba(224,109,151,.28) 1.4px, transparent 1.4px); background-size: 20px 20px; border: 2.5px solid var(--border-dark); border-radius: 28px; padding: 2.5rem 2rem 2rem; box-shadow: 0 7px 0 var(--border-dark); transition: all .25s ease; }
-    .cute-specimen::before { content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px; transform: translateX(-50%) rotate(-2deg); background: repeating-linear-gradient(45deg, rgba(124,93,250,.40) 0 8px, rgba(250,210,225,.9) 8px 16px); border-radius: 4px; box-shadow: 0 2px 0 rgba(35,33,41,.12); }
-    .cute-specimen::after { content: "Aa"; position: absolute; right: 16px; bottom: 12px; font: 700 1.1rem 'Fredoka', sans-serif; padding: .15rem .8rem; background: var(--yellow-bg); border: 2px solid var(--border-dark); border-radius: 999px; transform: rotate(4deg); box-shadow: 0 2px 0 var(--border-dark); }
-    @media (max-width: 860px) { .split-studio { grid-template-columns: 1fr !important; } }
+    @keyframes cuteFloat {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-8px) rotate(8deg); }
+    }
+    @keyframes cuteWiggle {
+      0%, 90%, 100% { transform: rotate(0); }
+      93% { transform: rotate(-12deg); }
+      96% { transform: rotate(10deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cute-deco,
+      .cute-emoji,
+      .hero-art b {
+        animation: none;
+      }
+      .tile,
+      .fact {
+        transition: none;
+      }
+    }
 
-    /* ===== UPGRADE: lebih cantik (CSS + HTML sahaja) ===== */
-    .workspace-panel::before { content: ""; position: absolute; top: 0; left: 36px; right: 36px; height: 9px; border-radius: 0 0 10px 10px; background: linear-gradient(90deg, var(--pink-accent), var(--yellow-accent), var(--mint-accent), var(--blue-accent), var(--purple-accent)); opacity: .9; }
-    .cute-hero { position: relative; overflow: hidden; margin-bottom: 1.75rem; padding: 2.25rem 2rem; border: 2.5px solid var(--border-dark); border-radius: 34px; box-shadow: 0 8px 0 var(--border-dark), 0 28px 44px rgba(124,93,250,.16); display: flex; align-items: center; gap: 2rem; }
-    .cute-hero h2 { font: 700 clamp(1.7rem, 4vw, 2.7rem)/1.1 'Fredoka', sans-serif; margin-bottom: .6rem; }
-    .cute-hero p { font-size: 1.05rem; max-width: 46ch; color: var(--text-dark); }
-    .cute-hero .hero-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-    .cute-hero .hero-chips span { padding: .25rem .9rem; background: #fff; border: 2px solid var(--border-dark); border-radius: 999px; font: 600 .9rem 'Fredoka', sans-serif; box-shadow: 0 2px 0 var(--border-dark); }
-    .hero-art { flex: 0 0 auto; position: relative; width: 170px; height: 170px; }
-    @media (max-width: 700px) { .cute-hero { flex-direction: column-reverse; text-align: center; padding: 1.75rem 1.25rem; } .cute-hero .hero-chips { justify-content: center; } .hero-art { width: 130px; height: 130px; } }
-    .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
-    .tile { position: relative; padding: 1.4rem 1.2rem 1.2rem; border: 2.5px solid var(--border-dark); border-radius: 28px; box-shadow: 0 6px 0 var(--border-dark); text-align: center; transition: transform .3s var(--bounce), box-shadow .3s; }
-    .tile:hover { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 12px 0 var(--border-dark); }
-    .tile:nth-child(even):hover { transform: translateY(-8px) rotate(1.5deg); }
-    .tile h3 { font: 700 1.25rem 'Fredoka', sans-serif; margin: .6rem 0 .25rem; }
-    .tile p { font-size: .92rem; line-height: 1.5; color: var(--text-dark); }
-    .t-pink { background: var(--pink-bg); } .t-blue { background: var(--blue-bg); } .t-lav { background: var(--lavender-bg); } .t-mint { background: var(--mint-bg); } .t-yel { background: var(--yellow-bg); }
-    .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; margin-top: 1.25rem; align-items: start; }
-    .fact { background: #fff; border: 2.5px solid var(--border-dark); border-radius: 22px; box-shadow: 0 4px 0 var(--border-dark); overflow: hidden; transition: transform .25s var(--bounce); }
-    .fact:hover { transform: translateY(-4px); }
-    .fact summary { list-style: none; cursor: pointer; padding: .9rem 3rem .9rem 1.1rem; font: 600 1.05rem 'Fredoka', sans-serif; position: relative; }
-    .fact summary::-webkit-details-marker { display: none; }
-    .fact summary::after { content: "+"; position: absolute; right: .8rem; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow-bg); border: 2px solid var(--border-dark); font-weight: 700; transition: transform .3s var(--bounce); }
-    .fact[open] summary::after { content: "–"; transform: rotate(180deg); background: var(--mint-bg); }
-    .fact summary:focus-visible { outline: 3px solid var(--purple-accent); outline-offset: -3px; }
-    .fact[open] { background: #FFFDF8; }
-    .fact div { padding: 0 1.1rem 1.1rem; font-size: .95rem; line-height: 1.6; }
-    @media (prefers-reduced-motion: reduce) { .tile, .fact { transition: none; } }
+    .learn-panel.cute-goal,
+    .learn-panel.cute-tip {
+      position: relative;
+      border-radius: 26px;
+      border: 2.5px dashed rgba(35, 33, 41, 0.55);
+      padding-left: 5.3rem;
+    }
+    .learn-panel.cute-goal::before,
+    .learn-panel.cute-tip::before {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      border: 2px solid var(--border-dark);
+      box-shadow: 0 3px 0 var(--border-dark);
+    }
+    .learn-panel.cute-goal {
+      background: linear-gradient(135deg, #fff3f8, #fff8e3);
+    }
+    .learn-panel.cute-goal::before {
+      content: "🎯";
+      background: var(--pink-bg);
+    }
+    .learn-panel.cute-tip {
+      background: linear-gradient(135deg, #f1fbf3, #eef9fb);
+    }
+    .learn-panel.cute-tip::before {
+      content: "💡";
+      background: var(--yellow-bg);
+    }
 
-    .cute-hero { background: radial-gradient(circle at 10% 15%, #E8E2FF 0, transparent 45%), radial-gradient(circle at 92% 88%, #FFE3EE 0, transparent 50%), linear-gradient(135deg, #F3F0FF, #FFF8E3); }
-    .hero-art { width: 190px; height: 150px; }
-    .hero-art b { position: absolute; display: grid; place-items: center; width: 82px; height: 82px; border: 2.5px solid var(--border-dark); border-radius: 24px; box-shadow: 0 5px 0 var(--border-dark); font-size: 2.2rem; line-height: 1; animation: cuteFloat 5s ease-in-out infinite; }
-    .hero-art b:nth-child(1) { background: var(--pink-bg); left: 0; top: 12px; font-family: 'Fredoka', sans-serif; transform: rotate(-8deg); }
-    .hero-art b:nth-child(2) { background: var(--yellow-bg); left: 52px; top: 0; font-family: 'Playfair Display', serif; animation-delay: -1.6s; z-index: 2; }
-    .hero-art b:nth-child(3) { background: var(--blue-bg); left: 104px; top: 40px; font-family: 'Space Mono', monospace; animation-delay: -3s; transform: rotate(8deg); }
-    @media (prefers-reduced-motion: reduce) { .hero-art b { animation: none; } }
-    .tile .big { font-size: 3.1rem; line-height: 1; display: block; }
-    .tile .smp { font-size: 1.2rem; margin-top: .4rem; display: block; }
+    main input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border-dark);
+      background: linear-gradient(90deg, var(--pink-bg), var(--lavender-bg), var(--blue-bg));
+      cursor: pointer;
+    }
+    main input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--border-dark);
+      box-shadow: 0 3px 0 var(--border-dark);
+      transition: transform 0.2s var(--bounce);
+    }
+    main input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--border-dark);
+      box-shadow: 0 3px 0 var(--border-dark);
+    }
+    main input[type="range"]:hover::-webkit-slider-thumb {
+      transform: scale(1.15) rotate(8deg);
+    }
+    main input[type="range"]:focus-visible {
+      outline: 3px solid var(--purple-accent);
+      outline-offset: 4px;
+    }
+
+    #sizeReadout,
+    #leadingReadout {
+      display: inline-block;
+      min-width: 2.6rem;
+      text-align: center;
+      padding: 0.05rem 0.55rem;
+      background: #fff;
+      border: 2px solid var(--border-dark);
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      box-shadow: 0 2px 0 var(--border-dark);
+    }
+
+    .cute-specimen {
+      position: relative;
+      background-color: #fffdf8;
+      background-image: radial-gradient(rgba(224, 109, 151, 0.28) 1.4px, transparent 1.4px);
+      background-size: 20px 20px;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 28px;
+      padding: 2.5rem 2rem 2rem;
+      box-shadow: 0 7px 0 var(--border-dark);
+      transition: all 0.25s ease;
+    }
+    .cute-specimen::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 110px;
+      height: 26px;
+      transform: translateX(-50%) rotate(-2deg);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(124, 93, 250, 0.4) 0 8px,
+        rgba(250, 210, 225, 0.9) 8px 16px
+      );
+      border-radius: 4px;
+      box-shadow: 0 2px 0 rgba(35, 33, 41, 0.12);
+    }
+    .cute-specimen::after {
+      content: "Aa";
+      position: absolute;
+      right: 16px;
+      bottom: 12px;
+      font: 700 1.1rem 'Fredoka', sans-serif;
+      padding: 0.15rem 0.8rem;
+      background: var(--yellow-bg);
+      border: 2px solid var(--border-dark);
+      border-radius: 999px;
+      transform: rotate(4deg);
+      box-shadow: 0 2px 0 var(--border-dark);
+    }
+    .specimen-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 38px;
+      margin-bottom: 0.75rem;
+      transition: all 0.25s ease;
+    }
+    .specimen-body {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+    .lesson-nav-bar {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--border-subtle);
+    }
+
+    .cute-hero {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+      padding: 2.25rem 2rem;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 34px;
+      box-shadow: 0 8px 0 var(--border-dark), 0 28px 44px rgba(124, 93, 250, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background:
+        radial-gradient(circle at 10% 15%, #e8e2ff 0, transparent 45%),
+        radial-gradient(circle at 92% 88%, #ffe3ee 0, transparent 50%),
+        linear-gradient(135deg, #f3f0ff, #fff8e3);
+    }
+    .cute-hero h2 {
+      font: 700 clamp(1.7rem, 4vw, 2.7rem) / 1.1 'Fredoka', sans-serif;
+      margin-bottom: 0.6rem;
+    }
+    .cute-hero p {
+      font-size: 1.05rem;
+      max-width: 46ch;
+      color: var(--text-dark);
+    }
+    .cute-hero .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .cute-hero .hero-chips span {
+      padding: 0.25rem 0.9rem;
+      background: #fff;
+      border: 2px solid var(--border-dark);
+      border-radius: 999px;
+      font: 600 0.9rem 'Fredoka', sans-serif;
+      box-shadow: 0 2px 0 var(--border-dark);
+    }
+
+    .hero-art {
+      flex: 0 0 auto;
+      position: relative;
+      width: 190px;
+      height: 150px;
+    }
+    .hero-art b {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 24px;
+      box-shadow: 0 5px 0 var(--border-dark);
+      font-size: 2.2rem;
+      line-height: 1;
+      animation: cuteFloat 5s ease-in-out infinite;
+    }
+    .hero-art b:nth-child(1) {
+      background: var(--pink-bg);
+      left: 0;
+      top: 12px;
+      font-family: 'Fredoka', sans-serif;
+      transform: rotate(-8deg);
+    }
+    .hero-art b:nth-child(2) {
+      background: var(--yellow-bg);
+      left: 52px;
+      top: 0;
+      font-family: 'Playfair Display', serif;
+      animation-delay: -1.6s;
+      z-index: 2;
+    }
+    .hero-art b:nth-child(3) {
+      background: var(--blue-bg);
+      left: 104px;
+      top: 40px;
+      font-family: 'Space Mono', monospace;
+      animation-delay: -3s;
+      transform: rotate(8deg);
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .tile {
+      position: relative;
+      padding: 1.4rem 1.2rem 1.2rem;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 28px;
+      box-shadow: 0 6px 0 var(--border-dark);
+      text-align: center;
+      transition: transform 0.3s var(--bounce), box-shadow 0.3s;
+    }
+    .tile:hover {
+      transform: translateY(-8px) rotate(-1.5deg);
+      box-shadow: 0 12px 0 var(--border-dark);
+    }
+    .tile:nth-child(even):hover {
+      transform: translateY(-8px) rotate(1.5deg);
+    }
+    .tile h3 {
+      font: 700 1.25rem 'Fredoka', sans-serif;
+      margin: 0.6rem 0 0.25rem;
+    }
+    .tile p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+    .tile .big {
+      font-size: 3.1rem;
+      line-height: 1;
+      display: block;
+    }
+    .tile .smp {
+      font-size: 1.2rem;
+      margin-top: 0.4rem;
+      display: block;
+    }
+    .tile--fredoka .big,
+    .tile--fredoka .smp { font-family: 'Fredoka', sans-serif; }
+    .tile--playfair .big,
+    .tile--playfair .smp { font-family: 'Playfair Display', serif; }
+    .tile--mono .big,
+    .tile--mono .smp { font-family: 'Space Mono', monospace; }
+
+    .t-pink { background: var(--pink-bg); }
+    .t-blue { background: var(--blue-bg); }
+    .t-lav { background: var(--lavender-bg); }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+      align-items: start;
+    }
+    .fact {
+      background: #fff;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 22px;
+      box-shadow: 0 4px 0 var(--border-dark);
+      overflow: hidden;
+      transition: transform 0.25s var(--bounce);
+    }
+    .fact:hover {
+      transform: translateY(-4px);
+    }
+    .fact summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.9rem 3rem 0.9rem 1.1rem;
+      font: 600 1.05rem 'Fredoka', sans-serif;
+      position: relative;
+    }
+    .fact summary::-webkit-details-marker {
+      display: none;
+    }
+    .fact summary::after {
+      content: "+";
+      position: absolute;
+      right: 0.8rem;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      margin-top: -14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--yellow-bg);
+      border: 2px solid var(--border-dark);
+      font-weight: 700;
+      transition: transform 0.3s var(--bounce);
+    }
+    .fact[open] summary::after {
+      content: "–";
+      transform: rotate(180deg);
+      background: var(--mint-bg);
+    }
+    .fact summary:focus-visible {
+      outline: 3px solid var(--purple-accent);
+      outline-offset: -3px;
+    }
+    .fact[open] {
+      background: #fffdf8;
+    }
+    .fact div {
+      padding: 0 1.1rem 1.1rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .lesson-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0;
+    }
+    .reference-fullscreen-row {
+      display: flex !important;
+      visibility: visible !important;
+      justify-content: center;
+      margin: 0.75rem 0;
+    }
+    .reference-fullscreen-button {
+      display: inline-flex !important;
+      visibility: visible !important;
+      align-items: center;
+      justify-content: center;
+      background: #fff0b9;
+      color: #29232f;
+      border: 2px solid #29232f;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #29232f;
+      padding: 0.45rem 0.8rem;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #lessonReferenceFrame:fullscreen {
+      width: 100%;
+      height: 100%;
+      background: #171717;
+      border: 0;
+    }
+    #lessonReferenceFrame:fullscreen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    #lessonReferencePreview {
+      max-width: 95vw;
+      max-height: 95vh;
+      background: #171717;
+      border: 0;
+      text-align: center;
+      padding: 12px;
+    }
+    #lessonReferencePreview::backdrop {
+      background: rgba(0, 0, 0, 0.85);
+    }
+    #lessonReferencePreview img {
+      display: block;
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      margin: 0 auto 12px;
+    }
+
+    @media (max-width: 860px) {
+      .split-studio {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 700px) {
+      .cute-hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 1.75rem 1.25rem;
+      }
+      .cute-hero .hero-chips {
+        justify-content: center;
+      }
+      .hero-art {
+        width: 130px;
+        height: 130px;
+      }
+    }
+    @media (max-width: 560px) {
+      .cute-goal,
+      .cute-tip {
+        padding-left: 1.5rem;
+        padding-top: 4.2rem;
+      }
+      .learn-panel.cute-goal::before,
+      .learn-panel.cute-tip::before {
+        top: 1rem;
+        transform: none;
+      }
+    }
   </style>
-<link rel="stylesheet" href="../css/lesson-player.css">
-<link rel="stylesheet" href="../css/pip-chat.css">
-<link rel="stylesheet" href="../css/learning.css">
-<style>
-.reference-fullscreen-row {display:flex!important;visibility:visible!important;justify-content:center;margin:.75rem 0;}
-.reference-fullscreen-button {display:inline-flex!important;visibility:visible!important;align-items:center;justify-content:center;background:#fff0b9;color:#29232f;border:2px solid #29232f;border-radius:999px;box-shadow:0 4px 0 #29232f;padding:.45rem .8rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;}
-#lessonReferenceFrame:fullscreen {width:100%;height:100%;background:#171717;border:0;}
-#lessonReferenceFrame:fullscreen img {width:100%;height:100%;object-fit:contain;}
-#lessonReferencePreview {max-width:95vw;max-height:95vh;background:#171717;border:0;text-align:center;padding:12px;}
-#lessonReferencePreview::backdrop {background:rgba(0,0,0,.85);}
-#lessonReferencePreview img {display:block;max-width:90vw;max-height:80vh;object-fit:contain;margin:0 auto 12px;}
-</style>
 </head>
 <body>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
@@ -185,44 +705,59 @@
       <li><a href="../index.html">Home</a></li>
       <li><a href="basics.html">Basics</a></li>
       <li><a href="colour.html">Colour</a></li>
-      <li><a href="typography.html" class="active">Typography</a></li>
+      <li><a href="typography.html" class="active" aria-current="page">Typography</a></li>
       <li><a href="layout.html">Layout</a></li>
       <li><a href="lab.html">Lab</a></li>
       <li><a href="quiz.html">Quiz</a></li>
-    <li><a href="dashboard.html">My Learning</a></li></ul>
-    <div class="nav-progress-pill">
-      <span>⭐</span>
+    </ul>
+    <div class="nav-progress-pill" aria-label="Course progress">
+      <span aria-hidden="true">⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
   </nav>
 
-  <main class="container"><section class="cute-hero" aria-label="Typography welcome">
+  <main class="container">
+    <section class="cute-hero" aria-labelledby="typoHeroHeading">
       <div class="hero-art" aria-hidden="true"><b>Aa</b><b>Bb</b><b>Cc</b></div>
       <div>
-        <h2>Let's play with letters! 🔤</h2>
+        <h2 id="typoHeroHeading">Let's play with letters! 🔤</h2>
         <p>Every font has a personality. Learn how size, spacing and style change the way words feel.</p>
-        <div class="hero-chips"><span>📏 Size</span><span>↕️ Leading</span><span>✨ Style</span></div>
+        <div class="hero-chips">
+          <span>📏 Size</span>
+          <span>↕️ Leading</span>
+          <span>✨ Style</span>
+        </div>
       </div>
-    </section><section class="learn-panel cute-goal"><h2>Learning objectives</h2><p>Distinguish type scale, leading and kerning.</p></section>
-    <div class="workspace-panel reveal">
-      <span class="cute-deco d1" aria-hidden="true">✨</span><span class="cute-deco d2" aria-hidden="true">💖</span>
+    </section>
+
+    <section class="learn-panel cute-goal" aria-labelledby="typoObjectivesHeading">
+      <h2 id="typoObjectivesHeading">Learning objectives</h2>
+      <p>Distinguish type scale, leading and kerning.</p>
+    </section>
+
+    <section class="workspace-panel reveal" aria-labelledby="typoStudioHeading">
+      <span class="cute-deco d1" aria-hidden="true">✨</span>
+      <span class="cute-deco d2" aria-hidden="true">💖</span>
+
       <div class="section-header">
         <div>
-          <span class="badge-status" style="background: var(--lavender-bg);">Lesson 3 of 4</span>
-          <h1 style="margin-top: 0.4rem;"><span class="cute-emoji" aria-hidden="true">🔤</span>Typography Pairing & Scale</h1>
+          <span class="badge-status badge-lavender">Lesson 3 of 4</span>
+          <h1 id="typoStudioHeading" class="lesson-heading">
+            <span class="cute-emoji" aria-hidden="true">🔤</span>Typography Pairing &amp; Scale
+          </h1>
         </div>
-        <button type="button" class="btn btn-mint" onclick="Design101.markLessonComplete('typography')">✓ Mark Lesson Complete</button>
+        <button type="button" class="btn btn-mint" id="completeTypoBtn">✓ Mark Lesson Complete</button>
       </div>
 
-      <p style="margin-bottom: 1.25rem;">
+      <p class="studio-intro">
         Great typography balances personality and clarity. Adjust the display typeface, headline size, and paragraph line height (leading) below.
       </p>
 
-      <div class="split-studio" style="display: grid; grid-template-columns: 310px 1fr; gap: 1.5rem;">
-        <div class="cute-controls-col" style="display: flex; flex-direction: column; gap: 1rem;">
+      <div class="split-studio">
+        <div class="cute-controls-col">
           <div>
-            <label style="font-weight: 700; display: block; margin-bottom: 0.35rem;">Heading Typeface</label>
-            <select id="headingFontSelect" class="btn" style="width: 100%; background: #FFF;">
+            <label for="headingFontSelect" class="control-label-block">Heading Typeface</label>
+            <select id="headingFontSelect" class="btn font-select">
               <option value="'Fredoka', sans-serif">Fredoka (Playful Rounded)</option>
               <option value="'Playfair Display', serif">Playfair Display (Editorial Serif)</option>
               <option value="'Space Mono', monospace">Space Mono (Tech Monospace)</option>
@@ -230,64 +765,100 @@
           </div>
 
           <div>
-            <label style="font-weight: 700;">Heading Size: <span id="sizeReadout">38</span>px</label>
-            <input type="range" id="sizeSlider" min="24" max="56" value="38" style="width: 100%;" />
+            <label for="sizeSlider" class="control-label-inline">
+              Heading Size: <span id="sizeReadout">38</span>px
+            </label>
+            <input type="range" id="sizeSlider" class="range-input" min="24" max="56" value="38" />
           </div>
 
           <div>
-            <label style="font-weight: 700;">Line Height (Leading): <span id="leadingReadout">1.6</span></label>
-            <input type="range" id="leadingSlider" min="1.0" max="2.2" step="0.1" value="1.6" style="width: 100%;" />
+            <label for="leadingSlider" class="control-label-inline">
+              Line Height (Leading): <span id="leadingReadout">1.6</span>
+            </label>
+            <input type="range" id="leadingSlider" class="range-input" min="1.0" max="2.2" step="0.1" value="1.6" />
           </div>
         </div>
 
         <div id="typeSpecimen" class="cute-specimen">
-          <h2 id="specimenHeading" style="font-size: 38px; margin-bottom: 0.75rem; transition: all 0.25s ease;">Good typography is invisible until it's bad.</h2>
-          <p id="specimenBody" style="font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); transition: all 0.25s ease;">
+          <h2 id="specimenHeading" class="specimen-heading">Good typography is invisible until it's bad.</h2>
+          <p id="specimenBody" class="specimen-body">
             Pairing a distinctive display font with a clean, neutral body typeface creates clear visual hierarchy. Notice how adjusting line height gives paragraphs breathing room and improves scanability.
           </p>
         </div>
       </div>
 
-      <div style="margin-top: 1.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.25rem; border-top: 2px solid var(--border-subtle);">
-        <a href="colour.html" class="btn" style="background: #FFF;">← Previous: Colour</a>
-        <a href="layout.html" class="btn btn-mint">Next: Layout & Grids →</a>
+      <div class="lesson-nav-bar">
+        <a href="colour.html" class="btn btn-prev-white">← Previous: Colour</a>
+        <a href="layout.html" class="btn btn-mint">Next: Layout &amp; Grids →</a>
       </div>
-    </div>
+    </section>
 
-    <section class="workspace-panel reveal">
+    <section class="workspace-panel reveal" aria-labelledby="fontFriendsHeading">
       <div class="section-header">
         <div>
-          <span class="badge-status" style="background: var(--pink-bg);">Font friends</span>
-          <h2 style="margin-top: 0.35rem;">Meet the fonts 💬</h2>
+          <span class="badge-status badge-pink">Font friends</span>
+          <h2 id="fontFriendsHeading" class="section-sub-heading">Meet the fonts 💬</h2>
         </div>
       </div>
       <p>Each font has its own personality. Which one fits your story?</p>
       <div class="tile-grid">
-        <div class="tile t-pink"><span class="big" style="font-family: 'Fredoka', sans-serif;">Aa</span><h3>Fredoka</h3><p>Playful and friendly.</p><span class="smp" style="font-family: 'Fredoka', sans-serif;">Hello, friend!</span></div>
-        <div class="tile t-lav"><span class="big" style="font-family: 'Playfair Display', serif;">Aa</span><h3>Playfair Display</h3><p>Elegant and classic.</p><span class="smp" style="font-family: 'Playfair Display', serif;">Once upon a time</span></div>
-        <div class="tile t-blue"><span class="big" style="font-family: 'Space Mono', monospace;">Aa</span><h3>Space Mono</h3><p>Techy and precise.</p><span class="smp" style="font-family: 'Space Mono', monospace;">print("hi")</span></div>
+        <article class="tile t-pink tile--fredoka">
+          <span class="big">Aa</span>
+          <h3>Fredoka</h3>
+          <p>Playful and friendly.</p>
+          <span class="smp">Hello, friend!</span>
+        </article>
+        <article class="tile t-lav tile--playfair">
+          <span class="big">Aa</span>
+          <h3>Playfair Display</h3>
+          <p>Elegant and classic.</p>
+          <span class="smp">Once upon a time</span>
+        </article>
+        <article class="tile t-blue tile--mono">
+          <span class="big">Aa</span>
+          <h3>Space Mono</h3>
+          <p>Techy and precise.</p>
+          <span class="smp">print("hi")</span>
+        </article>
       </div>
-      <h3 style="margin-top: 1.75rem;">Tap to learn the words 👇</h3>
+
+      <h3 id="vocabHeading" class="words-heading">Tap to learn the words 👇</h3>
       <div class="fact-grid">
-        <details class="fact"><summary>🦶 Serif vs sans-serif</summary><div>Serif letters have tiny feet and feel classic. Sans-serif letters have none and feel clean and modern.</div></details>
-        <details class="fact"><summary>↕️ Leading</summary><div>The space between lines of text. More leading gives words room to breathe and makes paragraphs easier to read.</div></details>
-        <details class="fact"><summary>↔️ Tracking</summary><div>The space across a whole word or paragraph. A little extra tracking can make small capital letters look neat.</div></details>
-        <details class="fact"><summary>🤏 Kerning</summary><div>The space between just two letters. Good kerning stops letter pairs from looking too tight or too far apart.</div></details>
+        <details class="fact">
+          <summary>🦶 Serif vs sans-serif</summary>
+          <div>Serif letters have tiny feet and feel classic. Sans-serif letters have none and feel clean and modern.</div>
+        </details>
+        <details class="fact">
+          <summary>↕️ Leading</summary>
+          <div>The space between lines of text. More leading gives words room to breathe and makes paragraphs easier to read.</div>
+        </details>
+        <details class="fact">
+          <summary>↔️ Tracking</summary>
+          <div>The space across a whole word or paragraph. A little extra tracking can make small capital letters look neat.</div>
+        </details>
+        <details class="fact">
+          <summary>🤏 Kerning</summary>
+          <div>The space between just two letters. Good kerning stops letter pairs from looking too tight or too far apart.</div>
+        </details>
       </div>
     </section>
 
-    <section class="learn-panel cute-tip"><h2>Lesson takeaway</h2><p>Use a consistent type scale, readable line spacing and purposeful font pairing.</p></section>
-<section class="workspace-panel reveal">
+    <section class="learn-panel cute-tip" aria-labelledby="typoTakeawayHeading">
+      <h2 id="typoTakeawayHeading">Lesson takeaway</h2>
+      <p>Use a consistent type scale, readable line spacing and purposeful font pairing.</p>
+    </section>
+
+    <section class="workspace-panel reveal" aria-labelledby="typoMediaHeading">
       <div class="section-header">
         <div>
-          <span class="badge-status" style="background: var(--lavender-bg);">Typography Media & Videos</span>
-          <h2 style="margin-top: 0.35rem;">Aa Type Reference & Video Table</h2>
+          <span class="badge-status badge-lavender">Typography Media &amp; Videos</span>
+          <h2 id="typoMediaHeading" class="section-sub-heading">Aa Type Reference &amp; Video Table</h2>
         </div>
       </div>
 
       <div class="media-grid">
-        <div class="media-card">
-          <h3>Editorial & Display Backdrop</h3>
+        <article class="media-card">
+          <h3>Editorial &amp; Display Backdrop</h3>
           <div class="media-frame" id="lessonReferenceFrame">
             <img
               src="https://drive.google.com/thumbnail?id=1yEv9jtLVWyqnJWcHgoeoaM__mSLdH-w1&sz=w1000"
@@ -296,52 +867,85 @@
               alt="Typography Visual Backdrop"
             />
           </div>
-          <div class="reference-fullscreen-row"><button type="button" class="reference-fullscreen-button" onclick="expandLessonReference()">⛶ Fullscreen</button></div>
-          <p style="font-size: 0.88rem; color: var(--text-muted);">
+          <div class="reference-fullscreen-row">
+            <button type="button" class="reference-fullscreen-button" id="expandRefBtn">⛶ Fullscreen</button>
+          </div>
+          <p class="media-caption">
             Clean type pairing works best over calm, low-noise backgrounds.
           </p>
-        </div>
-      <div class="media-card">
-        <h3 id="typoVideoTitle">Typography Tutorial: Font Pairing, Styles, and Hierarchy</h3>
+        </article>
 
-        <div class="media-frame">
-          <div id="typoYtFrame" class="lesson-player" data-video="KuqIBiin3Ys"><iframe src="https://www.youtube.com/embed/KuqIBiin3Ys?playsinline=1" title="Lesson video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        </div>
-          <div class="lesson-actions" style="display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:.75rem 0"><button type="button" class="btn btn-yellow" onclick="expandLessonVideo()">⛶ Fullscreen</button></div>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Watch this video to learn about font pairing, styles, and typography hierarchy.
-        </p>
-</div>
+        <article class="media-card">
+          <h3 id="typoVideoTitle">Typography Tutorial: Font Pairing, Styles, and Hierarchy</h3>
+          <div class="media-frame">
+            <div id="typoYtFrame" class="lesson-player" data-video="KuqIBiin3Ys">
+              <iframe
+                src="https://www.youtube.com/embed/KuqIBiin3Ys?playsinline=1"
+                title="Typography Tutorial: Font Pairing, Styles, and Hierarchy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-yellow" id="expandVideoBtn">⛶ Fullscreen</button>
+          </div>
+          <p class="media-caption">
+            Watch this video to learn about font pairing, styles, and typography hierarchy.
+          </p>
+        </article>
       </div>
 
       <div class="table-wrap">
         <table class="design-table">
           <thead>
             <tr>
-              <th>Compatible Page</th>
-              <th>Lesson Video</th>
-              <th>Typography Focus</th>
-              <th>Action</th>
+              <th scope="col">Compatible Page</th>
+              <th scope="col">Lesson Video</th>
+              <th scope="col">Typography Focus</th>
+              <th scope="col">Action</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><span class="badge-status" style="background: var(--lavender-bg);">typography.html</span></td>
+              <td><span class="badge-status badge-lavender">typography.html</span></td>
               <td><strong>Figma Typography Tutorial: Font Pairing, Styles, and Hierarchy</strong></td>
-              <td>Font pairing, scale & text styles</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https:https://youtu.be/KuqIBiin3Ys?si=SgJqnx0P4r2O8i3y', 'Figma Typography Tutorial: Font Pairing, Styles, and Hierarchy')">▶ Play</button></td>
+              <td>Font pairing, scale &amp; text styles</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-yellow play-btn-compact"
+                  data-video-id="KuqIBiin3Ys"
+                  data-video-title="Figma Typography Tutorial: Font Pairing, Styles, and Hierarchy"
+                >▶ Play</button>
+              </td>
             </tr>
             <tr>
-              <td><span class="badge-status" style="background: var(--pink-bg);">basics.html</span></td>
+              <td><span class="badge-status badge-pink">basics.html</span></td>
               <td><strong>Typography tutorial Photoshop</strong></td>
               <td>It shows how to choose fonts, adjust text size, change colours, and arrange text to create an attractive and clear design.</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https:https://youtu.be/OM2eeHTOAGU?si=3xnQxxepWBVO7Qwu', 'Typography tutorial Photoshop')">▶ Play</button></td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-yellow play-btn-compact"
+                  data-video-id="OM2eeHTOAGU"
+                  data-video-title="Typography tutorial Photoshop"
+                >▶ Play</button>
+              </td>
             </tr>
             <tr>
-              <td><span class="badge-status" style="background: var(--mint-bg);">layout.html</span></td>
+              <td><span class="badge-status badge-mint">layout.html</span></td>
               <td><strong>The ULTIMATE Guide To Typography For Beginners</strong></td>
               <td>It helps beginners understand how to make text look attractive, clear, and easy to read.</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https:https://youtu.be/AXpxZMRM1EY?si=gxvvCwJr5uB-pIod', 'The ULTIMATE Guide To Typography For Beginners')">▶ Play</button></td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-yellow play-btn-compact"
+                  data-video-id="AXpxZMRM1EY"
+                  data-video-title="The ULTIMATE Guide To Typography For Beginners"
+                >▶ Play</button>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -349,33 +953,141 @@
     </section>
   </main>
 
+  <dialog id="lessonReferencePreview" aria-label="Full-size typography reference">
+    <img id="lessonReferencePreviewImg" alt="Full-size typography reference" />
+    <button type="button" class="reference-fullscreen-button" id="closePreviewBtn">✕ Close</button>
+  </dialog>
+
   <script src="../js/main.js"></script>
   <script src="../js/typography.js"></script>
+  <script src="../js/lesson-video.js"></script>
+  <script src="../js/pip-chat.js"></script>
   <script>
-    function setTypoVideo(embedUrl, title) {
-      LessonVideo.show(document.getElementById('typoYtFrame'), embedUrl, title);
-      document.getElementById('typoVideoTitle').textContent = title;
-      Design101.pipSay(`Playing "${title}"!`);
-    }
+    (function () {
+      const fontSelect = document.getElementById('headingFontSelect');
+      const sizeSlider = document.getElementById('sizeSlider');
+      const leadingSlider = document.getElementById('leadingSlider');
+      const sizeReadout = document.getElementById('sizeReadout');
+      const leadingReadout = document.getElementById('leadingReadout');
+      const specimenHeading = document.getElementById('specimenHeading');
+      const specimenBody = document.getElementById('specimenBody');
+
+      function updateSpecimen() {
+        if (specimenHeading && fontSelect) {
+          specimenHeading.style.fontFamily = fontSelect.value;
+        }
+        if (specimenHeading && sizeSlider) {
+          const px = Number(sizeSlider.value);
+          specimenHeading.style.fontSize = px + 'px';
+          if (sizeReadout) sizeReadout.textContent = String(px);
+        }
+        if (specimenBody && leadingSlider) {
+          const leading = Number(leadingSlider.value).toFixed(1);
+          specimenBody.style.lineHeight = leading;
+          if (leadingReadout) leadingReadout.textContent = leading;
+        }
+      }
+
+      if (fontSelect) fontSelect.addEventListener('change', updateSpecimen);
+      if (sizeSlider) sizeSlider.addEventListener('input', updateSpecimen);
+      if (leadingSlider) leadingSlider.addEventListener('input', updateSpecimen);
+      updateSpecimen();
+
+      const completeTypoBtn = document.getElementById('completeTypoBtn');
+      if (completeTypoBtn) {
+        completeTypoBtn.addEventListener('click', function () {
+          if (window.Design101 && typeof window.Design101.markLessonComplete === 'function') {
+            window.Design101.markLessonComplete('typography');
+          }
+          const countEl = document.getElementById('completedCount');
+          if (countEl) {
+            const current = parseInt(countEl.textContent, 10) || 0;
+            if (current < 1) countEl.textContent = '1';
+          }
+          completeTypoBtn.textContent = '✓ Lesson Completed';
+        });
+      }
+
+      const typoYtFrame = document.getElementById('typoYtFrame');
+      const typoVideoTitle = document.getElementById('typoVideoTitle');
+
+      function setTypoVideo(videoId, title) {
+        const embedUrl = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?playsinline=1';
+        if (window.LessonVideo && typeof window.LessonVideo.show === 'function' && typoYtFrame) {
+          window.LessonVideo.show(typoYtFrame, embedUrl, title);
+        } else if (typoYtFrame) {
+          typoYtFrame.setAttribute('data-video', videoId);
+          typoYtFrame.innerHTML =
+            '<iframe src="' + embedUrl +
+            '" title="' + title.replace(/"/g, '&quot;') +
+            '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        }
+        if (typoVideoTitle) {
+          typoVideoTitle.textContent = title;
+        }
+        if (window.Design101 && typeof window.Design101.pipSay === 'function') {
+          window.Design101.pipSay('Playing "' + title + '"!');
+        }
+      }
+
+      document.querySelectorAll('.play-btn-compact[data-video-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const videoId = btn.getAttribute('data-video-id');
+          const title = btn.getAttribute('data-video-title') || 'Lesson video';
+          if (videoId) {
+            setTypoVideo(videoId, title);
+          }
+        });
+      });
+
+      const expandRefBtn = document.getElementById('expandRefBtn');
+      const previewDialog = document.getElementById('lessonReferencePreview');
+      const previewImg = document.getElementById('lessonReferencePreviewImg');
+      const closePreviewBtn = document.getElementById('closePreviewBtn');
+
+      if (expandRefBtn) {
+        expandRefBtn.addEventListener('click', async function () {
+          const frame = document.getElementById('lessonReferenceFrame');
+          const img = frame ? frame.querySelector('img') : null;
+          try {
+            if (frame && frame.requestFullscreen) {
+              await frame.requestFullscreen();
+              return;
+            }
+          } catch (e) {}
+          if (previewDialog && previewImg && img) {
+            previewImg.src = img.currentSrc || img.src;
+            if (typeof previewDialog.showModal === 'function') {
+              previewDialog.showModal();
+            }
+          }
+        });
+      }
+
+      if (closePreviewBtn && previewDialog) {
+        closePreviewBtn.addEventListener('click', function () {
+          previewDialog.close();
+        });
+      }
+
+      const expandVideoBtn = document.getElementById('expandVideoBtn');
+      if (expandVideoBtn) {
+        expandVideoBtn.addEventListener('click', async function () {
+          const player = document.querySelector('#typoYtFrame iframe');
+          if (!player) return;
+          try {
+            if (player.requestFullscreen) {
+              await player.requestFullscreen();
+              return;
+            }
+            if (player.webkitRequestFullscreen) {
+              player.webkitRequestFullscreen();
+              return;
+            }
+          } catch (e) {}
+        });
+      }
+    })();
   </script>
-<script src="../js/lesson-video.js"></script>
-<script src="../js/pip-chat.js"></script>
-<script src="../js/learning.js"></script>
-<dialog id="lessonReferencePreview"><img alt="Full-size reference"><button type="button" class="reference-fullscreen-button" onclick="this.closest('dialog').close()">✕ Close</button></dialog>
-<script>
-async function expandLessonReference(){
- const frame=document.getElementById('lessonReferenceFrame');
- try {if(frame.requestFullscreen){await frame.requestFullscreen();return;}}catch(e){}
- const dialog=document.getElementById('lessonReferencePreview');
- dialog.querySelector('img').src=frame.querySelector('img').currentSrc || frame.querySelector('img').src;
- dialog.showModal();
-}
-async function expandLessonVideo(){
- const player=document.querySelector('#typoYtFrame iframe');
- if(!player)return;
- try {if(player.requestFullscreen){await player.requestFullscreen();return;}if(player.webkitRequestFullscreen){player.webkitRequestFullscreen();return;}}catch(e){}
- alert('Use the fullscreen control inside the video player.');
-}
-</script>
 </body>
 </html>
