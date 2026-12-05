@@ -12,26 +12,16 @@
   <link rel="stylesheet" href="../css/learning.css" />
   <style>
     body {
-      position: relative;
       min-height: 100vh;
       background-color: #f8f6fc;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
         url("../assets/backgrounds/Background home.jpg"),
         url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
       background-size: cover, cover, cover;
       background-position: center, center, center;
       background-repeat: no-repeat, no-repeat, no-repeat;
-      filter: blur(8px);
-      transform: scale(1.06);
-      pointer-events: none;
+      background-attachment: fixed, fixed, fixed;
     }
 
     .topbar {
@@ -196,6 +186,9 @@
       border-bottom: none;
     }
     @media (max-width: 768px) {
+      body {
+        background-attachment: scroll, scroll, scroll;
+      }
       .media-grid {
         grid-template-columns: 1fr;
       }
