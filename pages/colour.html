@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
+    body {
+      min-height: 100vh;
+      background-color: #f8f6fc;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+        url("../assets/backgrounds/Background home.jpg"),
+        url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      background-repeat: no-repeat, no-repeat, no-repeat;
+      background-attachment: fixed, fixed, fixed;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -164,7 +177,12 @@
       border-bottom: 2px solid var(--border-dark);
     }
     .design-table tr:last-child td { border-bottom: none; }
-    @media (max-width: 768px) { .swatch-grid, .media-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll, scroll, scroll;
+      }
+      .swatch-grid, .media-grid { grid-template-columns: 1fr; }
+    }
 
     /* ===== CUTE LAYER (hanya halaman ini) ===== */
     .workspace-panel { position: relative; border-radius: 30px; border-width: 2.5px; padding: 2rem 1.75rem; box-shadow: 0 7px 0 rgba(35,33,41,.14), 0 24px 40px rgba(124,93,250,.10); background-image: radial-gradient(rgba(124,93,250,.07) 1.5px, transparent 1.5px); background-size: 22px 22px; }
