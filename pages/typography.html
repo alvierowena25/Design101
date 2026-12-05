@@ -8,90 +8,6 @@
   <link rel="stylesheet" href="../css/responsive.css" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      min-height: 100vh;
-      background-color: #f8f6fc;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-        url("../assets/backgrounds/Background home.jpg"),
-        url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
-      background-size: cover, cover, cover;
-      background-position: center, center, center;
-      background-repeat: no-repeat, no-repeat, no-repeat;
-      background-attachment: fixed, fixed, fixed;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 12px 28px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e6e8ec;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-img {
-      height: 48px;
-      width: auto;
-      border-radius: 12px;
-      display: block;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-link {
-      text-decoration: none;
-      color: #374151;
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .topbar-link:hover {
-      background-color: #f3f4f6;
-      color: #111827;
-    }
-
-    .topbar-link.is-active {
-      background-color: #7b61ff;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .topbar-progress-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background-color: #fff3c4;
-      color: #1f2937;
-      border: 1.5px solid #1f2937;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .media-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -150,12 +66,7 @@
       border-bottom: 2px solid var(--border-dark);
     }
     .design-table tr:last-child td { border-bottom: none; }
-    @media (max-width: 768px) {
-      body {
-        background-attachment: scroll, scroll, scroll;
-      }
-      .media-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 768px) { .media-grid { grid-template-columns: 1fr; } }
 
     /* ===== CUTE LAYER (hanya halaman ini) ===== */
     .workspace-panel { position: relative; border-radius: 30px; border-width: 2.5px; padding: 2rem 1.75rem; box-shadow: 0 7px 0 rgba(35,33,41,.14), 0 24px 40px rgba(124,93,250,.10); background-image: radial-gradient(rgba(124,93,250,.07) 1.5px, transparent 1.5px); background-size: 22px 22px; }
@@ -249,9 +160,18 @@
 <link rel="stylesheet" href="../css/lesson-player.css">
 <link rel="stylesheet" href="../css/pip-chat.css">
 <link rel="stylesheet" href="../css/learning.css">
+<style>
+.reference-fullscreen-row {display:flex!important;visibility:visible!important;justify-content:center;margin:.75rem 0;}
+.reference-fullscreen-button {display:inline-flex!important;visibility:visible!important;align-items:center;justify-content:center;background:#fff0b9;color:#29232f;border:2px solid #29232f;border-radius:999px;box-shadow:0 4px 0 #29232f;padding:.45rem .8rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;}
+#lessonReferenceFrame:fullscreen {width:100%;height:100%;background:#171717;border:0;}
+#lessonReferenceFrame:fullscreen img {width:100%;height:100%;object-fit:contain;}
+#lessonReferencePreview {max-width:95vw;max-height:95vh;background:#171717;border:0;text-align:center;padding:12px;}
+#lessonReferencePreview::backdrop {background:rgba(0,0,0,.85);}
+#lessonReferencePreview img {display:block;max-width:90vw;max-height:80vh;object-fit:contain;margin:0 auto 12px;}
+</style>
 </head>
 <body>
-  <header class="topbar">
+  <nav class="navbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
@@ -261,20 +181,20 @@
         class="brand-logo-img"
       />
     </a>
-    <nav class="topbar-nav" aria-label="Primary Navigation">
-      <a href="../index.html" class="topbar-link">Home</a>
-      <a href="basics.html" class="topbar-link">Basics</a>
-      <a href="colour.html" class="topbar-link">Colour</a>
-      <a href="typography.html" class="topbar-link is-active" aria-current="page">Typography</a>
-      <a href="layout.html" class="topbar-link">Layout</a>
-      <a href="lab.html" class="topbar-link">Lab</a>
-      <a href="quiz.html" class="topbar-link">Quiz &amp; Comments</a>
-    </nav>
-    <div class="topbar-progress-pill" id="globalProgressPill" aria-live="polite">
-      <span aria-hidden="true">⭐</span>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="basics.html">Basics</a></li>
+      <li><a href="colour.html">Colour</a></li>
+      <li><a href="typography.html" class="active">Typography</a></li>
+      <li><a href="layout.html">Layout</a></li>
+      <li><a href="lab.html">Lab</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="dashboard.html">My Learning</a></li></ul>
+    <div class="nav-progress-pill">
+      <span>⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
-  </header>
+  </nav>
 
   <main class="container"><section class="cute-hero" aria-label="Typography welcome">
       <div class="hero-art" aria-hidden="true"><b>Aa</b><b>Bb</b><b>Cc</b></div>
@@ -368,7 +288,7 @@
       <div class="media-grid">
         <div class="media-card">
           <h3>Editorial & Display Backdrop</h3>
-          <div class="media-frame">
+          <div class="media-frame" id="lessonReferenceFrame">
             <img
               src="https://drive.google.com/thumbnail?id=1yEv9jtLVWyqnJWcHgoeoaM__mSLdH-w1&sz=w1000"
               data-local="https://drive.google.com/thumbnail?id=1yEv9jtLVWyqnJWcHgoeoaM__mSLdH-w1&sz=w1920"
@@ -376,6 +296,7 @@
               alt="Typography Visual Backdrop"
             />
           </div>
+          <div class="reference-fullscreen-row"><button type="button" class="reference-fullscreen-button" onclick="expandLessonReference()">⛶ Fullscreen</button></div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
             Clean type pairing works best over calm, low-noise backgrounds.
           </p>
@@ -384,13 +305,9 @@
         <h3 id="typoVideoTitle">Typography Tutorial: Font Pairing, Styles, and Hierarchy</h3>
 
         <div class="media-frame">
-          <iframe
-          id="typoYtFrame"
-          src="https://drive.google.com/file/d/1wIxCTx6B8AONScR806okj5ZH8hJbDH9V/preview"
-          allow="autoplay"
-          allowfullscreen>
-        </iframe>
+          <div id="typoYtFrame" class="lesson-player" data-video="KuqIBiin3Ys"><iframe src="https://www.youtube.com/embed/KuqIBiin3Ys?playsinline=1" title="Lesson video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         </div>
+          <div class="lesson-actions" style="display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:.75rem 0"><button type="button" class="btn btn-yellow" onclick="expandLessonVideo()">⛶ Fullscreen</button></div>
         <p style="font-size: 0.88rem; color: var(--text-muted);">
           Watch this video to learn about font pairing, styles, and typography hierarchy.
         </p>
@@ -412,19 +329,19 @@
               <td><span class="badge-status" style="background: var(--lavender-bg);">typography.html</span></td>
               <td><strong>Figma Typography Tutorial: Font Pairing, Styles, and Hierarchy</strong></td>
               <td>Font pairing, scale & text styles</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https://www.youtube.com/embed/KuqIBiin3Ys', 'Figma Typography Tutorial: Font Pairing, Styles, and Hierarchy')">▶ Play</button></td>
+              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https:https://youtu.be/KuqIBiin3Ys?si=SgJqnx0P4r2O8i3y', 'Figma Typography Tutorial: Font Pairing, Styles, and Hierarchy')">▶ Play</button></td>
             </tr>
             <tr>
               <td><span class="badge-status" style="background: var(--pink-bg);">basics.html</span></td>
-              <td><strong>The FULL Guide To Visual Hierarchy</strong></td>
-              <td>Headline vs. body emphasis</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https://www.youtube.com/embed/5yjYe9aDSBM', 'The FULL Guide To Visual Hierarchy')">▶ Play</button></td>
+              <td><strong>Typography tutorial Photoshop</strong></td>
+              <td>It shows how to choose fonts, adjust text size, change colours, and arrange text to create an attractive and clear design.</td>
+              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https:https://youtu.be/OM2eeHTOAGU?si=3xnQxxepWBVO7Qwu', 'Typography tutorial Photoshop')">▶ Play</button></td>
             </tr>
             <tr>
               <td><span class="badge-status" style="background: var(--mint-bg);">layout.html</span></td>
-              <td><strong>White Space in Graphic Design: Make Your Designs Look Clean</strong></td>
-              <td>Line spacing & readable margins</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https://www.youtube.com/embed/Q5n0H-nHNKs', 'White Space in Graphic Design: Make Your Designs Look Clean')">▶ Play</button></td>
+              <td><strong>The ULTIMATE Guide To Typography For Beginners</strong></td>
+              <td>It helps beginners understand how to make text look attractive, clear, and easy to read.</td>
+              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setTypoVideo('https:https://youtu.be/AXpxZMRM1EY?si=gxvvCwJr5uB-pIod', 'The ULTIMATE Guide To Typography For Beginners')">▶ Play</button></td>
             </tr>
           </tbody>
         </table>
@@ -444,5 +361,21 @@
 <script src="../js/lesson-video.js"></script>
 <script src="../js/pip-chat.js"></script>
 <script src="../js/learning.js"></script>
+<dialog id="lessonReferencePreview"><img alt="Full-size reference"><button type="button" class="reference-fullscreen-button" onclick="this.closest('dialog').close()">✕ Close</button></dialog>
+<script>
+async function expandLessonReference(){
+ const frame=document.getElementById('lessonReferenceFrame');
+ try {if(frame.requestFullscreen){await frame.requestFullscreen();return;}}catch(e){}
+ const dialog=document.getElementById('lessonReferencePreview');
+ dialog.querySelector('img').src=frame.querySelector('img').currentSrc || frame.querySelector('img').src;
+ dialog.showModal();
+}
+async function expandLessonVideo(){
+ const player=document.querySelector('#typoYtFrame iframe');
+ if(!player)return;
+ try {if(player.requestFullscreen){await player.requestFullscreen();return;}if(player.webkitRequestFullscreen){player.webkitRequestFullscreen();return;}}catch(e){}
+ alert('Use the fullscreen control inside the video player.');
+}
+</script>
 </body>
 </html>
