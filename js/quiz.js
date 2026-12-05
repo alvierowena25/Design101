@@ -38,6 +38,8 @@ let submitted = false;
 let rightCount = 0;
 let wrongCount = 0;
 let streak = 0;
+let finalRight = 0;
+let finalWrong = 0;
 const stats = {};
 
 const $ = (id) => document.getElementById(id);
@@ -74,18 +76,40 @@ function updateHud() {
   if ($('liveStreakCount')) $('liveStreakCount').textContent = String(streak);
 }
 
-function syncFinalCounts(rightVal, wrongVal) {
-  const r = Number(rightVal) || 0;
-  const w = Number(wrongVal) || 0;
+function resolveFinalTallies() {
+  const totalQ = questions.length;
+  let r = rightCount;
+
+  // Fallback: if rightCount was somehow 0, parse "X of 12 correct." from scoreMessage
+  const msgEl = $('scoreMessage');
+  if (r === 0 && msgEl) {
+    const match = msgEl.textContent.match(/(\d+)\s+of\s+(\d+)\s+correct/i);
+    if (match) {
+      r = Number(match[1]) || 0;
+    }
+  }
+
+  const w = Math.max(0, totalQ - r);
+  finalRight = r;
+  finalWrong = w;
+  return { r, w };
+}
+
+function syncFinalCounts() {
+  const { r, w } = resolveFinalTallies();
 
   ['endTotalRight', 'totalRightSummary', 'rightCountEnd'].forEach((id) => {
     const el = $(id);
-    if (el) el.textContent = String(r);
+    if (el && el.textContent !== String(r)) {
+      el.textContent = String(r);
+    }
   });
 
   ['endTotalWrong', 'totalWrongSummary', 'wrongCountEnd'].forEach((id) => {
     const el = $(id);
-    if (el) el.textContent = String(w);
+    if (el && el.textContent !== String(w)) {
+      el.textContent = String(w);
+    }
   });
 }
 
@@ -205,8 +229,14 @@ nextBtn?.addEventListener('click', () => {
 
     if (optIndex === correctIdx) {
       btn.classList.add('ans-full-green');
+      btn.style.setProperty('background-color', '#22C55E', 'important');
+      btn.style.setProperty('color', '#FFFFFF', 'important');
+      btn.style.setProperty('border-color', '#14532D', 'important');
     } else if (optIndex === selected && !isCorrect) {
       btn.classList.add('ans-full-red');
+      btn.style.setProperty('background-color', '#EF4444', 'important');
+      btn.style.setProperty('color', '#FFFFFF', 'important');
+      btn.style.setProperty('border-color', '#7F1D1D', 'important');
     }
   });
 
@@ -244,7 +274,7 @@ function finish() {
     $('scoreMessage').textContent = `${computedRight} of ${totalQ} correct.`;
   }
 
-  syncFinalCounts(computedRight, computedWrong);
+  syncFinalCounts();
 
   if ($('endMemeRank') && $('endMemeLine')) {
     if (pct >= 85) {
@@ -273,8 +303,10 @@ function finish() {
     $('recommendation').textContent = weakTopics.length ? weakTopics.join(', ') : 'All topics mastered!';
   }
 
+  setTimeout(syncFinalCounts, 100);
+  setTimeout(syncFinalCounts, 400);
   setTimeout(() => {
-    syncFinalCounts(computedRight, computedWrong);
+    syncFinalCounts();
     if ($('accBar')) $('accBar').style.width = `${pct}%`;
     if ($('spdBar')) $('spdBar').style.width = '90%';
     if ($('conBar')) $('conBar').style.width = `${Math.max(60, pct)}%`;
@@ -283,11 +315,7 @@ function finish() {
   if (dash && !dash.dataset.tallyGuarded) {
     dash.dataset.tallyGuarded = '1';
     const observer = new MutationObserver(() => {
-      const rEl = $('endTotalRight');
-      const wEl = $('endTotalWrong');
-      if ((rEl && rEl.textContent !== String(computedRight)) || (wEl && wEl.textContent !== String(computedWrong))) {
-        syncFinalCounts(computedRight, computedWrong);
-      }
+      syncFinalCounts();
     });
     observer.observe(dash, { childList: true, subtree: true, characterData: true });
   }
