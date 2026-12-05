@@ -16,14 +16,63 @@ const questions = [
   ['Layout', 'Which arrangement is best aligned?', ['Design A', 'Design B', 'Neither'], 1, 'Design B uses a shared left edge.']
 ];
 
+const winMemes = [
+  'u did it!! ✨',
+  'big brain energy 🧠',
+  'yeay!! design pro 🎨',
+  'slayyyed that!! 💖',
+  '10/10 no notes 🌟'
+];
+
+const wrongMemes = [
+  'work harder bestie 😅',
+  'almost!! try again 👀',
+  'bonk! so close 🐣',
+  'oopsie daisy 💫',
+  'work harder & lock in 💪'
+];
+
 let idx = 0;
 let selected = null;
 let submitted = false;
-let score = 0;
+let rightCount = 0;
+let wrongCount = 0;
+let streak = 0;
 const stats = {};
 
 const $ = (id) => document.getElementById(id);
 const nextBtn = $('nextQuestionBtn');
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function triggerYeayPop() {
+  const pop = $('yeayPop');
+  if (!pop) return;
+  const yeayTexts = ['🎉 YEAY!! ✨', '🥳 YEAY! U DID IT!', '💖 YEAY!! SO GOOD!'];
+  pop.textContent = pickRandom(yeayTexts);
+  pop.classList.remove('active');
+  void pop.offsetWidth;
+  pop.classList.add('active');
+
+  const emojis = ['✨', '🎉', '⭐', '💖', '🌸', '🎨'];
+  for (let i = 0; i < 14; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.textContent = emojis[i % emojis.length];
+    piece.style.left = `${15 + Math.random() * 70}vw`;
+    piece.style.animationDelay = `${Math.random() * 0.18}s`;
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 1350);
+  }
+}
+
+function updateHud() {
+  if ($('liveRightCount')) $('liveRightCount').textContent = rightCount;
+  if ($('liveWrongCount')) $('liveWrongCount').textContent = wrongCount;
+  if ($('liveStreakCount')) $('liveStreakCount').textContent = streak;
+}
 
 function render() {
   if (!$('questionText') || !$('optionsContainer')) return;
@@ -43,6 +92,10 @@ function render() {
   if ($('answerFeedback')) {
     $('answerFeedback').textContent = '';
   }
+  if ($('memeBanner')) {
+    $('memeBanner').className = 'meme-banner';
+  }
+  updateHud();
 
   const alignmentDiagram = idx === 11
     ? `<div class="extra-grid">
@@ -89,6 +142,10 @@ nextBtn?.addEventListener('click', () => {
     if ($('answerFeedback')) {
       $('answerFeedback').textContent = 'Please select an answer.';
     }
+    if ($('memeBanner') && $('memeCaption')) {
+      $('memeBanner').className = 'meme-banner show is-bonk';
+      $('memeCaption').textContent = 'pick one first 👀';
+    }
     if (window.Design101) {
       Design101.showToast?.('⚠️ Select an option first!');
       Design101.pipSay?.('Pick an answer before moving on!');
@@ -99,26 +156,48 @@ nextBtn?.addEventListener('click', () => {
   const [topic, , options, correctIdx, explanation] = questions[idx];
   const isCorrect = selected === correctIdx;
 
-  score += Number(isCorrect);
+  if (isCorrect) {
+    rightCount += 1;
+    streak += 1;
+    triggerYeayPop();
+  } else {
+    wrongCount += 1;
+    streak = 0;
+  }
+
   stats[topic] ??= { correct: 0, total: 0 };
   stats[topic].correct += Number(isCorrect);
   stats[topic].total += 1;
   submitted = true;
+  updateHud();
 
   if ($('quizProgress')) {
     $('quizProgress').value = idx + 1;
   }
   if ($('answerFeedback')) {
     $('answerFeedback').textContent =
-      (isCorrect ? 'Correct! ' : `Incorrect. Correct answer: ${options[correctIdx]}. `) + explanation;
+      (isCorrect ? 'YEAY! Correct! ' : `Incorrect. Correct answer: ${options[correctIdx]}. `) + explanation;
+  }
+  if ($('memeBanner') && $('memeCaption')) {
+    $('memeBanner').className = `meme-banner show ${isCorrect ? 'is-win' : 'is-bonk'}`;
+    $('memeCaption').textContent = isCorrect ? pickRandom(winMemes) : pickRandom(wrongMemes);
   }
 
   document.querySelectorAll('[data-option]').forEach((btn) => {
+    const optIndex = Number(btn.dataset.option);
     btn.disabled = true;
-    if (Number(btn.dataset.option) === correctIdx) {
+    if (optIndex === correctIdx) {
+      btn.classList.add('is-right');
       btn.style.outline = '3px solid #43835a';
+    } else if (optIndex === selected && !isCorrect) {
+      btn.classList.add('is-wrong');
+      btn.style.outline = '3px solid #C92A2A';
     }
   });
+
+  window.Design101?.pipSay?.(
+    isCorrect ? 'YEAY!! You nailed it!' : 'Work harder! You got the next one!'
+  );
 
   nextBtn.textContent = idx === questions.length - 1 ? 'View results →' : 'Next question →';
 });
@@ -129,8 +208,9 @@ function finish() {
   if (quizSection) quizSection.style.display = 'none';
   if (dash) dash.style.display = 'block';
 
-  const pct = Math.round((score / questions.length) * 100);
-  const weightedScore = Math.round(64 + (score / questions.length) * 36);
+  const totalQ = questions.length;
+  const pct = Math.round((rightCount / totalQ) * 100);
+  const weightedScore = Math.round(64 + (rightCount / totalQ) * 36);
 
   if (window.Design101 && typeof Design101.getState === 'function' && typeof Design101.saveState === 'function') {
     const state = Design101.getState();
@@ -141,9 +221,27 @@ function finish() {
   }
 
   if ($('finalScoreText')) $('finalScoreText').textContent = pct;
+  if ($('totalRightSummary')) $('totalRightSummary').textContent = rightCount;
+  if ($('totalWrongSummary')) $('totalWrongSummary').textContent = wrongCount;
   if ($('accLabel')) $('accLabel').textContent = `${pct}%`;
   if ($('conLabel')) $('conLabel').textContent = `${Math.max(60, pct)}%`;
-  if ($('scoreMessage')) $('scoreMessage').textContent = `${score} of ${questions.length} correct.`;
+  if ($('scoreMessage')) {
+    $('scoreMessage').textContent = `${rightCount} Right · ${wrongCount} Wrong (out of ${totalQ})`;
+  }
+
+  if ($('endMemeRank') && $('endMemeLine')) {
+    if (pct >= 85) {
+      $('endMemeRank').textContent = '🌟 DESIGN GRANDMASTER';
+      $('endMemeLine').textContent = 'u did it!! Pip is doing a happy dance right now 🥳';
+      triggerYeayPop();
+    } else if (pct >= 60) {
+      $('endMemeRank').textContent = '✨ SOLID STUDIO RUN';
+      $('endMemeLine').textContent = 'nice job!! one more run and u will be unstoppable 🎨';
+    } else {
+      $('endMemeRank').textContent = '💪 WORK HARDER ARC';
+      $('endMemeLine').textContent = 'work harder!! every designer starts by experimenting—try again bestie 😅';
+    }
+  }
 
   if ($('topicResults')) {
     $('topicResults').innerHTML = Object.entries(stats)
@@ -164,7 +262,7 @@ function finish() {
     if ($('conBar')) $('conBar').style.width = `${Math.max(60, pct)}%`;
   }, 150);
 
-  window.Design101?.pipSay?.(`You scored ${weightedScore}/100! Amazing job!`);
+  window.Design101?.pipSay?.(`You got ${rightCount} right and ${wrongCount} wrong (${weightedScore}/100)!`);
   dash?.scrollIntoView({ block: 'start' });
 }
 
