@@ -92,13 +92,16 @@
     .design-table tr:last-child td { border-bottom: none; }
     @media (max-width: 768px) { .media-grid { grid-template-columns: 1fr; } }
   </style>
+<link rel="stylesheet" href="../css/feature2.css"><link rel="stylesheet" href="../css/lesson-player.css">
+<link rel="stylesheet" href="../css/pip-chat.css">
+<link rel="stylesheet" href="../css/learning.css">
 </head>
 <body>
   <nav class="navbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
-        data-local="../assets/Logo Design101.jpeg"
+        data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
@@ -112,14 +115,14 @@
       <li><a href="layout.html" class="active">Layout</a></li>
       <li><a href="lab.html">Lab</a></li>
       <li><a href="quiz.html">Quiz</a></li>
-    </ul>
+    <li><a href="dashboard.html">My Learning</a></li></ul>
     <div class="nav-progress-pill">
       <span>⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
   </nav>
 
-  <main class="container">
+  <main class="container"><section class="learn-panel"><h2>Learning objectives</h2><p>Apply balance, proximity, alignment, grids and whitespace.</p></section>
     <div class="workspace-panel reveal">
       <div class="section-header">
         <div>
@@ -137,7 +140,7 @@
         <button type="button" class="btn btn-pink" id="toggleGuidesBtn">📏 Toggle Grid Guides</button>
         <label style="font-weight: 700;">Columns:</label>
         <select id="colCountSelect" class="btn" style="background: #FFF;">
-          <option value="2">2 Columns</option>
+          <option value="1">1 Column</option><option value="2">2 Columns</option>
           <option value="3" selected>3 Columns</option>
           <option value="4">4 Columns</option>
         </select>
@@ -145,7 +148,7 @@
         <input type="range" id="gapSlider" min="4" max="40" value="16" />
       </div>
 
-      <div class="grid-canvas show-guides" id="layoutCanvas">
+      <div class="extra-controls"><label>Padding <input id="padControl" type="range" min="0" max="32" value="16"></label><label>Alignment <select id="alignControl"><option>left</option><option>center</option><option>right</option></select></label><button class="btn" id="resetGrid">Reset</button></div><div class="grid-canvas show-guides" id="layoutCanvas">
         <div class="grid-item">Card 01</div>
         <div class="grid-item">Card 02</div>
         <div class="grid-item">Card 03</div>
@@ -160,7 +163,11 @@
       </div>
     </div>
 
-    <section class="workspace-panel reveal">
+    
+  <section class="workspace-panel reveal"><h2>Six principles of effective layout</h2><div class="extra-grid"><article class="extra-card"><h3>Balance</h3><p>Distribute visual weight to create stability.</p></article><article class="extra-card"><h3>Alignment</h3><p>Line up related elements along a common edge.</p></article><article class="extra-card"><h3>Hierarchy</h3><p>Use size and placement to guide attention.</p></article><article class="extra-card"><h3>Proximity</h3><p>Group related information together.</p></article><article class="extra-card"><h3>Whitespace</h3><p>Leave room around elements to improve readability.</p></article><article class="extra-card"><h3>Repetition</h3><p>Repeat visual patterns for consistency.</p></article></div><h3 style="margin-top:1rem">Compare two layouts</h3><div class="extra-grid"><article class="extra-card"><h4>Before: crowded</h4><div class="poster-demo messy"><strong>DESIGN FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div><p>Uneven alignment and little breathing room.</p></article><article class="extra-card"><h4>After: organised</h4><div class="poster-demo"><strong>DESIGN FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div><p>Consistent alignment, spacing and hierarchy.</p></article></div></section>
+<section class="workspace-panel reveal"><h2>Responsive layout simulator</h2><p>Choose a device to see how a grid adapts to available space.</p><div class="extra-controls"><button class="btn" data-device="desktop">Desktop</button><button class="btn" data-device="tablet">Tablet</button><button class="btn" data-device="mobile">Mobile</button></div><div id="devicePreview" class="device-preview"><h3>Design101</h3><div id="deviceGrid" class="device-grid"><div>Colour</div><div>Typography</div><div>Layout</div></div></div><p id="deviceNote" aria-live="polite">Desktop: three columns.</p></section>
+<section class="workspace-panel reveal"><h2>Fix the Layout!</h2><p>Apply each design principle and observe the poster change.</p><div id="fixPoster" class="poster-demo messy"><strong>CREATIVE FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div><div class="extra-controls"><label><input type="checkbox" data-fix="aligned"> Align elements</label><label><input type="checkbox" data-fix="hierarchy"> Improve hierarchy</label><label><input type="checkbox" data-fix="spaced"> Add whitespace</label></div><p id="fixScore" aria-live="polite">0 of 3 improvements applied.</p><button class="btn btn-yellow" id="resetFix">Reset challenge</button></section><section class="learn-panel"><h2>Lesson takeaway</h2><p>Use columns and gutters to organize content; group related elements and leave breathing room.</p></section>
+<section class="learn-panel"><h2>Before & after: alignment and hierarchy</h2><p>Move the slider to reveal how a shared edge and clear heading improve a poster.</p><div class="compare" role="img" aria-label="Comparison of cluttered and aligned event posters"><div class="bad-poster"><b>CREATIVE</b><span>FESTIVAL</span><small>Saturday • Join us</small></div><div class="good-poster" id="goodPoster"><b>Creative Festival</b><span>Saturday</span><small>Join us →</small></div></div><label for="compareRange">Reveal improved design</label><input id="compareRange" type="range" min="0" max="100" value="50"><p>Notice the consistent alignment, larger headline and generous whitespace.</p></section><section class="workspace-panel reveal">
       <div class="section-header">
         <div>
           <span class="badge-status" style="background: var(--mint-bg);">Layout Media & Videos</span>
@@ -174,8 +181,8 @@
           <div class="media-frame">
             <img
               src="https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1000"
-              data-local="../assets/backgrounds/Background home.jpg"
-              data-fallback="https://drive.google.com/uc?export=view&id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp"
+              data-local="https://drive.google.com/thumbnail?sz=w1920&id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp"
+        data-fallback="https://drive.google.com/uc?export=view&id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp"
               alt="Layout and Whitespace Reference"
             />
           </div>
@@ -187,13 +194,7 @@
         <div class="media-card">
           <h3 id="layoutVideoTitle">Graphic Design Layout Tips: How to Use Grid Systems Like a Pro</h3>
           <div class="media-frame">
-            <iframe
-              id="layoutYtFrame"
-              src="https://www.youtube.com/embed/CjyG_7DTuEE"
-              title="Layout and Grid Systems YouTube Lesson"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <div id="layoutYtFrame" class="lesson-player" data-video="CjyG_7DTuEE"></div>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
             Click a row below to switch the video lesson.
@@ -206,7 +207,7 @@
           <thead>
             <tr>
               <th>Compatible Page</th>
-              <th>YouTube Video</th>
+              <th>Lesson Video</th>
               <th>Layout Focus</th>
               <th>Action</th>
             </tr>
@@ -234,16 +235,19 @@
         </table>
       </div>
     </section>
-  </main>
+</main>
 
   <script src="../js/main.js"></script>
   <script src="../js/layout.js"></script>
   <script>
     function setLayoutVideo(embedUrl, title) {
-      document.getElementById('layoutYtFrame').src = embedUrl;
+      LessonVideo.show(document.getElementById('layoutYtFrame'), embedUrl, title);
       document.getElementById('layoutVideoTitle').textContent = title;
       Design101.pipSay(`Playing "${title}"!`);
     }
   </script>
+<script src="../js/lesson-video.js"></script>
+<script src="../js/pip-chat.js"></script>
+<script src="../js/learning.js"></script>
 </body>
 </html>
