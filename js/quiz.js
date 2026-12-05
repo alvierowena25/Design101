@@ -186,12 +186,12 @@ nextBtn?.addEventListener('click', () => {
   document.querySelectorAll('[data-option]').forEach((btn) => {
     const optIndex = Number(btn.dataset.option);
     btn.disabled = true;
+    btn.classList.remove('selected', 'ans-full-green', 'ans-full-red');
+
     if (optIndex === correctIdx) {
-      btn.classList.add('is-right');
-      btn.style.outline = '3px solid #43835a';
+      btn.classList.add('ans-full-green');
     } else if (optIndex === selected && !isCorrect) {
-      btn.classList.add('is-wrong');
-      btn.style.outline = '3px solid #C92A2A';
+      btn.classList.add('ans-full-red');
     }
   });
 
@@ -209,8 +209,10 @@ function finish() {
   if (dash) dash.style.display = 'block';
 
   const totalQ = questions.length;
-  const pct = Math.round((rightCount / totalQ) * 100);
-  const weightedScore = Math.round(64 + (rightCount / totalQ) * 36);
+  const computedRight = rightCount;
+  const computedWrong = Math.max(0, totalQ - computedRight);
+  const pct = Math.round((computedRight / totalQ) * 100);
+  const weightedScore = Math.round(64 + (computedRight / totalQ) * 36);
 
   if (window.Design101 && typeof Design101.getState === 'function' && typeof Design101.saveState === 'function') {
     const state = Design101.getState();
@@ -221,12 +223,12 @@ function finish() {
   }
 
   if ($('finalScoreText')) $('finalScoreText').textContent = pct;
-  if ($('totalRightSummary')) $('totalRightSummary').textContent = rightCount;
-  if ($('totalWrongSummary')) $('totalWrongSummary').textContent = wrongCount;
+  if ($('endTotalRight')) $('endTotalRight').textContent = computedRight;
+  if ($('endTotalWrong')) $('endTotalWrong').textContent = computedWrong;
   if ($('accLabel')) $('accLabel').textContent = `${pct}%`;
   if ($('conLabel')) $('conLabel').textContent = `${Math.max(60, pct)}%`;
   if ($('scoreMessage')) {
-    $('scoreMessage').textContent = `${rightCount} Right · ${wrongCount} Wrong (out of ${totalQ})`;
+    $('scoreMessage').textContent = `${computedRight} of ${totalQ} correct.`;
   }
 
   if ($('endMemeRank') && $('endMemeLine')) {
@@ -262,7 +264,7 @@ function finish() {
     if ($('conBar')) $('conBar').style.width = `${Math.max(60, pct)}%`;
   }, 150);
 
-  window.Design101?.pipSay?.(`You got ${rightCount} right and ${wrongCount} wrong (${weightedScore}/100)!`);
+  window.Design101?.pipSay?.(`You got ${computedRight} right and ${computedWrong} wrong (${weightedScore}/100)!`);
   dash?.scrollIntoView({ block: 'start' });
 }
 
