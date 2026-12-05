@@ -7,77 +7,6 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 12px 28px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e6e8ec;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-img {
-      height: 48px;
-      width: auto;
-      border-radius: 12px;
-      display: block;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-link {
-      text-decoration: none;
-      color: #374151;
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .topbar-link:hover {
-      background-color: #f3f4f6;
-      color: #111827;
-    }
-
-    .topbar-link.is-active {
-      background-color: #7b61ff;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .topbar-progress-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background-color: #fff3c4;
-      color: #1f2937;
-      border: 1.5px solid #1f2937;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .lesson-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -212,34 +141,47 @@
       .lesson-strip, .principle-grid, .media-grid { grid-template-columns: 1fr; }
     }
   </style>
-</head>
-<body>
-  <header class="topbar">
+<link rel="stylesheet" href="../css/lesson-player.css">
+<link rel="stylesheet" href="../css/pip-chat.css">
+
+<style>
+.basics-play {margin:1.5rem 0; color:var(--text-dark,#503c50)}
+.basics-play .bp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.basics-play .bp-card{border:2px solid var(--border-dark,#57445c);border-radius:var(--radius-md,18px);padding:1.25rem;box-shadow:var(--shadow-tactile);min-width:0}
+.basics-play .bp-card:nth-child(1){background:#fff0f5}.basics-play .bp-card:nth-child(2){background:#e8efff}.basics-play .bp-card:nth-child(3){background:#e1f5e9}.basics-play .bp-card:nth-child(4){background:#fff1d3}
+.basics-play .bp-options{display:grid;gap:.65rem;margin:1rem 0}.basics-play .bp-choice{font:inherit;color:#49384f;background:#fff;border:2px solid #79677f;border-radius:12px;padding:.8rem;cursor:pointer;text-align:left;overflow-wrap:anywhere}.basics-play .bp-choice:hover{box-shadow:0 3px 0 #c6afd6}.basics-play .bp-choice:focus-visible{outline:3px solid #72519d;outline-offset:3px}.basics-play .bp-choice[data-result=right]{border-color:#287451;background:#e4f8e9}.basics-play .bp-choice[data-result=wrong]{border-color:#b94b65;background:#fff0f3}.basics-play .bp-feedback{min-height:3em;font-size:.92rem}.basics-play .bp-meter{width:100%;height:12px;accent-color:#986dc5}.basics-play .bp-sample{display:block;border-radius:8px;padding:.7rem;text-align:center;margin-bottom:.4rem}.basics-play .bp-poster{background:#fff8ee;border:2px solid #79677f;border-radius:14px;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}.basics-play .bp-poster h3{font-size:1.6rem;margin:.3rem 0}.basics-play .bp-controls{display:grid;gap:.7rem}.basics-play select{font:inherit;max-width:100%;padding:.4rem;border:1px solid #79677f;border-radius:8px;background:white;color:#49384f}.basics-play .bp-controls label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}.basics-play .bp-shapes{display:flex;gap:.5rem;justify-content:center;align-items:center;min-height:42px}.basics-play .bp-shapes span{display:inline-block;width:28px;height:28px;background:#bfa5e8;border:2px solid #68517e;border-radius:8px}.basics-play .bp-shapes .circle{border-radius:50%;background:#f4a9c5}.basics-play .bp-shapes .odd{transform:rotate(25deg);background:#f7cf80}.basics-play .bp-align{display:grid;gap:5px;padding:8px;background:#f4effa;border-radius:8px}.basics-play .bp-align i{height:8px;background:#9b80bc;border-radius:3px;display:block}.basics-play .bp-align i:nth-child(1){width:75%}.basics-play .bp-align i:nth-child(2){width:50%}.basics-play .bp-align i:nth-child(3){width:65%}.basics-play .messy i:nth-child(2){margin-left:35%}.basics-play .messy i:nth-child(3){margin-left:15%}@media(max-width:650px){.basics-play .bp-grid{grid-template-columns:1fr}}
+</style>
+<style>
+body.basics-refresh{background-color:#fff0f5;background-image:radial-gradient(circle at 12% 22%,#f7cce4 0,transparent 24%),radial-gradient(circle at 88% 38%,#d9d5ff 0,transparent 28%),radial-gradient(circle at 18% 85%,#fff0bb 0,transparent 25%),radial-gradient(#d7bfdc 1px,transparent 1px);background-size:auto,auto,auto,22px 22px;background-attachment:fixed}
+.br-hero{display:flex;align-items:center;gap:2rem;padding:2rem;border:2px solid var(--border-dark,#25212c);border-radius:28px;background:linear-gradient(120deg,#ffe1ed,#fff5df,#e5defb);box-shadow:0 7px 0 #29232f;margin:1rem 0 1.7rem}.br-hero h1{font-family:Fredoka,sans-serif;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:0 0 .6rem}.br-art{width:170px;flex-shrink:0}.br-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.br-tags span{background:white;border:2px solid #29232f;border-radius:30px;padding:.3rem .7rem;font-weight:700;font-size:.8rem}.basics-refresh .learn-panel{padding:1.3rem;border:2px dashed #a798aa;border-radius:22px;background:linear-gradient(110deg,#fff0f5,#fff8df);margin:1.4rem 0}.basics-refresh .workspace-panel{position:relative;background-color:#fffdfd;background-image:radial-gradient(#f1e5f4 1px,transparent 1px);background-size:18px 18px}.basics-refresh .workspace-panel:before{content:'';position:absolute;top:0;left:4%;right:4%;height:7px;border-radius:0 0 10px 10px;background:linear-gradient(90deg,#f28fb6,#f6cd7e,#8ed6c1,#a9a0f7);pointer-events:none}.basics-refresh .bp-card{border-radius:22px}.br-mood{width:100%;height:auto;display:block;border:2px solid #49384f;border-radius:14px;background:#fff4e9}.br-extra{background:#e8e2fa!important}.br-extra:nth-child(even){background:#ffe5ed!important}@media(max-width:600px){.br-hero{flex-direction:column;align-items:flex-start;padding:1.2rem;gap:1rem}.br-art{width:110px}}
+</style></head>
+<body class="basics-refresh">
+  <nav class="navbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
-        data-local="../assets/Logo Design101.jpeg"
+        data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
       />
     </a>
-    <nav class="topbar-nav" aria-label="Primary Navigation">
-      <a href="../index.html" class="topbar-link">Home</a>
-      <a href="basics.html" class="topbar-link is-active" aria-current="page">Basics</a>
-      <a href="colour.html" class="topbar-link">Colour</a>
-      <a href="typography.html" class="topbar-link">Typography</a>
-      <a href="layout.html" class="topbar-link">Layout</a>
-      <a href="lab.html" class="topbar-link">Lab</a>
-      <a href="quiz.html" class="topbar-link">Quiz &amp; Comments</a>
-    </nav>
-    <div class="topbar-progress-pill" id="globalProgressPill" aria-live="polite">
-      <span aria-hidden="true">⭐</span>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="basics.html" class="active">Basics</a></li>
+      <li><a href="colour.html">Colour</a></li>
+      <li><a href="typography.html">Typography</a></li>
+      <li><a href="layout.html">Layout</a></li>
+      <li><a href="lab.html">Lab</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    </ul>
+    <div class="nav-progress-pill">
+      <span>⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
-  </header>
+  </nav>
 
-  <main class="container">
+  <main class="container"><section class="br-hero"><svg class="br-art" viewBox="0 0 180 150" aria-hidden="true"><g stroke="#29232f" stroke-width="3"><rect x="16" y="22" width="112" height="105" rx="18" fill="#29232f"/><rect x="12" y="15" width="112" height="105" rx="18" fill="#fff4d0"/><rect x="24" y="29" width="85" height="18" rx="7" fill="#f5a9c9"/><rect x="24" y="57" width="38" height="44" rx="8" fill="#b9a5ef"/><path d="M72 62h28M72 74h28M72 86h20" stroke-linecap="round"/><circle cx="139" cy="104" r="26" fill="#bde7df"/><path d="M139 86v36M121 104h36" stroke-linecap="round"/></g><path d="M145 10l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#f8ca65"/></svg><div><h1>Let's play with design! ✨</h1><p>Little choices make a big difference. Explore how contrast, hierarchy, alignment and repetition turn a messy idea into a lovely design.</p><div class="br-tags"><span>✦ Contrast</span><span>★ Hierarchy</span><span>▤ Alignment</span><span>♡ Repetition</span></div></div></section><section class="learn-panel"><h2>Learning objectives</h2><p>🎯 Identify contrast, hierarchy, alignment and repetition, then apply them in playful design challenges.</p></section>
     <section class="lesson-strip reveal">
       <a href="basics.html" class="mini-card card-pink current">
         <strong>1. Design Basics</strong>
@@ -311,40 +253,37 @@
       </div>
     </section>
 
-    <section class="workspace-panel reveal">
+    <section class="workspace-panel basics-play" id="basicsActivities">
+<div class="section-header"><div><span class="badge-status" style="background:var(--pink-bg)">✦ Pip's Practice Corner</span><h2>Little challenges, big creativity!</h2></div><button type="button" class="btn btn-pink" id="bpReset">↻ Try again</button></div>
+<p>Explore four design principles and build your own mini poster. You can retry each challenge as often as you like.</p><p id="bpProgress" role="status">0 / 7 activities mastered</p><progress class="bp-meter" id="bpMeter" max="7" value="0" aria-label="Activities mastered"></progress>
+<div class="bp-grid" style="margin-top:1rem">
+<article class="bp-card" data-task="contrast"><h3>01 · Contrast detective 🔎</h3><p>Which label is easier to read?</p><div class="bp-options"><button class="bp-choice" type="button" data-correct="false"><span class="bp-sample" style="background:#fff0c9;color:#e4c98d">Creative Club</span> A · Similar light colours</button><button class="bp-choice" type="button" data-correct="true"><span class="bp-sample" style="background:#fff0c9;color:#49384f">Creative Club</span> B · Dark text on a light background</button></div><p class="bp-feedback" role="status">Choose a label to investigate.</p></article>
+<article class="bp-card" data-task="hierarchy"><h3>02 · Find the focal point ⭐</h3><p>Which poster gives the event title the strongest visual priority?</p><div class="bp-options"><button class="bp-choice" type="button" data-correct="true"><span class="bp-sample" style="background:#f4e8ff"><strong style="font-size:1.5rem">Art Fair</strong><br><small>Saturday · 10 AM</small></span>A · Large title, smaller details</button><button class="bp-choice" type="button" data-correct="false"><span class="bp-sample" style="background:#f4e8ff">Art Fair<br><strong style="font-size:1.5rem">Saturday · 10 AM</strong></span>B · Details dominate</button></div><p class="bp-feedback" role="status">Look for the first thing your eyes notice.</p></article>
+<article class="bp-card" data-task="alignment"><h3>03 · Line it up 📐</h3><p>Which arrangement creates a consistent left edge?</p><div class="bp-options"><button class="bp-choice" type="button" data-correct="false"><span class="bp-align messy" aria-hidden="true"><i></i><i></i><i></i></span>A · Scattered edges</button><button class="bp-choice" type="button" data-correct="true"><span class="bp-align" aria-hidden="true"><i></i><i></i><i></i></span>B · Shared left edge</button></div><p class="bp-feedback" role="status">Find the more organised arrangement.</p></article>
+<article class="bp-card" data-task="repetition"><h3>04 · Pattern party 🌸</h3><p>Which pattern repeats shapes and colours consistently?</p><div class="bp-options"><button class="bp-choice" type="button" data-correct="true"><span class="bp-shapes" aria-hidden="true"><span></span><span class="circle"></span><span></span><span class="circle"></span></span>A · Square, circle, square, circle</button><button class="bp-choice" type="button" data-correct="false"><span class="bp-shapes" aria-hidden="true"><span class="odd"></span><span class="circle"></span><span class="circle"></span><span></span></span>B · Mixed, irregular sequence</button></div><p class="bp-feedback" role="status">Spot the repeating visual rhythm.</p></article>
+<article class="bp-card br-extra" data-task="space"><h3>05 · Breathing room ☁</h3><p>Which card gives its message more breathing room?</p><div class="bp-options"><button type="button" class="bp-choice" data-correct="false"><span class="bp-sample" style="background:#fff4df;padding:2px">Art Club<br>Join us today!</span>Tightly packed text</button><button type="button" class="bp-choice" data-correct="true"><span class="bp-sample" style="background:#fff4df;padding:20px">Art Club<br>Join us today!</span>Generous space around text</button></div><p class="bp-feedback" role="status">Choose your favourite solution.</p></article><article class="bp-card br-extra" data-task="proximity"><h3>06 · Find the friends ♡</h3><p>Which layout groups the event date with its time?</p><div class="bp-options"><button type="button" class="bp-choice" data-correct="true"><span class="bp-sample" style="background:#fff4df;padding:12px">Saturday · 10 AM<br>Art Club</span>Date and time together</button><button type="button" class="bp-choice" data-correct="false"><span class="bp-sample" style="background:#fff4df;padding:12px">Saturday<br>Art Club<br>10 AM</span>Date separated from time</button></div><p class="bp-feedback" role="status">Choose your favourite solution.</p></article></div><article class="bp-card" data-task="studio" style="margin-top:1rem;background:#f5eafa"><h3>07 · Pip's mini poster makeover 🎨</h3><p>Make the event title stand out, improve readability and organise the text with a shared left edge.</p><div class="bp-poster" id="bpPoster"><small>DESIGN101 CREATIVE CLUB</small><h3>Bloom & Create</h3><p>Saturday · 10 AM<br>Bring your imagination!</p><strong>Join the workshop →</strong></div><div class="bp-controls"><label>Text contrast <select id="bpContrast"><option value="low">Soft pink text</option><option value="high">Deep plum text</option></select></label><label>Title hierarchy <select id="bpHierarchy"><option value="flat">Same size</option><option value="strong">Large headline</option></select></label><label>Alignment <select id="bpAlignment"><option value="mixed">Mixed alignment</option><option value="left">Consistent left alignment</option></select></label></div><button type="button" class="btn btn-mint" id="bpCheck" style="margin-top:1rem">✓ Check my makeover</button><p class="bp-feedback" role="status">Experiment with the controls, then check your design.</p></article><p id="bpCelebration" role="status" style="margin-top:1rem;font-weight:bold"></p></section>
+    <section class="learn-panel"><h2>Lesson takeaway</h2><p>Use contrast to highlight a focal point; repeat visual elements and align related content.</p></section>
+<section class="workspace-panel reveal">
       <div class="section-header">
         <div>
           <span class="badge-status" style="background: var(--pink-bg);">Basics Media & Videos</span>
-          <h2 style="margin-top: 0.35rem;">🖼️ Visual Reference & YouTube Video Table</h2>
+          <h2 style="margin-top: 0.35rem;">🖼️ Visual Reference & Video Table</h2>
         </div>
       </div>
 
       <div class="media-grid">
         <div class="media-card">
           <h3>Hierarchy & Contrast Moodboard</h3>
-          <div class="media-frame">
-            <img
-              src="https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1000"
-              data-local="../assets/backgrounds/Background home.jpg"
-              data-fallback="https://drive.google.com/uc?export=view&id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp"
-              alt="Design Basics Visual Reference"
-            />
-          </div>
+<svg class="br-mood" viewBox="0 0 420 280" role="img" aria-label="Pastel moodboard demonstrating strong headline hierarchy, readable contrast, aligned text and repeated shapes"><rect width="420" height="280" rx="14" fill="#fff4e9"/><rect x="14" y="14" width="190" height="252" rx="12" fill="#f5d8e8" stroke="#49384f" stroke-width="2"/><g fill="#49384f" font-family="Fredoka, sans-serif"><text x="30" y="43" font-size="11">CREATIVE CLUB</text><text x="30" y="80" font-size="29" font-weight="bold">Bloom</text><text x="30" y="110" font-size="29" font-weight="bold">&amp; Create</text><text x="30" y="142" font-size="13">Saturday · 10 AM</text><text x="30" y="160" font-size="11">Bring your imagination!</text></g><rect x="30" y="180" width="150" height="30" rx="12" fill="#49384f"/><text x="105" y="199" text-anchor="middle" fill="white" font-size="12">JOIN US →</text><g stroke="#49384f" stroke-width="2"><circle cx="48" cy="235" r="10" fill="#f8d47d"/><circle cx="76" cy="235" r="10" fill="#bce5d9"/><circle cx="104" cy="235" r="10" fill="#f8d47d"/></g><g font-family="Fredoka, sans-serif" fill="#49384f" font-size="13"><rect x="220" y="14" width="186" height="76" rx="12" fill="#e7defa"/><text x="232" y="37" font-weight="bold">01 · Hierarchy</text><text x="232" y="60" font-size="20" font-weight="bold">Big headline</text><text x="232" y="77" font-size="10">Small supporting details</text><rect x="220" y="100" width="186" height="76" rx="12" fill="#fff"/><text x="232" y="122" font-weight="bold">02 · Contrast</text><rect x="232" y="133" width="76" height="28" rx="6" fill="#49384f"/><text x="270" y="151" fill="white" text-anchor="middle">Aa</text><rect x="318" y="133" width="76" height="28" rx="6" fill="#ffe6a6"/><text x="356" y="151" text-anchor="middle">Aa</text><rect x="220" y="186" width="186" height="80" rx="12" fill="#d9f0e5"/><text x="232" y="208" font-weight="bold">03 · Alignment</text><path d="M232 222h145M232 235h100M232 248h125" stroke="#49384f" stroke-width="5" stroke-linecap="round"/></g></svg>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
-            Soft pastel tones and clean spacing keep focal elements easy to scan.
+            An original visual example: a large headline creates hierarchy, dark text improves contrast, shared edges organise information and repeated circles create rhythm.
           </p>
         </div>
 
         <div class="media-card">
           <h3 id="basicsVideoTitle">The FULL Guide To Visual Hierarchy</h3>
           <div class="media-frame">
-            <iframe
-              id="basicsYtFrame"
-              src="https://www.youtube.com/embed/5yjYe9aDSBM"
-              title="Design Basics YouTube Guide"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <div id="basicsYtFrame" class="lesson-player" data-video="5yjYe9aDSBM"></div>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
             Select any row in the table below to switch the video above.
@@ -357,7 +296,7 @@
           <thead>
             <tr>
               <th>Compatible Page</th>
-              <th>YouTube Video</th>
+              <th>Lesson Video</th>
               <th>Basics Focus</th>
               <th>Action</th>
             </tr>
@@ -417,10 +356,16 @@
     });
 
     function setBasicsVideo(embedUrl, title) {
-      document.getElementById('basicsYtFrame').src = embedUrl;
+      LessonVideo.show(document.getElementById('basicsYtFrame'), embedUrl, title);
       document.getElementById('basicsVideoTitle').textContent = title;
       Design101.pipSay(`Playing "${title}"!`);
     }
   </script>
+<script src="../js/lesson-video.js"></script>
+<script src="../js/pip-chat.js"></script>
+
+<script>
+(()=>{const root=document.getElementById('basicsActivities');const mastered=new Set();const explanations={space:'Whitespace separates content and makes it easier to read.',proximity:'Related information should be grouped together so readers understand the connection.',contrast:'Dark text creates stronger contrast and improves readability.',hierarchy:'A larger title establishes a focal point before supporting details.',alignment:'A shared edge connects related elements and makes scanning easier.',repetition:'Repeating shapes and colours creates rhythm and visual unity.'};function update(){root.querySelector('#bpProgress').textContent=mastered.size+' / 7 activities mastered';root.querySelector('#bpMeter').value=mastered.size;root.querySelector('#bpCelebration').textContent=mastered.size===7?'✦ Amazing work! You mastered all seven practice activities. Pip is proud of you!':'';}root.querySelectorAll('.bp-choice').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('[data-task]');const correct=btn.dataset.correct==='true';card.querySelectorAll('.bp-choice').forEach(b=>delete b.dataset.result);btn.dataset.result=correct?'right':'wrong';card.querySelector('.bp-feedback').textContent=(correct?'✓ Lovely work! ':'Try again! ')+explanations[card.dataset.task];if(correct)mastered.add(card.dataset.task);update();}));const c=root.querySelector('#bpContrast'),h=root.querySelector('#bpHierarchy'),a=root.querySelector('#bpAlignment'),poster=root.querySelector('#bpPoster');function preview(){poster.style.color=c.value==='high'?'#49384f':'#d6b4c5';poster.querySelector('h3').style.fontSize=h.value==='strong'?'2rem':'1rem';poster.style.textAlign=a.value==='left'?'left':'center';poster.querySelector('p').style.textAlign=a.value==='left'?'left':'right';} [c,h,a].forEach(el=>el.addEventListener('change',preview));root.querySelector('#bpCheck').addEventListener('click',()=>{const ok=c.value==='high'&&h.value==='strong'&&a.value==='left';root.querySelector('[data-task=studio] .bp-feedback').textContent=ok?'✓ Beautiful makeover! Strong contrast, clear hierarchy and consistent alignment.':'Almost! Try '+[c.value!=='high'?'stronger text contrast':'',h.value!=='strong'?'a larger headline':'',a.value!=='left'?'a shared left edge':''].filter(Boolean).join(', ')+'.';if(ok)mastered.add('studio');update();});root.querySelector('#bpReset').addEventListener('click',()=>{mastered.clear();root.querySelectorAll('.bp-choice').forEach(b=>delete b.dataset.result);root.querySelectorAll('.bp-feedback').forEach(p=>p.textContent='Ready for another try!');[c,h,a].forEach(el=>el.selectedIndex=0);preview();update();});preview();update();})();
+</script>
 </body>
 </html>
