@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
+    body {
+      min-height: 100vh;
+      background-color: #f8f6fc;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+        url("../assets/backgrounds/Background home.jpg"),
+        url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      background-repeat: no-repeat, no-repeat, no-repeat;
+      background-attachment: fixed, fixed, fixed;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -78,17 +91,181 @@
       flex-shrink: 0;
     }
 
+    /* ===== GAME QUIZ STYLES ===== */
+    #quizSection {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0.85rem 0 1.15rem;
+      padding: 0.75rem 1rem;
+      background: #FAF8F5;
+      border: 2px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      box-shadow: 0 3px 0 var(--border-dark);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 2px solid var(--border-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: #FFF;
+    }
+
+    .hud-pill.right-pill { background: var(--mint-bg); }
+    .hud-pill.wrong-pill { background: #FFE5E5; }
+    .hud-pill.streak-pill { background: var(--yellow-bg); }
+
     .quiz-option {
       display: block;
       width: 100%;
       text-align: left;
       margin-bottom: 0.75rem;
       background: #FFF;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .quiz-option:hover:not(:disabled) {
+      transform: translateX(4px);
     }
     .quiz-option.selected {
       background: var(--lavender-bg);
       border-color: var(--purple-accent);
+      box-shadow: 0 4px 0 var(--border-dark);
     }
+    .quiz-option.is-right {
+      background: #D8F3DC !important;
+      border-color: #287451 !important;
+      animation: popBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .quiz-option.is-wrong {
+      background: #FFE5E5 !important;
+      border-color: #C92A2A !important;
+      animation: gentleShake 0.36s ease;
+    }
+
+    .meme-banner {
+      display: none;
+      margin: 0.85rem 0;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-dark);
+      box-shadow: 0 4px 0 var(--border-dark);
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .meme-banner.show {
+      display: flex;
+      animation: popBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .meme-banner.is-win {
+      background: linear-gradient(120deg, #D8F3DC, #FFF1C1);
+    }
+    .meme-banner.is-bonk {
+      background: linear-gradient(120deg, #FFE5E5, #FAD2E1);
+    }
+    .meme-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: #FFF;
+      border: 2px solid var(--border-dark);
+    }
+
+    .yeay-pop {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      z-index: 999;
+      pointer-events: none;
+      background: #FFF1C1;
+      color: #232129;
+      border: 3px solid #232129;
+      border-radius: 999px;
+      padding: 0.65rem 1.6rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 700;
+      box-shadow: 0 8px 0 #232129;
+      opacity: 0;
+    }
+    .yeay-pop.active {
+      animation: yeayBurst 0.95s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      z-index: 998;
+      pointer-events: none;
+      font-size: 1.35rem;
+      animation: confettiFall 1.15s ease-out forwards;
+    }
+
+    @keyframes yeayBurst {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.35) rotate(-10deg); }
+      25% { opacity: 1; transform: translate(-50%, -55%) scale(1.15) rotate(6deg); }
+      55% { opacity: 1; transform: translate(-50%, -65%) scale(1) rotate(-4deg); }
+      100% { opacity: 0; transform: translate(-50%, -95%) scale(0.85) rotate(4deg); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(65vh) rotate(260deg); opacity: 0; }
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .summary-tally-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .tally-box {
+      background: #FFF;
+      border: 2px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      text-align: center;
+      box-shadow: 0 3px 0 var(--border-dark);
+    }
+    .tally-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: block;
+    }
+
     .score-hero-card {
       background: var(--yellow-bg);
       border: 2px solid var(--border-dark);
@@ -189,15 +366,21 @@
     @media (max-width: 900px) {
       .reviews-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 768px) {
+      body { background-attachment: scroll, scroll, scroll; }
+    }
     @media (max-width: 640px) {
       .feedback-form-grid { grid-template-columns: 1fr; }
     }
   </style>
-<link rel="stylesheet" href="../css/feature2.css"><link rel="stylesheet" href="../css/lesson-player.css">
-<link rel="stylesheet" href="../css/pip-chat.css">
-<link rel="stylesheet" href="../css/learning.css">
+  <link rel="stylesheet" href="../css/feature2.css" />
+  <link rel="stylesheet" href="../css/lesson-player.css" />
+  <link rel="stylesheet" href="../css/pip-chat.css" />
+  <link rel="stylesheet" href="../css/learning.css" />
 </head>
 <body>
+  <div class="yeay-pop" id="yeayPop" aria-hidden="true">🎉 YEAY!! ✨</div>
+
   <header class="topbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
@@ -227,11 +410,28 @@
     <!-- Quiz Section -->
     <div class="workspace-panel reveal" id="quizSection">
       <div class="section-header">
-        <h1>🏆 Quiz & Learning Feedback</h1>
+        <h1>🏆 Quiz &amp; Learning Feedback</h1>
         <span class="badge-status" style="background: var(--lavender-bg);" id="questionCounter">Question 1 of 12</span>
       </div>
-      <progress id="quizProgress" max="12" value="0" aria-label="Quiz progress" style="width:100%"></progress><h3 id="questionText" style="margin-bottom: 1.25rem;"></h3>
-      <div id="optionsContainer"></div><p id="answerFeedback" aria-live="polite" style="margin:12px 0"></p>
+
+      <div class="game-hud" aria-label="Quiz game status">
+        <div class="hud-stats">
+          <span class="hud-pill right-pill">✅ Right: <span id="liveRightCount">0</span></span>
+          <span class="hud-pill wrong-pill">❌ Wrong: <span id="liveWrongCount">0</span></span>
+          <span class="hud-pill streak-pill">🔥 Streak: <span id="liveStreakCount">0</span></span>
+        </div>
+        <span class="badge-status" style="background: var(--blue-bg);" id="gameModeBadge">Arcade Mode</span>
+      </div>
+
+      <progress id="quizProgress" max="12" value="0" aria-label="Quiz progress" style="width:100%"></progress>
+      <h3 id="questionText" style="margin: 1rem 0 1.25rem;"></h3>
+      <div id="optionsContainer"></div>
+
+      <div class="meme-banner" id="memeBanner" aria-live="polite">
+        <span id="answerFeedback"></span>
+        <span class="meme-tag" id="memeCaption">u did it! ✨</span>
+      </div>
+
       <button type="button" class="btn btn-primary" id="nextQuestionBtn" style="margin-top: 0.75rem;">Submit Answer →</button>
     </div>
 
@@ -245,24 +445,38 @@
       <div class="split-studio" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.75rem; align-items: start;">
         <div>
           <div class="score-hero-card">
-            <span class="badge-status">OVERALL MASTERY & SCORE</span>
+            <span class="badge-status" id="endMemeRank">OVERALL MASTERY &amp; SCORE</span>
             <div style="font-family: 'Fredoka', sans-serif; font-size: 3.5rem; font-weight: 700; margin: 0.5rem 0;">
-              🏆 <span id="finalScoreText">94</span>/100
+              🏆 <span id="finalScoreText">0</span>%
             </div>
-            <p id="scoreMessage" style="font-size: 0.9rem; font-weight: 600;">Your results will appear here.</p>
+            <p id="scoreMessage" style="font-size: 0.95rem; font-weight: 700;">Your results will appear here.</p>
+            <p id="endMemeLine" style="font-size: 0.9rem; margin-top: 0.35rem; color: var(--text-muted);"></p>
+
+            <div class="summary-tally-grid">
+              <div class="tally-box" style="background: #E4F8E9;">
+                <span style="font-size: 0.8rem; font-weight: 700;">TOTAL RIGHT ✅</span>
+                <span class="tally-num" id="totalRightSummary">0</span>
+              </div>
+              <div class="tally-box" style="background: #FFE5E5;">
+                <span style="font-size: 0.8rem; font-weight: 700;">TOTAL WRONG ❌</span>
+                <span class="tally-num" id="totalWrongSummary">0</span>
+              </div>
+            </div>
           </div>
 
           <div style="margin-top: 1.5rem;">
             <div class="meter-row">
-              <div class="meter-label"><span>ACCURACY</span><span id="accLabel">100%</span></div>
+              <div class="meter-label"><span>ACCURACY</span><span id="accLabel">0%</span></div>
               <div class="meter-track"><div class="meter-fill" id="accBar" style="background: var(--pink-accent);"></div></div>
             </div>
-<h3>Performance by topic</h3><div id="topicResults"></div><p>Review: <span id="recommendation"></span></p>
+            <h3>Performance by topic</h3>
+            <div id="topicResults"></div>
+            <p>Review: <span id="recommendation"></span></p>
           </div>
         </div>
 
         <div style="background: #FAF8F5; border: 2px solid var(--border-dark); border-radius: var(--radius-md); padding: 1.5rem;">
-          <h3 style="margin-bottom: 0.75rem;">💡 Helpful Tips & Suggestions</h3>
+          <h3 style="margin-bottom: 0.75rem;">💡 Helpful Tips &amp; Suggestions</h3>
           <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; color: var(--text-muted);">
             <li><strong>Visual Hierarchy:</strong> Establish a clear focal point using scale and contrast before adding extra details.</li>
             <li><strong>Colour Harmony:</strong> Test foreground and background pairs in Colour Theory to keep text legible.</li>
@@ -314,7 +528,7 @@
       <div class="section-header">
         <div>
           <span class="badge-status" style="background: var(--pink-bg);">Share Your Thoughts</span>
-          <h2 style="margin-top: 0.35rem;">💬 Learner Feedback & Review Form</h2>
+          <h2 style="margin-top: 0.35rem;">💬 Learner Feedback &amp; Review Form</h2>
         </div>
       </div>
       <p style="color: var(--text-muted);">
@@ -333,7 +547,7 @@
             <option value="Design Basics">1. Design Basics</option>
             <option value="Colour Theory">2. Colour Theory</option>
             <option value="Typography">3. Typography</option>
-            <option value="Layout & Grids">4. Layout & Grids</option>
+            <option value="Layout & Grids">4. Layout &amp; Grids</option>
             <option value="Design Lab">Design Lab Studio</option>
           </select>
         </div>
@@ -539,7 +753,7 @@
     renderFeedbackTable();
     renderLessonTable();
   </script>
-<script src="../js/pip-chat.js"></script>
-<script src="../js/learning.js"></script>
+  <script src="../js/pip-chat.js"></script>
+  <script src="../js/learning.js"></script>
 </body>
 </html>
