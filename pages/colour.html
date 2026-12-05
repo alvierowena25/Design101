@@ -7,90 +7,6 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
-    body {
-      min-height: 100vh;
-      background-color: #f8f6fc;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-        url("../assets/backgrounds/Background home.jpg"),
-        url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
-      background-size: cover, cover, cover;
-      background-position: center, center, center;
-      background-repeat: no-repeat, no-repeat, no-repeat;
-      background-attachment: fixed, fixed, fixed;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 12px 28px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e6e8ec;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-img {
-      height: 48px;
-      width: auto;
-      border-radius: 12px;
-      display: block;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-link {
-      text-decoration: none;
-      color: #374151;
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .topbar-link:hover {
-      background-color: #f3f4f6;
-      color: #111827;
-    }
-
-    .topbar-link.is-active {
-      background-color: #7b61ff;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .topbar-progress-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background-color: #fff3c4;
-      color: #1f2937;
-      border: 1.5px solid #1f2937;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .swatch-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -177,12 +93,7 @@
       border-bottom: 2px solid var(--border-dark);
     }
     .design-table tr:last-child td { border-bottom: none; }
-    @media (max-width: 768px) {
-      body {
-        background-attachment: scroll, scroll, scroll;
-      }
-      .swatch-grid, .media-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 768px) { .swatch-grid, .media-grid { grid-template-columns: 1fr; } }
 
     /* ===== CUTE LAYER (hanya halaman ini) ===== */
     .workspace-panel { position: relative; border-radius: 30px; border-width: 2.5px; padding: 2rem 1.75rem; box-shadow: 0 7px 0 rgba(35,33,41,.14), 0 24px 40px rgba(124,93,250,.10); background-image: radial-gradient(rgba(124,93,250,.07) 1.5px, transparent 1.5px); background-size: 22px 22px; }
@@ -283,7 +194,7 @@
 <link rel="stylesheet" href="../css/learning.css">
 </head>
 <body>
-  <header class="topbar">
+  <nav class="navbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
@@ -293,20 +204,20 @@
         class="brand-logo-img"
       />
     </a>
-    <nav class="topbar-nav" aria-label="Primary Navigation">
-      <a href="../index.html" class="topbar-link">Home</a>
-      <a href="basics.html" class="topbar-link">Basics</a>
-      <a href="colour.html" class="topbar-link is-active" aria-current="page">Colour</a>
-      <a href="typography.html" class="topbar-link">Typography</a>
-      <a href="layout.html" class="topbar-link">Layout</a>
-      <a href="lab.html" class="topbar-link">Lab</a>
-      <a href="quiz.html" class="topbar-link">Quiz &amp; Comments</a>
-    </nav>
-    <div class="topbar-progress-pill" id="globalProgressPill" aria-live="polite">
-      <span aria-hidden="true">⭐</span>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="basics.html">Basics</a></li>
+      <li><a href="colour.html" class="active">Colour</a></li>
+      <li><a href="typography.html">Typography</a></li>
+      <li><a href="layout.html">Layout</a></li>
+      <li><a href="lab.html">Lab</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="dashboard.html">My Learning</a></li></ul>
+    <div class="nav-progress-pill">
+      <span>⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
-  </header>
+  </nav>
 
   <main class="container"><section class="cute-hero" aria-label="Colour theory welcome">
       <div class="hero-art" aria-hidden="true"><div class="wheel"></div><span class="dot a"></span><span class="dot b"></span><span class="dot c"></span></div>
@@ -386,9 +297,9 @@
           <h3>Pastel Harmony Inspiration</h3>
           <div class="media-frame">
             <img
-            src="https://drive.google.com/thumbnail?id=1Kg-CJSWd5MyY6mvcDZtXgwNRHQTGM_vx&sz=w1000"
-            data-fallback="https://drive.google.com/uc?export=view&id=1Kg-CJSWd5MyY6mvcDZtXgwNRHQTGM_vx"
-            alt="Pastel Colour Harmony Reference"
+          src="https://drive.google.com/thumbnail?id=1Kg-CJSWd5MyY6mvcDZtXgwNRHQTGM_vx&sz=w1000"
+          data-fallback="https://drive.google.com/uc?export=view&id=1Kg-CJSWd5MyY6mvcDZtXgwNRHQTGM_vx"
+          alt="Pastel Colour Harmony Reference"
           />
           </div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
@@ -396,19 +307,15 @@
           </p>
         </div>
 
-      <div class="media-card">
-        <h3>Colour Theory Video Lesson</h3>
-        <div class="media-frame">
-          <iframe
-            src="https://drive.google.com/file/d/1siB1_nhuJSkinRZ739Qn4xuwMZOYP2YR/preview"
-            allow="autoplay"
-            allowfullscreen>
-          </iframe>
+        <div class="media-card">
+          <h3 id="colourVideoTitle">Choosing Colors with Color Harmonies & the Color Wheel</h3>
+          <div class="media-frame">
+            <div id="colourYtFrame" class="lesson-player" data-video="HjjIX1m_pGU"></div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Click a row below to switch the video lesson.
+          </p>
         </div>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Watch this video to learn more about Colour Theory.
-        </p>
-</div>
       </div>
 
       <div class="table-wrap">
@@ -426,19 +333,19 @@
               <td><span class="badge-status" style="background: var(--blue-bg);">colour.html</span></td>
               <td><strong>Choosing Colors with Color Harmonies & the Color Wheel</strong></td>
               <td>Color wheel & harmony rules</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https://www.youtube.com/embed/HjjIX1m_pGU', 'Choosing Colors with Color Harmonies & the Color Wheel')">▶ Play</button></td>
+              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https:https://youtu.be/YeI6Wqn4I78?si=31k95BxLwg742PmP', 'Choosing Colors with Color Harmonies & the Color Wheel')">▶ Play</button></td>
             </tr>
             <tr>
               <td><span class="badge-status" style="background: var(--pink-bg);">basics.html</span></td>
               <td><strong>The FULL Guide To Visual Hierarchy</strong></td>
               <td>Using contrast for focal points</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https://www.youtube.com/embed/5yjYe9aDSBM', 'The FULL Guide To Visual Hierarchy')">▶ Play</button></td>
+              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https:https://youtu.be/kK1TOpI948o?si=Pdhc9Q1EsWYOiP1I', 'The FULL Guide To Visual Hierarchy')">▶ Play</button></td>
             </tr>
             <tr>
               <td><span class="badge-status" style="background: var(--yellow-bg);">lab.html</span></td>
               <td><strong>White Space in Graphic Design: Make Your Designs Look Clean</strong></td>
               <td>Pairing colour fills with breathing room</td>
-              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https://www.youtube.com/embed/Q5n0H-nHNKs', 'White Space in Graphic Design: Make Your Designs Look Clean')">▶ Play</button></td>
+              <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setColourVideo('https:https://youtu.be/Q5n0H-nHNKs?si=6LwXZe1gX9Saf3Sl', 'White Space in Graphic Design: Make Your Designs Look Clean')">▶ Play</button></td>
             </tr>
           </tbody>
         </table>
