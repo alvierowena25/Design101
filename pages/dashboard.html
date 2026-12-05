@@ -7,16 +7,16 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
-<link rel="stylesheet" href="../css/lesson-player.css">
-<link rel="stylesheet" href="../css/pip-chat.css">
-<link rel="stylesheet" href="../css/learning.css">
+  <link rel="stylesheet" href="../css/lesson-player.css" />
+  <link rel="stylesheet" href="../css/pip-chat.css" />
+  <link rel="stylesheet" href="../css/learning.css" />
 </head>
 <body>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary navigation">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
-        src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
-        data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
+        src="../assets/Logo Design101.jpeg"
+        data-local="../assets/Logo Design101.jpeg"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
@@ -24,30 +24,92 @@
     </a>
 
     <ul class="nav-links">
-      <li><a href="../index.html" >Home</a></li>
+      <li><a href="../index.html">Home</a></li>
       <li class="nav-dropdown">
-        <a href="basics.html">Lessons ▾</a>
+        <a href="basics.html" aria-expanded="false">Lessons ▾</a>
         <ul class="dropdown-menu">
           <li><a href="basics.html">1. Design Basics</a></li>
           <li><a href="colour.html">2. Colour Theory</a></li>
           <li><a href="typography.html">3. Typography</a></li>
-          <li><a href="layout.html">4. Layout & Grid</a></li>
+          <li><a href="layout.html">4. Layout &amp; Grid</a></li>
         </ul>
       </li>
       <li><a href="lab.html">Design Lab</a></li>
-      <li><a href="quiz.html">Quiz & Feedback</a></li>
-    <li><a href="dashboard.html">My Learning</a></li></ul>
+      <li><a href="quiz.html">Quiz &amp; Comments</a></li>
+      <li><a href="dashboard.html" class="active" aria-current="page">My Learning</a></li>
+    </ul>
 
     <div class="nav-progress-pill" id="globalProgressPill">
-      <span>⭐</span>
+      <span aria-hidden="true">⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
   </nav>
 
-  <main class="container"><section class="hero"><h1>My Learning Journey</h1><p>Collect learning badges as you explore. No account needed; progress stays in this browser.</p></section><section class="learn-panel"><h2>Your progress</h2><progress id="journeyProgress" max="4" value="0"></progress><p id="journeySummary" aria-live="polite"></p><div id="journeyLessons" class="learn-grid"></div><p id="journeyQuiz"></p><a class="btn btn-pink" id="continueLearning" href="basics.html">Continue learning</a></section><section class="learn-panel"><h2>Achievement badges</h2><div id="journeyBadges" class="learn-grid"></div></section><section class="learn-panel"><h2>Certificate of completion</h2><p>Complete all four lessons and score at least 75% in the quiz to unlock your certificate, including every badge earned.</p><label for="certificateName">Your name</label><input id="certificateName" maxlength="70" placeholder="Student name"><button class="btn btn-mint" id="certificateDownload" disabled>Download certificate (PNG)</button><p id="certificateStatus" aria-live="polite"></p></section><section class="learn-panel"><h2>Glossary & references</h2><label for="glossarySearch">Search terms</label><input id="glossarySearch" type="search" placeholder="e.g. hierarchy"><dl id="glossary"><dt>Hierarchy</dt><dd>Visual ordering of importance.</dd><dt>Contrast</dt><dd>Difference between visual elements.</dd><dt>Kerning</dt><dd>Spacing between specific letter pairs.</dd><dt>Leading</dt><dd>Vertical spacing between lines.</dd><dt>Gutter</dt><dd>Space between grid columns.</dd><dt>Proximity</dt><dd>Grouping related elements.</dd><dt>Whitespace</dt><dd>Empty space that improves clarity.</dd></dl><h3>Further reading</h3><p><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">W3C — Introduction to web accessibility</a></p><p><a href="https://www.adobe.com/creativecloud/design/discover/graphic-design.html">Adobe — Graphic design</a></p><p><a href="https://color.adobe.com/create/color-wheel">Adobe Color — Colour wheel</a></p></section><section class="learn-panel"><h2>Start again</h2><button class="btn" id="resetJourney">Reset learning progress</button></section></main>
+  <main class="container">
+    <section class="hero">
+      <h1>My Learning Journey</h1>
+      <p>Collect learning badges as you explore. No account needed; progress stays in this browser.</p>
+    </section>
+
+    <section class="learn-panel" aria-labelledby="progressTitle">
+      <h2 id="progressTitle">Your progress</h2>
+      <progress id="journeyProgress" max="4" value="0"></progress>
+      <p id="journeySummary" aria-live="polite"></p>
+      <div id="journeyLessons" class="learn-grid"></div>
+      <p id="journeyQuiz"></p>
+      <a class="btn btn-pink" id="continueLearning" href="basics.html">Continue learning</a>
+    </section>
+
+    <section class="learn-panel" aria-labelledby="badgesTitle">
+      <h2 id="badgesTitle">Achievement badges</h2>
+      <div id="journeyBadges" class="learn-grid"></div>
+    </section>
+
+    <section class="learn-panel" aria-labelledby="certificateTitle">
+      <h2 id="certificateTitle">Certificate of completion</h2>
+      <p>Complete all four lessons and score at least 75% in the quiz to unlock your certificate, including every badge earned.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.75rem;">
+        <label for="certificateName">Your name</label>
+        <input id="certificateName" type="text" maxlength="70" placeholder="Student name" />
+        <button type="button" class="btn btn-mint" id="certificateDownload" disabled>Download certificate (PNG)</button>
+      </div>
+      <p id="certificateStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="learn-panel" aria-labelledby="glossaryTitle">
+      <h2 id="glossaryTitle">Glossary &amp; references</h2>
+      <label for="glossarySearch">Search terms</label>
+      <input id="glossarySearch" type="search" placeholder="e.g. hierarchy" />
+      <dl id="glossary">
+        <dt>Hierarchy</dt>
+        <dd>Visual ordering of importance.</dd>
+        <dt>Contrast</dt>
+        <dd>Difference between visual elements.</dd>
+        <dt>Kerning</dt>
+        <dd>Spacing between specific letter pairs.</dd>
+        <dt>Leading</dt>
+        <dd>Vertical spacing between lines.</dd>
+        <dt>Gutter</dt>
+        <dd>Space between grid columns.</dd>
+        <dt>Proximity</dt>
+        <dd>Grouping related elements.</dd>
+        <dt>Whitespace</dt>
+        <dd>Empty space that improves clarity.</dd>
+      </dl>
+      <h3>Further reading</h3>
+      <p><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/" target="_blank" rel="noopener noreferrer">W3C — Introduction to web accessibility</a></p>
+      <p><a href="https://www.adobe.com/creativecloud/design/discover/graphic-design.html" target="_blank" rel="noopener noreferrer">Adobe — Graphic design</a></p>
+      <p><a href="https://color.adobe.com/create/color-wheel" target="_blank" rel="noopener noreferrer">Adobe Color — Colour wheel</a></p>
+    </section>
+
+    <section class="learn-panel" aria-labelledby="resetTitle">
+      <h2 id="resetTitle">Start again</h2>
+      <button type="button" class="btn" id="resetJourney">Reset learning progress</button>
+    </section>
+  </main>
 
   <script src="../js/main.js"></script>
-<script src="../js/pip-chat.js"></script>
-<script src="../js/learning.js"></script>
+  <script src="../js/pip-chat.js"></script>
+  <script src="../js/learning.js"></script>
 </body>
 </html>
