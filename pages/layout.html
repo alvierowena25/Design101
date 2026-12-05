@@ -11,6 +11,19 @@
   <link rel="stylesheet" href="../css/pip-chat.css" />
   <link rel="stylesheet" href="../css/learning.css" />
   <style>
+    body {
+      min-height: 100vh;
+      background-color: #f8f6fc;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+        url("../assets/backgrounds/Background home.jpg"),
+        url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      background-repeat: no-repeat, no-repeat, no-repeat;
+      background-attachment: fixed, fixed, fixed;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -173,6 +186,9 @@
       border-bottom: none;
     }
     @media (max-width: 768px) {
+      body {
+        background-attachment: scroll, scroll, scroll;
+      }
       .media-grid {
         grid-template-columns: 1fr;
       }
@@ -349,17 +365,17 @@
 
       <div class="media-grid">
         <div class="media-card">
-          <h3>Spatial Rhythm &amp; Composition</h3>
+          <h3>Editorial &amp; Display Backdrop</h3>
           <div class="media-frame">
             <img
               src="https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1000"
               data-local="../assets/backgrounds/Background home.jpg"
               data-fallback="https://drive.google.com/uc?export=view&id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp"
-              alt="Layout and Whitespace Reference"
+              alt="Typography Visual Backdrop"
             />
           </div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
-            Balanced margins and open space keep multi-card layouts airy and structured.
+            Clean type pairing works best over calm, low-noise backgrounds.
           </p>
         </div>
 
