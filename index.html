@@ -7,16 +7,16 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
-<link rel="stylesheet" href="css/lesson-player.css">
-<link rel="stylesheet" href="css/pip-chat.css">
-<link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="css/lesson-player.css" />
+  <link rel="stylesheet" href="css/pip-chat.css" />
+  <link rel="stylesheet" href="css/learning.css" />
 </head>
 <body>
   <nav class="navbar">
     <a href="index.html" class="brand-logo" aria-label="Design101 Home">
       <img
-        src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
-        data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
+        src="assets/Logo Design101.jpeg"
+        data-local="assets/Logo Design101.jpeg"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
@@ -31,11 +31,12 @@
           <li><a href="pages/basics.html">1. Design Basics</a></li>
           <li><a href="pages/colour.html">2. Colour Theory</a></li>
           <li><a href="pages/typography.html">3. Typography</a></li>
-          <li><a href="pages/layout.html">4. Layout & Grid</a></li>
+          <li><a href="pages/layout.html">4. Layout &amp; Grid</a></li>
         </ul>
       </li>
       <li><a href="pages/lab.html">Design Lab</a></li>
-      <li><a href="pages/quiz.html">Quiz & Feedback</a></li>
+      <li><a href="pages/quiz.html">Quiz &amp; Feedback</a></li>
+    </ul>
 
     <div class="nav-progress-pill" id="globalProgressPill">
       <span>⭐</span>
@@ -72,7 +73,7 @@
                 <stop offset="100%" stop-color="#E09F3E"/>
               </linearGradient>
             </defs>
-            <polygon points="12,50 12,14 48,50" fill="url(#clayPink)" rx="4"/>
+            <polygon points="12,50 12,14 48,50" fill="url(#clayPink)"/>
             <polygon points="20,42 20,28 34,42" fill="#FFFFFF" opacity="0.85"/>
             <g transform="rotate(35 42 24)">
               <rect x="37" y="8" width="10" height="30" rx="5" fill="url(#clayGold)"/>
@@ -179,14 +180,26 @@
       <a href="pages/quiz.html" class="module-card card-lavender reveal">
         <div class="module-icon clay-card-icon">
           <svg width="48" height="48" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="quizClayGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF5"/>
+                <stop offset="50%" stop-color="#FFD166"/>
+                <stop offset="100%" stop-color="#E09F3E"/>
+              </linearGradient>
+              <linearGradient id="quizClayLavender" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5F3FF"/>
+                <stop offset="50%" stop-color="#A78BFA"/>
+                <stop offset="100%" stop-color="#6D28D9"/>
+              </linearGradient>
+            </defs>
             <path d="M18 16 H11 C9 16, 9 28, 18 29 M46 16 H53 C55 16, 55 28, 46 29" fill="none" stroke="#E09F3E" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M18 12 H46 V26 C46 35, 39 41, 32 41 C25 41, 18 35, 18 26 Z" fill="url(#clayGold)"/>
+            <path d="M18 12 H46 V26 C46 35, 39 41, 32 41 C25 41, 18 35, 18 26 Z" fill="url(#quizClayGold)"/>
             <rect x="28" y="40" width="8" height="9" rx="3" fill="#E09F3E"/>
-            <rect x="20" y="48" width="24" height="7" rx="3.5" fill="url(#clayLavender)"/>
+            <rect x="20" y="48" width="24" height="7" rx="3.5" fill="url(#quizClayLavender)"/>
             <polygon points="32,18 34,24 40,24 35,28 37,33 32,30 27,33 29,28 24,24 30,24" fill="#FFFFFF" opacity="0.9"/>
           </svg>
         </div>
-        <h3>Quiz & Feedback</h3>
+        <h3>Quiz &amp; Feedback</h3>
         <p>Test your knowledge and view your learning feedback dashboard.</p>
         <span class="badge-status">Take Challenge</span>
       </a>
@@ -194,7 +207,7 @@
   </main>
 
   <script src="js/main.js"></script>
-<script src="js/pip-chat.js"></script>
-<script src="js/learning.js"></script>
+  <script src="js/pip-chat.js"></script>
+  <script src="js/learning.js"></script>
 </body>
 </html>
