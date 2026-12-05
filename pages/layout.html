@@ -127,7 +127,6 @@
       <li><a href="layout.html" class="active">Layout</a></li>
       <li><a href="lab.html">Lab</a></li>
       <li><a href="quiz.html">Quiz &amp; Comments</a></li>
-      <li><a href="dashboard.html">My Learning</a></li>
     </ul>
     <div class="nav-progress-pill">
       <span>⭐</span>
@@ -147,7 +146,7 @@
           <span class="badge-status" style="background: var(--mint-bg);">Lesson 4 of 4</span>
           <h1 style="margin-top: 0.4rem;">Layout, Grids &amp; Whitespace</h1>
         </div>
-        <button type="button" class="btn btn-mint" onclick="Design101.markLessonComplete('layout')">✓ Mark Lesson Complete</button>
+        <button type="button" class="btn btn-mint" onclick="Design101?.markLessonComplete?.('layout')">✓ Mark Lesson Complete</button>
       </div>
 
       <p style="margin-bottom: 1.25rem;">
@@ -346,9 +345,15 @@
   <script src="../js/learning.js"></script>
   <script>
     function setLayoutVideo(embedUrl, title) {
-      LessonVideo.show(document.getElementById('layoutYtFrame'), embedUrl, title);
-      document.getElementById('layoutVideoTitle').textContent = title;
-      Design101.pipSay(`Playing "${title}"!`);
+      const frame = document.getElementById('layoutYtFrame');
+      const titleEl = document.getElementById('layoutVideoTitle');
+      if (window.LessonVideo?.show) {
+        window.LessonVideo.show(frame, embedUrl, title);
+      }
+      if (titleEl) {
+        titleEl.textContent = title;
+      }
+      window.Design101?.pipSay?.(`Playing "${title}"!`);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
