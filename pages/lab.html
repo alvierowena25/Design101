@@ -3,94 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lab — Design101!</title>
+  <title>Design Lab — Design101!</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
-    body {
-      min-height: 100vh;
-      background-color: #f8f6fc;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-        url("../assets/backgrounds/Background home.jpg"),
-        url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
-      background-size: cover, cover, cover;
-      background-position: center, center, center;
-      background-repeat: no-repeat, no-repeat, no-repeat;
-      background-attachment: fixed, fixed, fixed;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 12px 28px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e6e8ec;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-img {
-      height: 48px;
-      width: auto;
-      border-radius: 12px;
-      display: block;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-link {
-      text-decoration: none;
-      color: #374151;
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .topbar-link:hover {
-      background-color: #f3f4f6;
-      color: #111827;
-    }
-
-    .topbar-link.is-active {
-      background-color: #7b61ff;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .topbar-progress-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background-color: #fff3c4;
-      color: #1f2937;
-      border: 1.5px solid #1f2937;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .poster-stage {
       aspect-ratio: 4 / 5;
       max-width: 420px;
@@ -168,42 +84,75 @@
       border-bottom: 2px solid var(--border-dark);
     }
     .design-table tr:last-child td { border-bottom: none; }
-    @media (max-width: 768px) {
-      body {
-        background-attachment: scroll, scroll, scroll;
-      }
-      .media-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+    @media (max-width: 768px) { .media-grid { grid-template-columns: 1fr; } }
+  
+    body.lab-page {background: radial-gradient(circle at 12% 14%,#ffd4e5 0,transparent 31%),radial-gradient(circle at 90% 70%,#d8e5ff 0,transparent 35%),linear-gradient(120deg,#fff4db,#f7e9ff 55%,#def5e8) !important;}
+    .lab-hero {position:relative;overflow:hidden;background:linear-gradient(120deg,#ffe0ed,#fff0bd 50%,#dcd4ff);border:2px solid #30243a;border-radius:24px;padding:clamp(1.4rem,4vw,3rem);box-shadow:0 6px 0 #30243a;margin:1.25rem 0 2rem;}
+    .lab-hero h1 {font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:.6rem 0;color:#30243a;}
+    .lab-hero p {max-width:550px;position:relative;z-index:1;color:#503c59;}
+    .lab-hero .lab-deco {position:absolute;right:6%;top:18%;font-size:clamp(2.5rem,7vw,6rem);transform:rotate(12deg);opacity:.7;pointer-events:none;}
+    .lab-step-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1rem 0 2rem;}
+    .lab-step {border:2px solid #30243a;border-radius:18px;padding:1rem;box-shadow:0 4px 0 #30243a;background:#fff5cf;}
+    .lab-step:nth-child(2){background:#f4dcfa}.lab-step:nth-child(3){background:#d8f3dc}
+    .lab-step strong{display:block;margin-bottom:.3rem;}
+    .lab-tip {background:#fff1db;border:2px dashed #c4a4b2;border-radius:16px;padding:1rem;margin:1.5rem 0;}
+    .lab-controls {display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin: .65rem 0;}
+    .lab-page .lesson-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:.65rem 0;}
+    .lab-page .lesson-player{width:100%;height:100%;}
+    .lab-page .lesson-player iframe{width:100%;height:100%;border:0;}
+    .lab-page .media-frame img{object-fit:contain;}
+    #labImage:fullscreen{width:100%;height:100%;object-fit:contain;background:#18131d}
+    #labImageDialog{border:2px solid #30243a;border-radius:18px;padding:1rem;background:#fff8ed;max-width:95vw;max-height:95vh;margin:auto;text-align:center;}
+    #labImageDialog::backdrop{background:#17121dcc}
+    #labImageDialog img{display:block;max-width:88vw;max-height:76vh;object-fit:contain;margin:0 auto 1rem;}
+    .lab-page .design-table th{background:#e8dcfa;}
+    .lab-page .split-studio input,.lab-page .split-studio select{min-width:0;max-width:100%;}
+    .lab-page .split-studio select{padding:.65rem;border:2px solid #30243a;border-radius:12px;background:#fff;}
+    @media(max-width:768px){.lab-page .split-studio{grid-template-columns:1fr!important}.lab-step-grid{grid-template-columns:1fr}.lab-hero .lab-deco{opacity:.18}.poster-stage{padding:1rem;max-width:100%;box-sizing:border-box;}}
+</style>
+<link rel="stylesheet" href="../css/lesson-player.css">
+<link rel="stylesheet" href="../css/pip-chat.css">
 </head>
-<body>
-  <header class="topbar">
+<body class="lab-page">
+  <nav class="navbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
-        data-local="../assets/Logo Design101.jpeg"
+        data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
       />
     </a>
-    <nav class="topbar-nav" aria-label="Primary Navigation">
-      <a href="../index.html" class="topbar-link">Home</a>
-      <a href="basics.html" class="topbar-link">Basics</a>
-      <a href="colour.html" class="topbar-link">Colour</a>
-      <a href="typography.html" class="topbar-link">Typography</a>
-      <a href="layout.html" class="topbar-link">Layout</a>
-      <a href="lab.html" class="topbar-link is-active" aria-current="page">Lab</a>
-      <a href="quiz.html" class="topbar-link">Quiz &amp; Comments</a>
-    </nav>
-    <div class="topbar-progress-pill" id="globalProgressPill" aria-live="polite">
-      <span aria-hidden="true">⭐</span>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="basics.html">Basics</a></li>
+      <li><a href="colour.html">Colour</a></li>
+      <li><a href="typography.html">Typography</a></li>
+      <li><a href="layout.html">Layout</a></li>
+      <li><a href="lab.html" class="active">Design Lab</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    </ul>
+    <div class="nav-progress-pill">
+      <span>⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
-  </header>
+  </nav>
 
   <main class="container">
-    <div class="workspace-panel reveal">
+    <header class="lab-hero">
+      <span class="badge-status" style="background:#fff8e8">✦ CREATIVE WORKSHOP</span>
+      <h1>Make something lovely!</h1>
+      <p>Welcome to your Design Lab. Mix colours, typography, spacing and playful stickers to create a poster that feels like you.</p>
+      <a href="#posterStudio" class="btn btn-yellow">Start designing ↓</a>
+      <span class="lab-deco" aria-hidden="true">🎨 ✦</span>
+    </header>
+    <div class="lab-step-grid">
+      <div class="lab-step"><strong>01 · Imagine</strong>Choose a message and a mood for your design.</div>
+      <div class="lab-step"><strong>02 · Experiment</strong>Try a palette, typeface and composition.</div>
+      <div class="lab-step"><strong>03 · Create</strong>Polish your poster and save it as a PNG.</div>
+    </div>
+    <div class="workspace-panel reveal" id="posterStudio">
       <div class="section-header">
         <h1>🧪 Design Lab Poster Studio</h1>
         <span class="badge-status" style="background: var(--yellow-bg);">Interactive Workspace</span>
@@ -220,7 +169,7 @@
           <label style="font-weight: 700;">Canvas Background (Saved Palette + Presets)</label>
           <div id="labPaletteButtons" style="display: flex; flex-wrap: wrap; gap: 0.6rem;"></div>
 
-          <label style="font-weight: 700;">Sticker Accent</label>
+          <label for="studioFont">Typeface</label><select id="studioFont"><option value="sans-serif">Sans serif</option><option value="serif">Serif</option><option value="monospace">Monospace</option></select><label for="studioAlign">Alignment</label><select id="studioAlign"><option>center</option><option>left</option><option>right</option></select><label for="studioSpace">Spacing</label><input id="studioSpace" type="range" min="8" max="48" value="24"><button type="button" class="btn btn-mint" id="exportPoster">Save poster PNG</button><label style="font-weight: 700;">Sticker Accent</label>
           <div style="display: flex; gap: 0.5rem;">
             <button type="button" class="btn btn-yellow sticker-pick" data-emoji="🎨">🎨</button>
             <button type="button" class="btn btn-pink sticker-pick" data-emoji="✨">✨</button>
@@ -242,11 +191,12 @@
       </div>
     </div>
 
+    <aside class="lab-tip"><strong>✦ Mini creative challenge</strong><p>Design a poster for a creative festival. Make the headline the first thing people notice, use two or three compatible colours, and leave enough breathing room around your text. Try a second version with different alignment!</p></aside>
     <section class="workspace-panel reveal">
       <div class="section-header">
         <div>
           <span class="badge-status" style="background: var(--yellow-bg);">Poster Studio Media & Videos</span>
-          <h2 style="margin-top: 0.35rem;">🧪 Studio Inspiration & YouTube Video Table</h2>
+          <h2 style="margin-top: 0.35rem;">🧪 Studio Inspiration & Video Table</h2>
         </div>
       </div>
 
@@ -254,13 +204,9 @@
         <div class="media-card">
           <h3>Poster Style Inspiration</h3>
           <div class="media-frame">
-            <img
-              src="https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1000"
-              data-local="../assets/backgrounds/Background home.jpg"
-              data-fallback="https://drive.google.com/uc?export=view&id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp"
-              alt="Design Lab Poster Inspiration"
-            />
+            <img id="labImage" src="https://drive.google.com/thumbnail?id=1BiLWaAbKbo-KO3s2FAEDckQ9bGUga1Xb&amp;sz=w1920" onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&amp;id=1BiLWaAbKbo-KO3s2FAEDckQ9bGUga1Xb';" alt="Three pastel example posters: bold typography, minimal composition and playful contrast" />
           </div>
+          <div class="lab-controls"><button class="btn btn-yellow" type="button" id="labImageFull">⛶ Fullscreen</button></div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
             Combine bold headlines, clean spacing, and your saved palette swatches.
           </p>
@@ -269,13 +215,7 @@
         <div class="media-card">
           <h3 id="labVideoTitle">The FULL Guide To Visual Hierarchy</h3>
           <div class="media-frame">
-            <iframe
-              id="labYtFrame"
-              src="https://www.youtube.com/embed/5yjYe9aDSBM"
-              title="Design Lab YouTube Guide"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <div id="labYtFrame" class="lesson-player" data-video="5yjYe9aDSBM"></div>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
             Pick any compatible lesson video below while designing your poster.
@@ -288,7 +228,7 @@
           <thead>
             <tr>
               <th>Compatible Page</th>
-              <th>YouTube Video</th>
+              <th>Lesson Video</th>
               <th>Poster Application</th>
               <th>Action</th>
             </tr>
@@ -323,6 +263,7 @@
       </div>
     </section>
   </main>
+  <dialog id="labImageDialog"><img id="labImagePreview" alt="Full-size poster inspiration"><button class="btn btn-yellow" type="button" id="labImageClose">✕ Close</button></dialog>
 
   <script src="../js/main.js"></script>
   <script>
@@ -330,7 +271,7 @@
     const paletteBtns = document.getElementById('labPaletteButtons');
     const posterCanvas = document.getElementById('posterCanvas');
 
-    const swatches = Array.from(new Set([...state.savedPalette, '#FAD2E1', '#BEE1E6', '#FFF1C1', '#D8F3DC']));
+    const swatches = Array.from(new Set([...(state.savedPalette || []), '#FAD2E1', '#BEE1E6', '#FFF1C1', '#D8F3DC']));
     swatches.forEach(hex => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -363,10 +304,39 @@
     });
 
     function setLabVideo(embedUrl, title) {
-      document.getElementById('labYtFrame').src = embedUrl;
+      LessonVideo.show(document.getElementById('labYtFrame'), embedUrl, title);
       document.getElementById('labVideoTitle').textContent = title;
       Design101.pipSay(`Playing "${title}"!`);
     }
   </script>
+<script>
+const noteLinks = {
+  "5yjYe9aDSBM": "https://drive.google.com/file/d/1am893LYvkp9TFPOg--T1jb10Pk5JJnGC/view",
+  "CjyG_7DTuEE": "https://drive.google.com/file/d/1eFEpKgKdDxMFe1_flbCilNRz9JhQy5Q3/view",
+  "HjjIX1m_pGU": "https://drive.google.com/file/d/1p95H2cHVH5g6lmmMMao0mH_xKt9hv3T9/view",
+  "KuqIBiin3Ys": "https://drive.google.com/file/d/11Ir-ZX2FoYJizesa8oYuSPfXuXsH8McO/view",
+  "Q5n0H-nHNKs": "https://drive.google.com/file/d/10Ceb2R8bRA5BcjdyNmUKlIelyer0rWUC/view"
+};
+function noteButton(id){const b=document.createElement('button');b.type='button';b.className='btn btn-yellow notes-small';b.textContent='✿ Notes (PDF)';b.addEventListener('click',()=>{window.open(noteLinks[id] || 'https://drive.google.com/drive/folders/1VCsyj7UBNsyh3ZngQ0ND0auq-aSkmdqW','_blank','noopener');});return b;}
+const LessonVideo = (()=>{function show(host,url,title){const id=String(url).match(/(?:^|\/)([\w-]{11})(?:[?&#]|$)/)?.[1];if(!id)return;const frame=host.closest('.media-frame');let bar=frame.nextElementSibling;if(!bar?.classList.contains('lesson-actions')){bar=document.createElement('div');bar.className='lesson-actions';frame.after(bar)}host.replaceChildren();bar.replaceChildren();const player=document.createElement('iframe');player.title=title||'Tutorial video';{player.referrerPolicy='strict-origin-when-cross-origin';player.src='https://www.youtube.com/embed/'+id+'?playsinline=1&rel=0'+(host.dataset.initialized?'&autoplay=1':'');player.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';player.allowFullscreen=true;}host.append(player);host.dataset.initialized="true";const full=document.createElement('button');full.type='button';full.className='btn btn-yellow';full.textContent='⛶ Fullscreen';full.addEventListener('click',async()=>{try{if(player.requestFullscreen)await player.requestFullscreen();else if(player.webkitEnterFullscreen)player.webkitEnterFullscreen();else if(player.webkitRequestFullscreen)player.webkitRequestFullscreen();else alert('Use the fullscreen control inside the video player.');}catch{alert('Use the fullscreen control inside the video player.');}});bar.append(full, noteButton(id));const fallback=document.createElement('a');fallback.href='https://www.youtube.com/watch?v='+id;fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.className='lesson-youtube';fallback.textContent='Playback unavailable? Open video';bar.append(fallback);if(location.protocol==='file:'){const hint=document.createElement('small');hint.style.cssText='width:100%;text-align:center;color:var(--text-muted);';hint.textContent='For embedded playback, open this website using localhost or its hosted URL.';bar.append(hint);}}document.querySelectorAll('.lesson-player').forEach(h=>show(h,h.dataset.video,h.closest('.media-card')?.querySelector('h3')?.textContent));return {show};})();
+document.querySelectorAll("button[onclick]").forEach(b=>{const m=b.getAttribute("onclick").match(/youtube\.com\/embed\/([\w-]+)/);if(m)b.after(noteButton(m[1]));});
+
+</script>
+<script src="../js/pip-chat.js"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+function saveCanvas(c,name){c.toBlob(b=>{if(!b)return;const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)},'image/png')}
+function fit(ctx,t,x,y,max,size,font='sans-serif'){ctx.font=`bold ${size}px ${font}`;while(ctx.measureText(t).width>max&&size>10){ctx.font=`bold ${--size}px ${font}`}ctx.fillText(t,x,y,max)}
+if($('exportPoster')){const stage=$('posterCanvas'),title=$('posterTitlePreview'),sub=$('posterSubPreview');const update=()=>{stage.style.fontFamily=$('studioFont').value;stage.style.textAlign=$('studioAlign').value;stage.style.padding=$('studioSpace').value+'px';sub.style.marginTop=$('studioSpace').value+'px'};['studioFont','studioAlign','studioSpace'].forEach(k=>$(k).addEventListener('input',update));update();$('exportPoster').onclick=()=>{const c=document.createElement('canvas');c.width=1000;c.height=1200;const x=c.getContext('2d'),font=$('studioFont').value,align=$('studioAlign').value,space=Number($('studioSpace').value)*3;x.fillStyle=getComputedStyle(stage).backgroundColor;x.fillRect(0,0,1000,1200);x.fillStyle='#30243a';x.textAlign=align;const px=align==='left'?space:align==='right'?1000-space:500;fit(x,'DESIGN101 STUDIO',px,160,1000-2*space,32,font);fit(x,title.textContent,px,400,1000-2*space,72,font);fit(x,sub.textContent,px,470+space,1000-2*space,40,font);fit(x,$('posterStickerPreview').textContent,px,850,1000-2*space,180,font);saveCanvas(c,'Design101-poster.png')}}
+})();
+document.getElementById('labImageFull').addEventListener('click',async()=>{
+ const image=document.getElementById('labImage');
+ try{if(image.requestFullscreen){await image.requestFullscreen();return;}if(image.webkitRequestFullscreen){image.webkitRequestFullscreen();return;}}catch(e){}
+ const dialog=document.getElementById('labImageDialog');
+ document.getElementById('labImagePreview').src=image.currentSrc||image.src;
+ if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
+});
+document.getElementById('labImageClose').addEventListener('click',()=>{const d=document.getElementById('labImageDialog');if(d.close)d.close();else d.removeAttribute('open');});
+</script>
 </body>
 </html>
