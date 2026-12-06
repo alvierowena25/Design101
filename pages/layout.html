@@ -3,98 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Layout &amp; Grids — Design101!</title>
+  <title>Layout & Grids — Design101!</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
-  <link rel="stylesheet" href="../css/feature2.css" />
-  <link rel="stylesheet" href="../css/lesson-player.css" />
-  <link rel="stylesheet" href="../css/pip-chat.css" />
-  <link rel="stylesheet" href="../css/learning.css" />
   <style>
-    body {
-      min-height: 100vh;
-      background-color: #f8f6fc;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-        url("../assets/backgrounds/Background home.jpg"),
-        url("https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1920");
-      background-size: cover, cover, cover;
-      background-position: center, center, center;
-      background-repeat: no-repeat, no-repeat, no-repeat;
-      background-attachment: fixed, fixed, fixed;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 12px 28px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e6e8ec;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-img {
-      height: 48px;
-      width: auto;
-      border-radius: 12px;
-      display: block;
-    }
-
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-link {
-      text-decoration: none;
-      color: #374151;
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .topbar-link:hover {
-      background-color: #f3f4f6;
-      color: #111827;
-    }
-
-    .topbar-link.is-active {
-      background-color: #7b61ff;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .topbar-progress-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background-color: #fff3c4;
-      color: #1f2937;
-      border: 1.5px solid #1f2937;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .grid-canvas {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -110,9 +22,6 @@
       background: rgba(216, 243, 220, 0.45);
     }
     .grid-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: var(--mint-bg);
       border: 2px solid var(--border-dark);
       border-radius: 12px;
@@ -121,9 +30,7 @@
       text-align: center;
       transition: all 0.3s var(--bounce);
     }
-    .grid-item:hover {
-      transform: scale(1.03);
-    }
+    .grid-item:hover { transform: scale(1.03); }
 
     .media-grid {
       display: grid;
@@ -182,58 +89,57 @@
       color: var(--text-dark);
       border-bottom: 2px solid var(--border-dark);
     }
-    .design-table tr:last-child td {
-      border-bottom: none;
-    }
-    @media (max-width: 768px) {
-      body {
-        background-attachment: scroll, scroll, scroll;
-      }
-      .media-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    .design-table tr:last-child td { border-bottom: none; }
+    @media (max-width: 768px) { .media-grid { grid-template-columns: 1fr; } }
   </style>
+<link rel="stylesheet" href="../css/feature2.css"><link rel="stylesheet" href="../css/lesson-player.css">
+<link rel="stylesheet" href="../css/pip-chat.css">
+
+<style>
+body{background-color:#eef8f3;background-image:radial-gradient(circle,#b8d9d64d 1px,transparent 1px),radial-gradient(ellipse at top left,#f9dce9aa,transparent 55%),radial-gradient(ellipse at bottom right,#ddd4f9aa,transparent 60%);background-size:20px 20px,100% 100%,100% 100%;background-attachment:fixed}
+.lesson-badge-strip,.nav-links a[href$="dashboard.html"],.nav-links a[href$="learning.html"]{display:none!important}.nav-links li:has(a[href$="dashboard.html"]),.nav-links li:has(a[href$="learning.html"]){display:none!important}
+.ly-hero{display:flex;align-items:center;gap:2rem;padding:2rem;border:2px solid var(--border-dark,#29232f);border-radius:28px;background:linear-gradient(120deg,#d5f1e4,#fff5df,#e5defb);box-shadow:0 7px 0 #29232f;margin:1rem 0 1.7rem}.ly-hero svg{width:170px;flex:none}.ly-hero h1{margin:0 0 .5rem}.ly-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.ly-tags span{background:white;border:2px solid #29232f;border-radius:30px;padding:.25rem .75rem;font-weight:700;font-size:.85rem;box-shadow:0 2px #29232f}.learn-panel{padding:1.4rem;border:2px dashed #a49aa9;border-radius:24px;background:linear-gradient(120deg,#fff0f6,#fff8e3);margin:1.3rem 0}.workspace-panel{position:relative}.workspace-panel:before{content:'';position:absolute;top:0;left:4%;width:92%;height:7px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#f4a5c2,#f8d68b,#9ed9c4,#b8a4ed);pointer-events:none}.ly-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.ly-card{padding:1.2rem;border:2px solid #29232f;border-radius:20px;background:#fff1f6;box-shadow:0 4px #29232f}.ly-card:nth-child(2n){background:#e6f4ef}.ly-card:nth-child(3n){background:#eee6fc}.ly-options{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}.ly-choice{font:inherit;color:inherit;background:white;border:2px solid #29232f;border-radius:12px;padding:.65rem;cursor:pointer;min-width:0}.ly-choice[aria-pressed=true]{outline:3px solid #9377d4;outline-offset:2px}.ly-sample{display:flex;align-items:center;justify-content:center;gap:6px;min-height:76px;background:#fff7e3;border-radius:8px;margin-bottom:.5rem}.ly-feedback{min-height:3em;margin-top:.7rem;font-size:.9rem}.ly-progress{width:100%;accent-color:#8c75cf;height:16px}.grid-item{min-width:0;overflow-wrap:anywhere;padding:clamp(.35rem,2vw,1.5rem)}.ly-grid .ly-card h3{margin-bottom:.5rem}.media-frame svg{width:100%;height:100%;display:block}.ly-card button:focus-visible{outline:3px solid #7151b5;outline-offset:3px}@media(max-width:650px){.ly-hero{flex-direction:column;align-items:flex-start;gap:1rem;padding:1.2rem}.ly-hero svg{width:115px}.ly-grid{grid-template-columns:1fr}.ly-options{gap:.4rem}.grid-canvas{min-width:0}.grid-item{font-size:.8rem}}
+</style>
+<style>
+.nav-links a[href$="dashboard.html"],.nav-links a[href$="learning.html"],.nav-links li:has(a[href$="dashboard.html"]),.nav-links li:has(a[href$="learning.html"]){display:none!important}
+#moodboardFullscreenRow{display:flex!important;justify-content:center;visibility:visible!important;margin:.75rem 0}
+#moodboardFullscreenRow button{display:inline-flex!important;visibility:visible!important;align-items:center;justify-content:center;border:2px solid #29232f;border-radius:999px;background:#fff0b9;color:#29232f;box-shadow:0 4px 0 #29232f;font:inherit;font-size:.85rem;font-weight:700;padding:.45rem .8rem;cursor:pointer}
+</style>
 </head>
 <body>
-  <header class="topbar">
+  <nav class="navbar">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
-        data-local="../assets/Logo Design101.jpeg"
+        data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
       />
     </a>
-    <nav class="topbar-nav" aria-label="Primary Navigation">
-      <a href="../index.html" class="topbar-link">Home</a>
-      <a href="basics.html" class="topbar-link">Basics</a>
-      <a href="colour.html" class="topbar-link">Colour</a>
-      <a href="typography.html" class="topbar-link">Typography</a>
-      <a href="layout.html" class="topbar-link is-active" aria-current="page">Layout</a>
-      <a href="lab.html" class="topbar-link">Lab</a>
-      <a href="quiz.html" class="topbar-link">Quiz &amp; Comments</a>
-    </nav>
-    <div class="topbar-progress-pill" id="globalProgressPill" aria-live="polite">
-      <span aria-hidden="true">⭐</span>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="basics.html">Basics</a></li>
+      <li><a href="colour.html">Colour</a></li>
+      <li><a href="typography.html">Typography</a></li>
+      <li><a href="layout.html" class="active">Layout</a></li>
+      <li><a href="lab.html">Lab</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+    </ul>
+    <div class="nav-progress-pill">
+      <span>⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
-  </header>
+  </nav>
 
-  <main class="container">
-    <section class="learn-panel">
-      <h2>Learning objectives</h2>
-      <p>Apply balance, proximity, alignment, grids and whitespace.</p>
-    </section>
-
+  <main class="container"><section class="ly-hero"><svg viewBox="0 0 180 150" aria-hidden="true"><g stroke="#29232f" stroke-width="3"><rect x="12" y="20" width="145" height="112" rx="17" fill="#29232f"/><rect x="9" y="14" width="145" height="112" rx="17" fill="#fff8e8"/><rect x="20" y="26" width="123" height="19" rx="7" fill="#f5b9d2"/><rect x="20" y="55" width="57" height="58" rx="8" fill="#b7e6d4"/><rect x="86" y="55" width="57" height="25" rx="7" fill="#c8b6ef"/><rect x="86" y="88" width="57" height="25" rx="7" fill="#ffe3a2"/></g><path d="M161 3l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#f5c766"/></svg><div><h1>Let's play with layouts! ✨</h1><p>Give every little element a lovely place to belong. Explore grids, balance and breathing room, then build a layout that feels just right.</p><div class="ly-tags"><span>▦ Grids</span><span>♡ Balance</span><span>☁ Whitespace</span><span>✦ Alignment</span></div></div></section><section class="learn-panel"><h2>🎯 Learning objectives</h2><p>Apply balance, proximity, alignment, grids and whitespace.</p></section>
     <div class="workspace-panel reveal">
       <div class="section-header">
         <div>
           <span class="badge-status" style="background: var(--mint-bg);">Lesson 4 of 4</span>
-          <h1 style="margin-top: 0.4rem;">Layout, Grids &amp; Whitespace</h1>
+          <h1 style="margin-top: 0.4rem;">Layout, Grids & Whitespace</h1>
         </div>
-        <button type="button" class="btn btn-mint" onclick="Design101?.markLessonComplete?.('layout')">✓ Mark Lesson Complete</button>
+        <button type="button" class="btn btn-mint" onclick="(typeof Design101!=='undefined'?Design101:window.Design101)?.markLessonComplete?.('layout')">✓ Mark Lesson Complete</button>
       </div>
 
       <p style="margin-bottom: 1.25rem;">
@@ -242,30 +148,17 @@
 
       <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1.25rem;">
         <button type="button" class="btn btn-pink" id="toggleGuidesBtn">📏 Toggle Grid Guides</button>
-        <label style="font-weight: 700;" for="colCountSelect">Columns:</label>
+        <label style="font-weight: 700;">Columns:</label>
         <select id="colCountSelect" class="btn" style="background: #FFF;">
-          <option value="1">1 Column</option>
-          <option value="2">2 Columns</option>
+          <option value="1">1 Column</option><option value="2">2 Columns</option>
           <option value="3" selected>3 Columns</option>
           <option value="4">4 Columns</option>
         </select>
-        <label style="font-weight: 700;" for="gapSlider">Gap (Whitespace): <span id="gapVal">16</span>px</label>
+        <label style="font-weight: 700;">Gap (Whitespace): <span id="gapVal">16</span>px</label>
         <input type="range" id="gapSlider" min="4" max="40" value="16" />
       </div>
 
-      <div class="extra-controls">
-        <label for="padControl">Padding <input id="padControl" type="range" min="0" max="32" value="16"></label>
-        <label for="alignControl">Alignment
-          <select id="alignControl">
-            <option value="left">left</option>
-            <option value="center" selected>center</option>
-            <option value="right">right</option>
-          </select>
-        </label>
-        <button type="button" class="btn" id="resetGrid">Reset</button>
-      </div>
-
-      <div class="grid-canvas show-guides" id="layoutCanvas">
+      <div class="extra-controls"><label>Padding <input id="padControl" type="range" min="0" max="32" value="16"></label><label>Alignment <select id="alignControl"><option>left</option><option>center</option><option>right</option></select></label><button class="btn" id="resetGrid">Reset</button></div><div class="grid-canvas show-guides" id="layoutCanvas">
         <div class="grid-item">Card 01</div>
         <div class="grid-item">Card 02</div>
         <div class="grid-item">Card 03</div>
@@ -280,102 +173,27 @@
       </div>
     </div>
 
-    <section class="workspace-panel reveal">
-      <h2>Six principles of effective layout</h2>
-      <div class="extra-grid">
-        <article class="extra-card"><h3>Balance</h3><p>Distribute visual weight to create stability.</p></article>
-        <article class="extra-card"><h3>Alignment</h3><p>Line up related elements along a common edge.</p></article>
-        <article class="extra-card"><h3>Hierarchy</h3><p>Use size and placement to guide attention.</p></article>
-        <article class="extra-card"><h3>Proximity</h3><p>Group related information together.</p></article>
-        <article class="extra-card"><h3>Whitespace</h3><p>Leave room around elements to improve readability.</p></article>
-        <article class="extra-card"><h3>Repetition</h3><p>Repeat visual patterns for consistency.</p></article>
-      </div>
-
-      <h3 style="margin-top: 1rem;">Compare two layouts</h3>
-      <div class="extra-grid">
-        <article class="extra-card">
-          <h4>Before: crowded</h4>
-          <div class="poster-demo messy"><strong>DESIGN FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div>
-          <p>Uneven alignment and little breathing room.</p>
-        </article>
-        <article class="extra-card">
-          <h4>After: organised</h4>
-          <div class="poster-demo"><strong>DESIGN FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div>
-          <p>Consistent alignment, spacing and hierarchy.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="workspace-panel reveal">
-      <h2>Responsive layout simulator</h2>
-      <p>Choose a device to see how a grid adapts to available space.</p>
-      <div class="extra-controls">
-        <button type="button" class="btn" data-device="desktop">Desktop</button>
-        <button type="button" class="btn" data-device="tablet">Tablet</button>
-        <button type="button" class="btn" data-device="mobile">Mobile</button>
-      </div>
-      <div id="devicePreview" class="device-preview">
-        <h3>Design101</h3>
-        <div id="deviceGrid" class="device-grid">
-          <div>Colour</div>
-          <div>Typography</div>
-          <div>Layout</div>
-        </div>
-      </div>
-      <p id="deviceNote" aria-live="polite">Desktop: three columns.</p>
-    </section>
-
-    <section class="workspace-panel reveal">
-      <h2>Fix the Layout!</h2>
-      <p>Apply each design principle and observe the poster change.</p>
-      <div id="fixPoster" class="poster-demo messy"><strong>CREATIVE FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div>
-      <div class="extra-controls">
-        <label><input type="checkbox" data-fix="aligned"> Align elements</label>
-        <label><input type="checkbox" data-fix="hierarchy"> Improve hierarchy</label>
-        <label><input type="checkbox" data-fix="spaced"> Add whitespace</label>
-      </div>
-      <p id="fixScore" aria-live="polite">0 of 3 improvements applied.</p>
-      <button type="button" class="btn btn-yellow" id="resetFix">Reset challenge</button>
-    </section>
-
-    <section class="learn-panel">
-      <h2>Lesson takeaway</h2>
-      <p>Use columns and gutters to organize content; group related elements and leave breathing room.</p>
-    </section>
-
-    <section class="learn-panel">
-      <h2>Before &amp; after: alignment and hierarchy</h2>
-      <p>Move the slider to reveal how a shared edge and clear heading improve a poster.</p>
-      <div class="compare" role="img" aria-label="Comparison of cluttered and aligned event posters">
-        <div class="bad-poster"><b>CREATIVE</b><span>FESTIVAL</span><small>Saturday • Join us</small></div>
-        <div class="good-poster" id="goodPoster"><b>Creative Festival</b><span>Saturday</span><small>Join us →</small></div>
-      </div>
-      <label for="compareRange">Reveal improved design</label>
-      <input id="compareRange" type="range" min="0" max="100" value="50">
-      <p>Notice the consistent alignment, larger headline and generous whitespace.</p>
-    </section>
-
-    <section class="workspace-panel reveal">
+    
+  <section class="workspace-panel reveal"><h2>Six principles of effective layout</h2><div class="extra-grid"><article class="extra-card"><h3>Balance</h3><p>Distribute visual weight to create stability.</p></article><article class="extra-card"><h3>Alignment</h3><p>Line up related elements along a common edge.</p></article><article class="extra-card"><h3>Hierarchy</h3><p>Use size and placement to guide attention.</p></article><article class="extra-card"><h3>Proximity</h3><p>Group related information together.</p></article><article class="extra-card"><h3>Whitespace</h3><p>Leave room around elements to improve readability.</p></article><article class="extra-card"><h3>Repetition</h3><p>Repeat visual patterns for consistency.</p></article></div><h3 style="margin-top:1rem">Compare two layouts</h3><div class="extra-grid"><article class="extra-card"><h4>Before: crowded</h4><div class="poster-demo messy"><strong>DESIGN FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div><p>Uneven alignment and little breathing room.</p></article><article class="extra-card"><h4>After: organised</h4><div class="poster-demo"><strong>DESIGN FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div><p>Consistent alignment, spacing and hierarchy.</p></article></div></section>
+<section class="workspace-panel reveal"><h2>Responsive layout simulator</h2><p>Choose a device to see how a grid adapts to available space.</p><div class="extra-controls"><button class="btn" data-device="desktop">Desktop</button><button class="btn" data-device="tablet">Tablet</button><button class="btn" data-device="mobile">Mobile</button></div><div id="devicePreview" class="device-preview"><h3>Design101</h3><div id="deviceGrid" class="device-grid"><div>Colour</div><div>Typography</div><div>Layout</div></div></div><p id="deviceNote" aria-live="polite">Desktop: three columns.</p></section>
+<section class="workspace-panel reveal"><h2>Fix the Layout!</h2><p>Apply each design principle and observe the poster change.</p><div id="fixPoster" class="poster-demo messy"><strong>CREATIVE FEST</strong><div class="poster-art"></div><p>21 December · Join us</p></div><div class="extra-controls"><label><input type="checkbox" data-fix="aligned"> Align elements</label><label><input type="checkbox" data-fix="hierarchy"> Improve hierarchy</label><label><input type="checkbox" data-fix="spaced"> Add whitespace</label></div><p id="fixScore" aria-live="polite">0 of 3 improvements applied.</p><button class="btn btn-yellow" id="resetFix">Reset challenge</button></section><section class="workspace-panel" id="lyPractice"><div class="section-header"><div><h2>🌷 Pip’s Layout Playground</h2><p>Six little challenges to practise your design skills.</p></div><button type="button" class="btn btn-pink" id="lyReset">↻ Try again</button></div><progress class="ly-progress" id="lyProgress" max="6" value="0" aria-label="Practice progress"></progress><p id="lyCount" role="status">0 / 6 challenges mastered</p><div class="ly-grid"><article class="ly-card" data-explain="Balanced visual weight makes a composition feel stable."><h3>01 · Balance buddies ✦</h3><p>Which composition distributes visual weight more evenly?</p><div class="ly-options"><button type="button" class="ly-choice" data-correct="true" aria-pressed="false"><span class="ly-sample"><span>● ●</span></span>Two equal shapes on opposite sides</button><button type="button" class="ly-choice" data-correct="false" aria-pressed="false"><span class="ly-sample"><span>●</span></span>One heavy shape at the left</button></div><p class="ly-feedback" role="status">Choose an answer to explore.</p></article><article class="ly-card" data-explain="Gutters separate columns and help readers distinguish content."><h3>02 · Gutter detective ✦</h3><p>Which grid gives its cards a clear gutter?</p><div class="ly-options"><button type="button" class="ly-choice" data-correct="true" aria-pressed="false"><span class="ly-sample"><span>▣　▣</span></span>Visible gap between cards</button><button type="button" class="ly-choice" data-correct="false" aria-pressed="false"><span class="ly-sample"><span>▣▣</span></span>Cards touching</button></div><p class="ly-feedback" role="status">Choose an answer to explore.</p></article><article class="ly-card" data-explain="Proximity communicates relationships between related details."><h3>03 · Group the friends ✦</h3><p>Which arrangement groups related event details?</p><div class="ly-options"><button type="button" class="ly-choice" data-correct="true" aria-pressed="false"><span class="ly-sample"><span>Sat · 10 AM<br>Art Club</span></span>Date and time together</button><button type="button" class="ly-choice" data-correct="false" aria-pressed="false"><span class="ly-sample"><span>Sat<br>Art Club<br>10 AM</span></span>Date and time separated</button></div><p class="ly-feedback" role="status">Choose an answer to explore.</p></article><article class="ly-card" data-explain="A single column often gives content more readable width on phones."><h3>04 · Mobile makeover ✦</h3><p>Which arrangement is easier to read on a narrow phone?</p><div class="ly-options"><button type="button" class="ly-choice" data-correct="false" aria-pressed="false"><span class="ly-sample"><span>▣ ▣ ▣</span></span>Three narrow columns</button><button type="button" class="ly-choice" data-correct="true" aria-pressed="false"><span class="ly-sample"><span>▣<br>▣<br>▣</span></span>One stacked column</button></div><p class="ly-feedback" role="status">Choose an answer to explore.</p></article><article class="ly-card" data-explain="Margins create breathing room between content and its outer boundary."><h3>05 · Margin magic ✦</h3><p>Which card leaves space around its content?</p><div class="ly-options"><button type="button" class="ly-choice" data-correct="false" aria-pressed="false"><span class="ly-sample"><span><span style="padding:2px;border:1px solid">Hello!</span></span></span>Tiny outer margin</button><button type="button" class="ly-choice" data-correct="true" aria-pressed="false"><span class="ly-sample"><span><span style="padding:20px;border:1px solid">Hello!</span></span></span>Generous outer margin</button></div><p class="ly-feedback" role="status">Choose an answer to explore.</p></article><article class="ly-card" data-explain="A prominent title guides the eye before supporting information."><h3>06 · Hierarchy hunt ✦</h3><p>Which event card makes the title the focal point?</p><div class="ly-options"><button type="button" class="ly-choice" data-correct="false" aria-pressed="false"><span class="ly-sample"><span><small>Art Fair</small><br><b>10 AM</b></span></span>Time dominates</button><button type="button" class="ly-choice" data-correct="true" aria-pressed="false"><span class="ly-sample"><span><b style="font-size:1.4rem">Art Fair</b><br><small>10 AM</small></span></span>Title dominates</button></div><p class="ly-feedback" role="status">Choose an answer to explore.</p></article></div></section><section class="learn-panel"><h2>💡 Lesson takeaway</h2><p>Use columns and gutters to organize content; group related elements and leave breathing room.</p></section>
+<section class="learn-panel"><h2>Before & after: alignment and hierarchy</h2><p>Move the slider to reveal how a shared edge and clear heading improve a poster.</p><div class="compare" role="img" aria-label="Comparison of cluttered and aligned event posters"><div class="bad-poster"><b>CREATIVE</b><span>FESTIVAL</span><small>Saturday • Join us</small></div><div class="good-poster" id="goodPoster"><b>Creative Festival</b><span>Saturday</span><small>Join us →</small></div></div><label for="compareRange">Reveal improved design</label><input id="compareRange" type="range" min="0" max="100" value="50"><p>Notice the consistent alignment, larger headline and generous whitespace.</p></section><section class="workspace-panel reveal">
       <div class="section-header">
         <div>
-          <span class="badge-status" style="background: var(--mint-bg);">Layout Media &amp; Videos</span>
-          <h2 style="margin-top: 0.35rem;">⊞ Grid &amp; Whitespace Video Table</h2>
+          <span class="badge-status" style="background: var(--mint-bg);">Layout Media & Videos</span>
+          <h2 style="margin-top: 0.35rem;">⊞ Grid & Whitespace Video Table</h2>
         </div>
       </div>
 
       <div class="media-grid">
         <div class="media-card">
-          <h3>Editorial &amp; Display Backdrop</h3>
-          <div class="media-frame">
-            <img
-              src="https://drive.google.com/thumbnail?id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp&sz=w1000"
-              data-local="../assets/backgrounds/Background home.jpg"
-              data-fallback="https://drive.google.com/uc?export=view&id=1KhvCekaTH-FqHnG8ABnXR4pxq7Oqnsbp"
-              alt="Typography Visual Backdrop"
-            />
+          <h3>Spatial Rhythm & Composition</h3>
+          <img id="lessonMoodboard" class="lesson-image-frame" src="https://drive.google.com/thumbnail?id=1bJYkRX_DoCMb1CfDmYrGE4Q-ryiEjITt&amp;sz=w1920" onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&amp;id=1bJYkRX_DoCMb1CfDmYrGE4Q-ryiEjITt';" alt="Grid and gutters, whitespace, and symmetrical versus asymmetrical balance" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid #49384f;box-sizing:border-box">
+          <div id="moodboardFullscreenRow" style="display:flex;justify-content:center;align-items:center;margin:.75rem 0;gap:.5rem;">
+            <button type="button" class="btn btn-yellow" style="font-size:.85rem;padding:.45rem .8rem;" onclick="openMoodboardFullscreen()">⛶ Fullscreen</button>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-muted);">
-            Clean type pairing works best over calm, low-noise backgrounds.
+            Balanced margins and open space keep multi-card layouts airy and structured.
           </p>
         </div>
 
@@ -404,13 +222,13 @@
             <tr>
               <td><span class="badge-status" style="background: var(--mint-bg);">layout.html</span></td>
               <td><strong>Graphic Design Layout Tips: How to Use Grid Systems Like a Pro</strong></td>
-              <td>Grid columns, alignment &amp; structure</td>
+              <td>Grid columns, alignment & structure</td>
               <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setLayoutVideo('https://www.youtube.com/embed/CjyG_7DTuEE', 'Graphic Design Layout Tips: How to Use Grid Systems Like a Pro')">▶ Play</button></td>
             </tr>
             <tr>
               <td><span class="badge-status" style="background: var(--mint-bg);">layout.html</span></td>
               <td><strong>White Space in Graphic Design: Make Your Designs Look Clean</strong></td>
-              <td>Negative space &amp; visual relief</td>
+              <td>Negative space & visual relief</td>
               <td><button type="button" class="btn btn-yellow" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;" onclick="setLayoutVideo('https://www.youtube.com/embed/Q5n0H-nHNKs', 'White Space in Graphic Design: Make Your Designs Look Clean')">▶ Play</button></td>
             </tr>
             <tr>
@@ -423,128 +241,81 @@
         </table>
       </div>
     </section>
-  </main>
+</main>
 
   <script src="../js/main.js"></script>
   <script src="../js/layout.js"></script>
-  <script src="../js/lesson-video.js"></script>
-  <script src="../js/pip-chat.js"></script>
-  <script src="../js/learning.js"></script>
   <script>
     function setLayoutVideo(embedUrl, title) {
-      const frame = document.getElementById('layoutYtFrame');
-      const titleEl = document.getElementById('layoutVideoTitle');
-      if (window.LessonVideo?.show) {
-        window.LessonVideo.show(frame, embedUrl, title);
-      }
-      if (titleEl) {
-        titleEl.textContent = title;
-      }
-      window.Design101?.pipSay?.(`Playing "${title}"!`);
+      showLessonVideoSafely(embedUrl, title);
+      document.getElementById('layoutVideoTitle').textContent = title;
+      (typeof Design101!=='undefined'?Design101:window.Design101)?.pipSay?.(`Playing "${title}"!`);
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const byId = (id) => document.getElementById(id);
-
-      const layoutCanvas = byId('layoutCanvas');
-      const toggleGuidesBtn = byId('toggleGuidesBtn');
-      const colCountSelect = byId('colCountSelect');
-      const gapSlider = byId('gapSlider');
-      const gapVal = byId('gapVal');
-      const padControl = byId('padControl');
-      const alignControl = byId('alignControl');
-      const resetGrid = byId('resetGrid');
-
-      toggleGuidesBtn?.addEventListener('click', () => {
-        layoutCanvas?.classList.toggle('show-guides');
-        window.Design101?.pipSay?.('Toggled grid guides!');
-      });
-
-      colCountSelect?.addEventListener('change', () => {
-        if (layoutCanvas) {
-          layoutCanvas.style.gridTemplateColumns = `repeat(${colCountSelect.value}, 1fr)`;
-        }
-      });
-
-      gapSlider?.addEventListener('input', () => {
-        if (gapVal) gapVal.textContent = gapSlider.value;
-        if (layoutCanvas) layoutCanvas.style.gap = `${gapSlider.value}px`;
-      });
-
-      padControl?.addEventListener('input', (e) => {
-        if (layoutCanvas) {
-          layoutCanvas.style.padding = `${e.target.value}px`;
-        }
-      });
-
-      alignControl?.addEventListener('change', (e) => {
-        const val = e.target.value;
-        const justifyMap = {
-          left: 'flex-start',
-          center: 'center',
-          right: 'flex-end'
-        };
-
-        layoutCanvas?.querySelectorAll('.grid-item').forEach((item) => {
-          item.style.textAlign = val;
-          item.style.justifyContent = justifyMap[val] || 'center';
-        });
-      });
-
-      resetGrid?.addEventListener('click', () => {
-        if (colCountSelect) colCountSelect.value = '3';
-        if (gapSlider) gapSlider.value = '16';
-        if (padControl) padControl.value = '16';
-        if (alignControl) alignControl.value = 'center';
-
-        [colCountSelect, gapSlider, padControl, alignControl].forEach((ctrl) => {
-          if (!ctrl) return;
-          ctrl.dispatchEvent(new Event(ctrl.type === 'range' ? 'input' : 'change'));
-        });
-
-        layoutCanvas?.classList.add('show-guides');
-      });
-
-      const deviceConfigs = {
-        desktop: { cols: 3, maxWidth: '100%' },
-        tablet: { cols: 2, maxWidth: '480px' },
-        mobile: { cols: 1, maxWidth: '260px' }
-      };
-
-      document.querySelectorAll('[data-device]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const cfg = deviceConfigs[btn.dataset.device];
-          if (!cfg) return;
-          if (byId('devicePreview')) byId('devicePreview').style.maxWidth = cfg.maxWidth;
-          if (byId('deviceGrid')) byId('deviceGrid').style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
-          if (byId('deviceNote')) byId('deviceNote').textContent = `${btn.dataset.device}: ${cfg.cols} column(s).`;
-        });
-      });
-
-      const fixes = [...document.querySelectorAll('[data-fix]')];
-      function updateFix() {
-        const poster = byId('fixPoster');
-        fixes.forEach((cb) => poster?.classList.toggle(cb.dataset.fix, cb.checked));
-        const count = fixes.filter((cb) => cb.checked).length;
-        if (byId('fixScore')) {
-          byId('fixScore').textContent =
-            count === fixes.length ? 'Excellent! All improvements applied.' : `${count} of ${fixes.length} improvements applied.`;
-        }
-      }
-      fixes.forEach((cb) => cb.addEventListener('change', updateFix));
-      byId('resetFix')?.addEventListener('click', () => {
-        fixes.forEach((cb) => (cb.checked = false));
-        updateFix();
-      });
-
-      const compareRange = byId('compareRange');
-      const goodPoster = byId('goodPoster');
-      compareRange?.addEventListener('input', (e) => {
-        if (goodPoster) {
-          goodPoster.style.clipPath = `inset(0 ${100 - Number(e.target.value)}% 0 0)`;
-        }
-      });
-    });
   </script>
+<script src="../js/lesson-video.js"></script>
+<script src="../js/pip-chat.js"></script>
+
+<script>(()=>{const root=document.getElementById('lyPractice'),cards=[...root.querySelectorAll('.ly-card')],mastered=new Set();function refresh(){document.getElementById('lyProgress').value=mastered.size;document.getElementById('lyCount').textContent=mastered.size===cards.length?'Wonderful! You mastered all six layout challenges! ✨':`${mastered.size} / ${cards.length} challenges mastered`;}cards.forEach(card=>card.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{card.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));const correct=btn.dataset.correct==='true';if(correct)mastered.add(card);card.querySelector('.ly-feedback').textContent=(correct?'✓ Lovely work! ':'Try again! ')+card.dataset.explain;refresh();})));document.getElementById('lyReset').addEventListener('click',()=>{mastered.clear();cards.forEach(c=>{c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));c.querySelector('.ly-feedback').textContent='Choose an answer to explore.';});refresh();});const slider=document.getElementById('compareRange');if(slider){const update=()=>{document.getElementById('goodPoster').style.clipPath=`inset(0 ${100-Number(slider.value)}% 0 0)`;};slider.addEventListener('input',update);update();}})();</script>
+<style>.lesson-image-frame{width:100%;aspect-ratio:16/9!important;overflow:hidden;box-sizing:border-box;}
+.lesson-image-frame img,img.lesson-image-frame{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;}
+.lesson-image-frame:fullscreen{width:100%;height:100%;background:#171717;display:grid;place-items:center;object-fit:contain!important;border:0;border-radius:0;}
+.lesson-image-frame:fullscreen img{width:100%;height:100%;object-fit:contain;}
+.lesson-image-dialog{max-width:95vw;max-height:95vh;border:0;background:#171717;padding:12px;text-align:center;}
+.lesson-image-dialog::backdrop{background:rgba(0,0,0,.85);}
+.lesson-image-dialog img{display:block;max-width:90vw;max-height:80vh;object-fit:contain;margin:0 auto 12px;}
+</style>
+<script>
+async function openMoodboardFullscreen() {
+  const image = document.getElementById('lessonMoodboard');
+  if (!image) return;
+  try {
+    if (image.requestFullscreen) { await image.requestFullscreen(); return; }
+    if (image.webkitRequestFullscreen) { image.webkitRequestFullscreen(); return; }
+  } catch (error) {}
+  const dialog = document.getElementById('moodboardPreview');
+  document.getElementById('moodboardPreviewImage').src = image.currentSrc || image.src;
+  if (dialog.showModal) dialog.showModal();
+  else dialog.setAttribute('open', '');
+}
+function closeMoodboardPreview() {
+  const dialog = document.getElementById('moodboardPreview');
+  if (dialog.close) dialog.close(); else dialog.removeAttribute('open');
+}
+</script>
+<dialog id="moodboardPreview" class="lesson-image-dialog">
+  <img alt="Full-size moodboard" id="moodboardPreviewImage">
+  <button type="button" class="btn btn-yellow" onclick="closeMoodboardPreview()">✕ Close</button>
+</dialog>
+
+<script>
+(function(){
+ const nav=document.querySelector('.nav-links');
+ if(nav){
+  const clean=()=>nav.querySelectorAll('a').forEach(a=>{
+   if(a.textContent.trim().toLowerCase()==='my learning'||/(?:dashboard|learning)\.html(?:[?#]|$)/i.test(a.getAttribute('href')||'')) (a.closest('li')||a).remove();
+  });
+  clean();new MutationObserver(clean).observe(nav,{childList:true,subtree:true});
+ }
+})();
+function showLessonVideoSafely(url,title){
+ const host=document.getElementById('layoutYtFrame');
+ const id=String(url).match(/(?:^|\/)([\w-]{11})(?:[?&#]|$)/)?.[1];
+ if(!host||!id)return;
+ try {if(typeof LessonVideo!=='undefined'&&typeof LessonVideo.show==='function'){LessonVideo.show(host,url,title);if(host.querySelector('iframe'))return;}}catch(e){}
+ const iframe=document.createElement('iframe');
+ iframe.src='https://www.youtube.com/embed/'+id+'?playsinline=1';
+ iframe.title=title||'Lesson video';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
+ iframe.style.cssText='width:100%;height:100%;border:0;display:block';host.replaceChildren(iframe);
+ const frame=host.closest('.media-frame');let bar=frame.nextElementSibling;
+ if(!bar||!bar.classList.contains('lesson-actions')){bar=document.createElement('div');bar.className='lesson-actions';frame.after(bar);}
+ bar.style.cssText='display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:.75rem 0';
+ bar.replaceChildren();
+ const btn=document.createElement('button');btn.type='button';btn.className='btn btn-yellow';btn.textContent='⛶ Fullscreen';btn.onclick=()=>{if(iframe.requestFullscreen)iframe.requestFullscreen().catch(()=>{});};bar.append(btn);
+ const notes={'5yjYe9aDSBM':'1am893LYvkp9TFPOg--T1jb10Pk5JJnGC','CjyG_7DTuEE':'1eFEpKgKdDxMFe1_flbCilNRz9JhQy5Q3','HjjIX1m_pGU':'1p95H2cHVH5g6lmmMMao0mH_xKt9hv3T9','Q5n0H-nHNKs':'10Ceb2R8bRA5BcjdyNmUKlIelyer0rWUC'};
+ if(notes[id]){const n=document.createElement('a');n.className='btn btn-yellow';n.textContent='✿ Notes (PDF)';n.href='https://drive.google.com/file/d/'+notes[id]+'/view';n.target='_blank';n.rel='noopener';bar.append(n);}
+ const link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+id;link.target='_blank';link.rel='noopener';link.textContent='Open video on YouTube';bar.append(link);
+}
+(function(){const h=document.getElementById('layoutYtFrame');if(h&&!h.querySelector('iframe'))showLessonVideoSafely(h.dataset.video,document.getElementById('layoutVideoTitle')?.textContent);})();
+</script>
 </body>
 </html>
