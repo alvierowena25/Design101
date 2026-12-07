@@ -2,7 +2,6 @@
    DESIGN101 - CORE DESIGN SYSTEM, 3D CLAY & MASCOT
    ========================================= */
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
 :root {
   /* Default Theme (Home / index.html using Google Drive Background + Local/UC Fallbacks) */
   --bg-color: #FAF8F5;
