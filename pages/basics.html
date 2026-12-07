@@ -225,12 +225,15 @@
       display: none !important;
     }
     .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
       padding: 12px 28px;
-      background: #ffffff;
+      background-color: #ffffff;
       border-bottom: 1.5px solid #29232f;
     }
     .brand-logo {
@@ -256,8 +259,8 @@
       padding: 0;
     }
     .nav-links a {
-      color: #29232f;
       text-decoration: none;
+      color: #29232f;
       font-weight: 600;
       font-size: 0.95rem;
       line-height: 1.25;
@@ -267,7 +270,7 @@
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .nav-links a:hover {
       background-color: #f3f4f6;
@@ -275,7 +278,7 @@
     }
     .nav-links a.active,
     .nav-links a[aria-current="page"] {
-      background: #7653f5;
+      background-color: #7653f5;
       color: #ffffff;
       font-weight: 700;
     }
@@ -285,7 +288,7 @@
       justify-content: center;
       gap: 8px;
       padding: 8px 18px;
-      background: #fff3c4;
+      background-color: #fff3c4;
       color: #29232f;
       border: 2px solid #29232f;
       border-radius: 9999px;
@@ -315,18 +318,21 @@
         margin: 0;
         list-style: none;
       }
-      .nav-links li:last-child {
-        grid-column: 1 / -1;
-        justify-self: center;
+      .nav-links a {
+        padding: 8px 14px;
+        text-align: center;
       }
-      .nav-links a,
       .nav-links a.active,
       .nav-links a[aria-current="page"] {
-        width: auto;
-        height: auto;
-        padding: 8px 16px;
+        width: 58px;
+        height: 58px;
+        padding: 0;
         border-radius: 9999px;
-        text-align: center;
+      }
+      .nav-links li:last-child {
+        grid-column: 1 / -1;
+        width: auto;
+        justify-self: center;
       }
       .nav-progress-pill {
         align-self: center;
@@ -377,8 +383,8 @@
       <li><a href="lab.html">Lab</a></li>
       <li><a href="quiz.html">Quiz &amp; Comments</a></li>
     </ul>
-    <div class="nav-progress-pill">
-      <span>⭐</span>
+    <div class="nav-progress-pill" id="globalProgressPill" aria-live="polite">
+      <span aria-hidden="true">⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
   </nav>
