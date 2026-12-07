@@ -210,13 +210,149 @@
       .poster-stage { padding: 1rem; max-width: 100%; }
     }
   </style>
+  <style>
+    .nav-links a[href$="dashboard.html"],
+    .nav-links a[href$="learning.html"],
+    .nav-links li:has(a[href$="dashboard.html"]),
+    .nav-links li:has(a[href$="learning.html"]) {
+      display: none !important;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 28px;
+      background-color: #ffffff;
+      border-bottom: 1.5px solid #29232f;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      border-radius: 14px;
+      display: block;
+    }
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar .nav-links li {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .navbar .nav-links a {
+      text-decoration: none;
+      color: #29232f;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      padding: 8px 16px !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      border-radius: 9999px !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .navbar .nav-links a:hover {
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+    .navbar .nav-links a.active,
+    .navbar .nav-links a[aria-current="page"] {
+      background-color: #7653f5 !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      padding: 8px 16px !important;
+      width: auto !important;
+      height: auto !important;
+      border-radius: 9999px !important;
+    }
+    .nav-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background-color: #fff3c4;
+      color: #29232f;
+      border: 2px solid #29232f;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 12px;
+      }
+      .brand-logo {
+        align-self: center;
+      }
+      .navbar .nav-links {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 8px;
+        width: 100%;
+        justify-items: center;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .navbar .nav-links a,
+      .navbar .nav-links a.active,
+      .navbar .nav-links a[aria-current="page"] {
+        width: auto !important;
+        height: auto !important;
+        padding: 8px 16px !important;
+        border-radius: 9999px !important;
+        text-align: center;
+      }
+      .navbar .nav-links li:last-child {
+        grid-column: 1 / -1;
+        width: auto;
+        justify-self: center;
+      }
+      .nav-progress-pill {
+        align-self: center;
+      }
+    }
+  </style>
   <link rel="stylesheet" href="../css/lesson-player.css" />
   <link rel="stylesheet" href="../css/pip-chat.css" />
 </head>
 <body class="lab-page">
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
+        id="brandLogoImg"
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
         data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
@@ -230,11 +366,11 @@
       <li><a href="colour.html">Colour</a></li>
       <li><a href="typography.html">Typography</a></li>
       <li><a href="layout.html">Layout</a></li>
-      <li><a href="lab.html" class="active">Design Lab</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="lab.html" class="active" aria-current="page">Design Lab</a></li>
+      <li><a href="quiz.html">Quiz &amp; Comments</a></li>
     </ul>
-    <div class="nav-progress-pill">
-      <span>⭐</span>
+    <div class="nav-progress-pill" aria-label="Course progress">
+      <span aria-hidden="true">⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
   </nav>
