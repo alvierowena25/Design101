@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz & Feedback — Design101!</title>
+  <title>Quiz &amp; Feedback — Design101!</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
@@ -20,7 +20,13 @@
       background-attachment: fixed, fixed, fixed;
     }
 
-    .topbar {
+    .nav-links a[href$="dashboard.html"],
+    .nav-links a[href$="learning.html"],
+    .nav-links li:has(a[href$="dashboard.html"]),
+    .nav-links li:has(a[href$="learning.html"]) {
+      display: none !important;
+    }
+    .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
@@ -30,65 +36,122 @@
       gap: 24px;
       padding: 12px 28px;
       background-color: #ffffff;
-      border-bottom: 1px solid #e6e8ec;
+      border-bottom: 1.5px solid #29232f;
     }
-
     .brand-logo {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
-
     .brand-logo-img {
-      height: 48px;
+      height: 52px;
       width: auto;
-      border-radius: 12px;
+      border-radius: 14px;
       display: block;
     }
-
-    .topbar-nav {
+    .navbar .nav-links {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
-
-    .topbar-link {
+    .navbar .nav-links li {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .navbar .nav-links a {
       text-decoration: none;
-      color: #374151;
-      font-weight: 500;
+      color: #29232f;
+      font-weight: 600;
       font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      line-height: 1.25;
+      padding: 8px 16px !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      border-radius: 9999px !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
       white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-
-    .topbar-link:hover {
+    .navbar .nav-links a:hover {
       background-color: #f3f4f6;
       color: #111827;
     }
-
-    .topbar-link.is-active {
-      background-color: #7b61ff;
-      color: #ffffff;
-      font-weight: 600;
+    .navbar .nav-links a.active,
+    .navbar .nav-links a[aria-current="page"] {
+      background-color: #7653f5 !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      padding: 8px 16px !important;
+      width: auto !important;
+      height: auto !important;
+      border-radius: 9999px !important;
     }
-
-    .topbar-progress-pill {
+    .nav-progress-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 8px 16px;
+      padding: 8px 18px;
       background-color: #fff3c4;
-      color: #1f2937;
-      border: 1.5px solid #1f2937;
+      color: #29232f;
+      border: 2px solid #29232f;
       border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.92rem;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 12px;
+      }
+      .brand-logo {
+        align-self: center;
+      }
+      .navbar .nav-links {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 8px;
+        width: 100%;
+        justify-items: center;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .navbar .nav-links a,
+      .navbar .nav-links a.active,
+      .navbar .nav-links a[aria-current="page"] {
+        width: auto !important;
+        height: auto !important;
+        padding: 8px 16px !important;
+        border-radius: 9999px !important;
+        text-align: center;
+      }
+      .navbar .nav-links li:last-child {
+        grid-column: 1 / -1;
+        width: auto;
+        justify-self: center;
+      }
+      .nav-progress-pill {
+        align-self: center;
+      }
     }
 
     /* ===== GAME QUIZ STYLES ===== */
@@ -403,9 +466,10 @@
 <body>
   <div class="yeay-pop" id="yeayPop" aria-hidden="true">🎉 YEAY!! ✨</div>
 
-  <header class="topbar">
+  <nav class="navbar" aria-label="Main navigation">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
+        id="brandLogoImg"
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
         data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
@@ -413,20 +477,20 @@
         class="brand-logo-img"
       />
     </a>
-    <nav class="topbar-nav" aria-label="Primary Navigation">
-      <a href="../index.html" class="topbar-link">Home</a>
-      <a href="basics.html" class="topbar-link">Basics</a>
-      <a href="colour.html" class="topbar-link">Colour</a>
-      <a href="typography.html" class="topbar-link">Typography</a>
-      <a href="layout.html" class="topbar-link">Layout</a>
-      <a href="lab.html" class="topbar-link">Lab</a>
-      <a href="quiz.html" class="topbar-link is-active" aria-current="page">Quiz &amp; Comments</a>
-    </nav>
-    <div class="topbar-progress-pill" id="globalProgressPill" aria-live="polite">
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="basics.html">Basics</a></li>
+      <li><a href="colour.html">Colour</a></li>
+      <li><a href="typography.html">Typography</a></li>
+      <li><a href="layout.html">Layout</a></li>
+      <li><a href="lab.html">Lab</a></li>
+      <li><a href="quiz.html" class="active" aria-current="page">Quiz &amp; Comments</a></li>
+    </ul>
+    <div class="nav-progress-pill" aria-label="Course progress">
       <span aria-hidden="true">⭐</span>
       <span><span id="completedCount">0</span>/4 Lessons</span>
     </div>
-  </header>
+  </nav>
 
   <main class="container">
     <!-- Quiz Section -->
