@@ -1,12 +1,10 @@
 /* =========================================
    DESIGN101 RESPONSIVE.CSS
-   Clean Responsive Layout
    ========================================= */
 
 
 /* =========================
    TABLET
-   641px - 1023px
    ========================= */
 @media screen and (max-width: 1023px) {
 
@@ -19,52 +17,42 @@
     gap: 1rem;
   }
 
-  .split-studio {
-    grid-template-columns: 1fr !important;
-  }
-
   .hero h1 {
     font-size: 2rem;
   }
 
-  .brand-logo-img {
-    height: 40px;
+  .module-card {
+    padding: 1rem;
   }
 
-  .module-card {
-    padding: 1.2rem;
-  }
 }
 
 
 /* =========================
    MOBILE
-   <= 640px
    ========================= */
 @media screen and (max-width: 640px) {
 
   /* Top Bar */
 
   .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 10px;
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
     gap: 10px;
+    padding: 12px;
+    align-items: center;
   }
 
   .brand-logo {
-    flex: 0 0 auto;
+    justify-self: start;
   }
 
   .brand-logo-img {
-    height: 32px;
+    height: 34px;
   }
 
   .topbar-progress-pill {
-    flex: 0 0 auto;
+    justify-self: end;
     font-size: 0.75rem;
     padding: 6px 10px;
   }
@@ -72,12 +60,14 @@
   /* Navigation */
 
   .topbar-nav {
-    width: 100%;
+    grid-column: 1 / -1;
 
-    display: grid;
+    display: grid !important;
     grid-template-columns: repeat(3, 1fr);
 
     gap: 6px;
+
+    width: 100%;
   }
 
   .topbar-link {
@@ -85,23 +75,22 @@
     text-align: center;
 
     font-size: 0.8rem;
-    padding: 8px 5px;
+
+    padding: 8px 4px;
   }
 
-  /* Container */
+  /* Hero */
 
   .container {
     padding: 0.8rem;
   }
 
-  /* Hero */
-
   .hero {
-    padding: 1rem 0.2rem 1.5rem;
+    padding: 1rem 0.5rem 1.5rem;
   }
 
   .hero h1 {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     line-height: 1.2;
   }
 
@@ -121,8 +110,8 @@
   }
 
   .module-icon {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
   }
 
   .module-card h3 {
@@ -133,15 +122,15 @@
     font-size: 0.85rem;
   }
 
-  /* Floating Mascot */
+  /* Mascot */
 
   .paint-speech {
     display: none;
   }
 
   .paint-mascot-btn {
-    width: 48px;
-    height: 48px;
+    width: 45px;
+    height: 45px;
   }
 
   .paint-mascot-wrap {
@@ -149,32 +138,32 @@
     left: 8px;
   }
 
-  /* Music Button */
+  /* Music */
 
   .music-toggle-btn {
-    right: 8px;
     bottom: 8px;
+    right: 8px;
 
     font-size: 0.7rem;
-    padding: 0.4rem 0.65rem;
+    padding: 0.4rem 0.6rem;
   }
 
-  /* Reduce Decoration */
-
-  .clay-item {
-    opacity: 0.4;
-    transform: scale(0.65);
-  }
+  /* Decorations */
 
   .sparkle {
     display: none;
   }
+
+  .clay-item {
+    opacity: 0.4;
+    transform: scale(0.6);
+  }
+
 }
 
 
 /* =========================
    DESKTOP
-   >= 1024px
    ========================= */
 @media screen and (min-width: 1024px) {
 
