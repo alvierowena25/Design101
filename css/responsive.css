@@ -1,64 +1,196 @@
 /* =========================================
-   DESIGN101 - RESPONSIVE BREAKPOINTS
+   DESIGN101 RESPONSIVE.CSS
+   Mobile First
    ========================================= */
 
-/* Tablet */
-@media (min-width: 641px) and (max-width: 1023px) {
+
+/* =========================
+   TABLET
+   641px - 1023px
+   ========================= */
+@media screen and (min-width: 641px) and (max-width: 1023px) {
+
+  .container {
+    padding: 1.5rem;
+  }
 
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
   }
 
   .split-studio {
     grid-template-columns: 1fr !important;
   }
-}
 
-/* Mobile */
-@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 2.3rem;
+  }
 
-  .navbar {
-    padding: 0.75rem 1rem;
-    flex-wrap: wrap;
-    gap: 0.65rem;
+  .module-card {
+    padding: 1.4rem;
   }
 
   .brand-logo-img {
-    height: 36px;
+    height: 42px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+   <= 640px
+   ========================= */
+@media screen and (max-width: 640px) {
+
+  /* Top Bar */
+  .topbar {
+    padding: 10px 12px;
+    gap: 10px;
   }
 
-  .nav-links {
-    order: 3;
+  .brand-logo-img {
+    height: 30px;
+  }
+
+  .topbar-progress-pill {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+  }
+
+  /* Better Horizontal Menu */
+  .topbar-nav {
     width: 100%;
-    justify-content: flex-start;
+    order: 3;
+
+    display: flex;
+    flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 0.25rem;
+    overflow-y: hidden;
+    gap: 8px;
+
+    justify-content: flex-start;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  .bento-grid {
-    grid-template-columns: 1fr;
+  .topbar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+
+    font-size: 0.85rem;
+    padding: 8px 14px;
+  }
+
+  /* Container */
+  .container {
+    padding: 1rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 1.5rem 0.5rem 2rem;
   }
 
   .hero h1 {
-    font-size: 1.85rem;
+    font-size: 1.8rem;
+    line-height: 1.2;
   }
 
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  /* Cards */
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .module-card {
+    padding: 1.25rem;
+  }
+
+  .module-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+  }
+
+  .module-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .module-card p {
+    font-size: 0.85rem;
+  }
+
+  /* Workspace */
+  .workspace-panel {
+    padding: 1rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Buttons */
+  .btn {
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* Mascot */
   .paint-mascot-wrap {
-    bottom: 14px;
-    left: 14px;
+    bottom: 12px;
+    left: 12px;
   }
 
   .paint-mascot-btn {
-    width: 64px;
-    height: 64px;
+    width: 55px;
+    height: 55px;
   }
 
   .paint-speech {
-    max-width: 175px;
-    font-size: 0.78rem;
+    max-width: 140px;
+    font-size: 0.72rem;
   }
 
-  .clay-item {
-    transform: scale(0.72);
+  /* Music Button */
+  .music-toggle-btn {
+    right: 12px;
+    bottom: 12px;
+
+    font-size: 0.72rem;
+    padding: 0.45rem 0.7rem;
   }
+
+  /* Floating Decorations */
+  .clay-item {
+    transform: scale(0.65);
+  }
+
+  .sparkle {
+    display: none;
+  }
+}
+
+
+/* =========================
+   DESKTOP
+   >= 1024px
+   ========================= */
+@media screen and (min-width: 1024px) {
+
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
 }
