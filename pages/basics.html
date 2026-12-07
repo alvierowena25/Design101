@@ -264,7 +264,7 @@
       font-weight: 600;
       font-size: 0.95rem;
       line-height: 1.25;
-      padding: 8px 22px;
+      padding: 8px 16px;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
@@ -281,6 +281,10 @@
       background-color: #7653f5;
       color: #ffffff;
       font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      width: fit-content;
+      height: auto;
     }
     .nav-progress-pill {
       display: inline-flex;
@@ -318,14 +322,16 @@
         margin: 0;
         list-style: none;
       }
-      .nav-links a,
+      .nav-links a {
+        padding: 8px 14px;
+        text-align: center;
+      }
       .nav-links a.active,
       .nav-links a[aria-current="page"] {
-        width: auto;
-        height: auto;
-        padding: 8px 22px;
+        padding: 8px 20px;
         border-radius: 9999px;
-        text-align: center;
+        width: fit-content;
+        height: auto;
       }
       .nav-links li:last-child {
         grid-column: 1 / -1;
@@ -546,8 +552,8 @@
           <h3>05 · Breathing room ☁</h3>
           <p>Which card gives its message more breathing room?</p>
           <div class="bp-options">
-            <button class="bp-choice" type="button" data-correct="false"><span class="bp-sample" style="background:#fff4df;padding:2px">Art Club<br>Join us today!</span>Tightly packed text</button>
-            <button class="bp-choice" type="button" data-correct="true"><span class="bp-sample" style="background:#fff4df;padding:20px">Art Club<br>Join us today!</span>Generous space around text</button>
+            <button type="button" class="bp-choice" data-correct="false"><span class="bp-sample" style="background:#fff4df;padding:2px">Art Club<br>Join us today!</span>Tightly packed text</button>
+            <button type="button" class="bp-choice" data-correct="true"><span class="bp-sample" style="background:#fff4df;padding:20px">Art Club<br>Join us today!</span>Generous space around text</button>
           </div>
           <p class="bp-feedback" role="status">Choose your favourite solution.</p>
         </article>
@@ -556,8 +562,8 @@
           <h3>06 · Find the friends ♡</h3>
           <p>Which layout groups the event date with its time?</p>
           <div class="bp-options">
-            <button class="bp-choice" type="button" data-correct="true"><span class="bp-sample" style="background:#fff4df;padding:12px">Saturday · 10 AM<br>Art Club</span>Date and time together</button>
-            <button class="bp-choice" type="button" data-correct="false"><span class="bp-sample" style="background:#fff4df;padding:12px">Saturday<br>Art Club<br>10 AM</span>Date separated from time</button>
+            <button type="button" class="bp-choice" data-correct="true"><span class="bp-sample" style="background:#fff4df;padding:12px">Saturday · 10 AM<br>Art Club</span>Date and time together</button>
+            <button type="button" class="bp-choice" data-correct="false"><span class="bp-sample" style="background:#fff4df;padding:12px">Saturday<br>Art Club<br>10 AM</span>Date separated from time</button>
           </div>
           <p class="bp-feedback" role="status">Choose your favourite solution.</p>
         </article>
