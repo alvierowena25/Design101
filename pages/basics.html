@@ -225,19 +225,53 @@
       display: none !important;
     }
     .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 28px;
       background: #ffffff;
-      border-bottom: 2px solid #29232f;
+      border-bottom: 1.5px solid #29232f;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      border-radius: 14px;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
     .nav-links a {
       color: #29232f;
       text-decoration: none;
       font-weight: 600;
-      padding: 0.45rem 1.15rem;
-      border-radius: 999px;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      padding: 8px 16px;
+      border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-links a:hover {
+      background-color: #f3f4f6;
+      color: #111827;
     }
     .nav-links a.active,
     .nav-links a[aria-current="page"] {
@@ -246,23 +280,34 @@
       font-weight: 700;
     }
     .nav-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px;
       background: #fff3c4;
       color: #29232f;
       border: 2px solid #29232f;
-      border-radius: 999px;
+      border-radius: 9999px;
       font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     @media (max-width: 768px) {
       .navbar {
         flex-direction: column;
         align-items: center;
-        gap: 0.9rem;
-        padding: 1rem;
+        gap: 14px;
+        padding: 16px 12px;
+      }
+      .brand-logo {
+        align-self: center;
       }
       .nav-links {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.65rem 0.5rem;
+        gap: 10px 8px;
         width: 100%;
         justify-items: center;
         align-items: center;
@@ -274,8 +319,13 @@
         grid-column: 1 / -1;
         justify-self: center;
       }
-      .nav-links a {
-        padding: 0.45rem 1.15rem;
+      .nav-links a,
+      .nav-links a.active,
+      .nav-links a[aria-current="page"] {
+        width: auto;
+        height: auto;
+        padding: 8px 16px;
+        border-radius: 9999px;
         text-align: center;
       }
       .nav-progress-pill {
