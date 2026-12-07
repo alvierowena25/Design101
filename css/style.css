@@ -656,11 +656,11 @@ body.theme-quiz .pip-body { fill: var(--yellow-bg); }
 
     text-align: center !important;
 
-    font-size: 0.8rem !important;
+    font-size: 0.75rem !important;
 
-    padding: 8px 4px !important;
+    padding: 8px 2px !important;
 
-    white-space: normal !important;
+    white-space: nowrap !important;
   }
 
   /* Hero */
