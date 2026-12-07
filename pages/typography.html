@@ -689,11 +689,147 @@
       }
     }
   </style>
+  <style>
+    .nav-links a[href$="dashboard.html"],
+    .nav-links a[href$="learning.html"],
+    .nav-links li:has(a[href$="dashboard.html"]),
+    .nav-links li:has(a[href$="learning.html"]) {
+      display: none !important;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 28px;
+      background-color: #ffffff;
+      border-bottom: 1.5px solid #29232f;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      border-radius: 14px;
+      display: block;
+    }
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar .nav-links li {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .navbar .nav-links a {
+      text-decoration: none;
+      color: #29232f;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      padding: 8px 16px !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      border-radius: 9999px !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .navbar .nav-links a:hover {
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+    .navbar .nav-links a.active,
+    .navbar .nav-links a[aria-current="page"] {
+      background-color: #7653f5 !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      padding: 8px 16px !important;
+      width: auto !important;
+      height: auto !important;
+      border-radius: 9999px !important;
+    }
+    .nav-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background-color: #fff3c4;
+      color: #29232f;
+      border: 2px solid #29232f;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 12px;
+      }
+      .brand-logo {
+        align-self: center;
+      }
+      .navbar .nav-links {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 8px;
+        width: 100%;
+        justify-items: center;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .navbar .nav-links a,
+      .navbar .nav-links a.active,
+      .navbar .nav-links a[aria-current="page"] {
+        width: auto !important;
+        height: auto !important;
+        padding: 8px 16px !important;
+        border-radius: 9999px !important;
+        text-align: center;
+      }
+      .navbar .nav-links li:last-child {
+        grid-column: 1 / -1;
+        width: auto;
+        justify-self: center;
+      }
+      .nav-progress-pill {
+        align-self: center;
+      }
+    }
+  </style>
 </head>
 <body>
   <nav class="navbar" aria-label="Main navigation">
     <a href="../index.html" class="brand-logo" aria-label="Design101 Home">
       <img
+        id="brandLogoImg"
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
         data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
@@ -708,7 +844,7 @@
       <li><a href="typography.html" class="active" aria-current="page">Typography</a></li>
       <li><a href="layout.html">Layout</a></li>
       <li><a href="lab.html">Lab</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="quiz.html">Quiz &amp; Comments</a></li>
     </ul>
     <div class="nav-progress-pill" aria-label="Course progress">
       <span aria-hidden="true">⭐</span>
@@ -992,101 +1128,6 @@
       if (sizeSlider) sizeSlider.addEventListener('input', updateSpecimen);
       if (leadingSlider) leadingSlider.addEventListener('input', updateSpecimen);
       updateSpecimen();
-
-      const completeTypoBtn = document.getElementById('completeTypoBtn');
-      if (completeTypoBtn) {
-        completeTypoBtn.addEventListener('click', function () {
-          if (window.Design101 && typeof window.Design101.markLessonComplete === 'function') {
-            window.Design101.markLessonComplete('typography');
-          }
-          const countEl = document.getElementById('completedCount');
-          if (countEl) {
-            const current = parseInt(countEl.textContent, 10) || 0;
-            if (current < 1) countEl.textContent = '1';
-          }
-          completeTypoBtn.textContent = '✓ Lesson Completed';
-        });
-      }
-
-      const typoYtFrame = document.getElementById('typoYtFrame');
-      const typoVideoTitle = document.getElementById('typoVideoTitle');
-
-      function setTypoVideo(videoId, title) {
-        const embedUrl = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?playsinline=1';
-        if (window.LessonVideo && typeof window.LessonVideo.show === 'function' && typoYtFrame) {
-          window.LessonVideo.show(typoYtFrame, embedUrl, title);
-        } else if (typoYtFrame) {
-          typoYtFrame.setAttribute('data-video', videoId);
-          typoYtFrame.innerHTML =
-            '<iframe src="' + embedUrl +
-            '" title="' + title.replace(/"/g, '&quot;') +
-            '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-        }
-        if (typoVideoTitle) {
-          typoVideoTitle.textContent = title;
-        }
-        if (window.Design101 && typeof window.Design101.pipSay === 'function') {
-          window.Design101.pipSay('Playing "' + title + '"!');
-        }
-      }
-
-      document.querySelectorAll('.play-btn-compact[data-video-id]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const videoId = btn.getAttribute('data-video-id');
-          const title = btn.getAttribute('data-video-title') || 'Lesson video';
-          if (videoId) {
-            setTypoVideo(videoId, title);
-          }
-        });
-      });
-
-      const expandRefBtn = document.getElementById('expandRefBtn');
-      const previewDialog = document.getElementById('lessonReferencePreview');
-      const previewImg = document.getElementById('lessonReferencePreviewImg');
-      const closePreviewBtn = document.getElementById('closePreviewBtn');
-
-      if (expandRefBtn) {
-        expandRefBtn.addEventListener('click', async function () {
-          const frame = document.getElementById('lessonReferenceFrame');
-          const img = frame ? frame.querySelector('img') : null;
-          try {
-            if (frame && frame.requestFullscreen) {
-              await frame.requestFullscreen();
-              return;
-            }
-          } catch (e) {}
-          if (previewDialog && previewImg && img) {
-            previewImg.src = img.currentSrc || img.src;
-            if (typeof previewDialog.showModal === 'function') {
-              previewDialog.showModal();
-            }
-          }
-        });
-      }
-
-      if (closePreviewBtn && previewDialog) {
-        closePreviewBtn.addEventListener('click', function () {
-          previewDialog.close();
-        });
-      }
-
-      const expandVideoBtn = document.getElementById('expandVideoBtn');
-      if (expandVideoBtn) {
-        expandVideoBtn.addEventListener('click', async function () {
-          const player = document.querySelector('#typoYtFrame iframe');
-          if (!player) return;
-          try {
-            if (player.requestFullscreen) {
-              await player.requestFullscreen();
-              return;
-            }
-            if (player.webkitRequestFullscreen) {
-              player.webkitRequestFullscreen();
-              return;
-            }
-          } catch (e) {}
-        });
-      }
     })();
   </script>
 </body>
