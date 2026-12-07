@@ -43,143 +43,81 @@
    ========================= */
 @media screen and (max-width: 640px) {
 
-  /* Top Bar */
   .topbar {
-    padding: 10px 12px;
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
   }
 
   .brand-logo-img {
-    height: 30px;
+    height: 40px;
   }
 
   .topbar-progress-pill {
-    font-size: 0.75rem;
-    padding: 6px 10px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
   }
 
-  /* Better Horizontal Menu */
   .topbar-nav {
-    width: 100%;
-    order: 3;
-
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
     gap: 8px;
-
-    justify-content: flex-start;
-
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .topbar-nav::-webkit-scrollbar {
-    display: none;
+    width: 100%;
   }
 
   .topbar-link {
-    flex: 0 0 auto;
-    white-space: nowrap;
-
     font-size: 0.85rem;
-    padding: 8px 14px;
+    padding: 8px 12px;
+    text-align: center;
   }
 
-  /* Container */
   .container {
     padding: 1rem;
   }
 
-  /* Hero */
   .hero {
-    padding: 1.5rem 0.5rem 2rem;
+    padding-top: 1rem;
   }
 
   .hero h1 {
     font-size: 1.8rem;
-    line-height: 1.2;
   }
 
   .hero p {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 
-  /* Cards */
   .bento-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
   .module-card {
-    padding: 1.25rem;
-  }
-
-  .module-icon {
-    width: 60px;
-    height: 60px;
-    font-size: 1.6rem;
-  }
-
-  .module-card h3 {
-    font-size: 1.2rem;
-  }
-
-  .module-card p {
-    font-size: 0.85rem;
-  }
-
-  /* Workspace */
-  .workspace-panel {
     padding: 1rem;
   }
 
-  .section-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  /* Buttons */
-  .btn {
-    width: auto;
-    max-width: 100%;
-    text-align: center;
-  }
-
-  /* Mascot */
-  .paint-mascot-wrap {
-    bottom: 12px;
-    left: 12px;
+  .module-icon {
+    width: 56px;
+    height: 56px;
   }
 
   .paint-mascot-btn {
-    width: 55px;
-    height: 55px;
+    width: 50px;
+    height: 50px;
   }
 
   .paint-speech {
-    max-width: 140px;
-    font-size: 0.72rem;
-  }
-
-  /* Music Button */
-  .music-toggle-btn {
-    right: 12px;
-    bottom: 12px;
-
-    font-size: 0.72rem;
-    padding: 0.45rem 0.7rem;
-  }
-
-  /* Floating Decorations */
-  .clay-item {
-    transform: scale(0.65);
-  }
-
-  .sparkle {
     display: none;
   }
+
+  .music-toggle-btn {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.7rem;
+  }
+
 }
 
 
