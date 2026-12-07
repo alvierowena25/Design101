@@ -601,3 +601,140 @@ body.theme-quiz .pip-body { fill: var(--yellow-bg); }
     font-size: 0.82rem;
   }
 }
+
+/* =========================================
+   UNIVERSAL RESPONSIVE FIX
+   ========================================= */
+
+/* Tablet */
+@media (max-width: 1023px) {
+
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+  /* Navigation */
+
+  .navbar,
+  .topbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+
+  .brand-logo-img {
+    height: 34px !important;
+  }
+
+  .nav-progress-pill,
+  .topbar-progress-pill {
+    font-size: 0.75rem !important;
+    padding: 6px 10px !important;
+  }
+
+  .nav-links,
+  .topbar-nav {
+    width: 100% !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+
+    gap: 6px !important;
+  }
+
+  .nav-links a,
+  .topbar-link {
+    width: 100% !important;
+
+    text-align: center !important;
+
+    font-size: 0.8rem !important;
+
+    padding: 8px 4px !important;
+
+    white-space: normal !important;
+  }
+
+  /* Hero */
+
+  .hero {
+    padding: 1rem 0.5rem 1.5rem !important;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero p {
+    font-size: 0.9rem !important;
+  }
+
+  /* Cards */
+
+  .bento-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .module-card {
+    padding: 1rem !important;
+  }
+
+  .module-icon {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  .module-card h3 {
+    font-size: 1.15rem !important;
+  }
+
+  .module-card p {
+    font-size: 0.85rem !important;
+  }
+
+  /* Workspace */
+
+  .workspace-panel {
+    padding: 1rem !important;
+  }
+
+  /* Mascot */
+
+  .paint-speech {
+    display: none !important;
+  }
+
+  .paint-mascot-btn {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  /* Music button */
+
+  .music-toggle-btn {
+    font-size: 0.75rem !important;
+    padding: 0.4rem 0.7rem !important;
+  }
+
+  /* Reduce clutter */
+
+  .sparkle {
+    display: none !important;
+  }
+
+  .clay-item {
+    opacity: 0.4 !important;
+    transform: scale(0.65) !important;
+  }
+
+}
