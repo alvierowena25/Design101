@@ -47,8 +47,11 @@
       color: #374151;
       font-weight: 500;
       font-size: 0.95rem;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: background-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
@@ -68,7 +71,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 16px;
+      padding: 8px 18px;
       background-color: #fff3c4;
       color: #1f2937;
       border: 1.5px solid #1f2937;
@@ -78,18 +81,58 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+
+    @media (max-width: 768px) {
+      .topbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .brand-logo {
+        align-self: flex-start;
+      }
+
+      .topbar-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 8px;
+        width: 100%;
+        justify-items: center;
+        align-items: center;
+      }
+
+      .topbar-link {
+        width: 100%;
+        max-width: 140px;
+        padding: 8px 14px;
+        text-align: center;
+      }
+
+      .topbar-link:last-child {
+        grid-column: 1 / -1;
+        width: auto;
+        max-width: none;
+        justify-self: center;
+      }
+
+      .topbar-progress-pill {
+        align-self: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a href="index.html" class="brand-logo" aria-label="Design101 Home">
       <img
+        id="brandLogoImg"
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
         data-local="assets/Logo Design101.jpeg"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
-        onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = this.dataset.fallback; } else if (!this.dataset.triedLocal && this.dataset.local) { this.dataset.triedLocal = '1'; this.src = this.dataset.local; }"
       />
     </a>
 
@@ -206,11 +249,26 @@
                 <stop offset="50%" stop-color="#6EE7B7" />
                 <stop offset="100%" stop-color="#059669" />
               </linearGradient>
+              <linearGradient id="clayLayoutGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF5" />
+                <stop offset="50%" stop-color="#FFD166" />
+                <stop offset="100%" stop-color="#E09F3E" />
+              </linearGradient>
+              <linearGradient id="clayLayoutPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF0F5" />
+                <stop offset="50%" stop-color="#FF8FA3" />
+                <stop offset="100%" stop-color="#D94E78" />
+              </linearGradient>
+              <linearGradient id="clayLayoutLavender" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5F3FF" />
+                <stop offset="50%" stop-color="#A78BFA" />
+                <stop offset="100%" stop-color="#6D28D9" />
+              </linearGradient>
             </defs>
             <rect x="10" y="10" width="20" height="26" rx="7" fill="url(#clayMint)" />
-            <rect x="34" y="10" width="20" height="16" rx="7" fill="url(#clayGold)" />
-            <rect x="10" y="40" width="20" height="14" rx="7" fill="url(#clayPink)" />
-            <rect x="34" y="30" width="20" height="24" rx="7" fill="url(#clayLavender)" />
+            <rect x="34" y="10" width="20" height="16" rx="7" fill="url(#clayLayoutGold)" />
+            <rect x="10" y="40" width="20" height="14" rx="7" fill="url(#clayLayoutPink)" />
+            <rect x="34" y="30" width="20" height="24" rx="7" fill="url(#clayLayoutLavender)" />
           </svg>
         </div>
         <h3>Layout</h3>
@@ -245,10 +303,22 @@
       <a href="pages/quiz.html" class="module-card card-lavender reveal">
         <div class="module-icon clay-card-icon" aria-hidden="true">
           <svg width="48" height="48" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="clayTrophyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF5" />
+                <stop offset="50%" stop-color="#FFD166" />
+                <stop offset="100%" stop-color="#E09F3E" />
+              </linearGradient>
+              <linearGradient id="clayTrophyBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5F3FF" />
+                <stop offset="50%" stop-color="#A78BFA" />
+                <stop offset="100%" stop-color="#6D28D9" />
+              </linearGradient>
+            </defs>
             <path d="M18 16 H11 C9 16, 9 28, 18 29 M46 16 H53 C55 16, 55 28, 46 29" fill="none" stroke="#E09F3E" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M18 12 H46 V26 C46 35, 39 41, 32 41 C25 41, 18 35, 18 26 Z" fill="url(#clayGold)" />
+            <path d="M18 12 H46 V26 C46 35, 39 41, 32 41 C25 41, 18 35, 18 26 Z" fill="url(#clayTrophyGold)" />
             <rect x="28" y="40" width="8" height="9" rx="3" fill="#E09F3E" />
-            <rect x="20" y="48" width="24" height="7" rx="3.5" fill="url(#clayLavender)" />
+            <rect x="20" y="48" width="24" height="7" rx="3.5" fill="url(#clayTrophyBase)" />
             <polygon points="32,18 34,24 40,24 35,28 37,33 32,30 27,33 29,28 24,24 30,24" fill="#FFFFFF" opacity="0.9" />
           </svg>
         </div>
@@ -260,5 +330,21 @@
   </main>
 
   <script src="js/main.js"></script>
+  <script>
+    (() => {
+      const logo = document.getElementById('brandLogoImg');
+      if (logo) {
+        logo.addEventListener('error', () => {
+          if (!logo.dataset.triedFallback && logo.dataset.fallback) {
+            logo.dataset.triedFallback = '1';
+            logo.src = logo.dataset.fallback;
+          } else if (!logo.dataset.triedLocal && logo.dataset.local) {
+            logo.dataset.triedLocal = '1';
+            logo.src = logo.dataset.local;
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
