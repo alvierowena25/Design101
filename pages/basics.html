@@ -218,7 +218,6 @@
     }
   </style>
   <style>
-    /* Match Home & Quiz & Comments navigation bar and mobile layout */
     .nav-links a[href$="dashboard.html"],
     .nav-links a[href$="learning.html"],
     .nav-links li:has(a[href$="dashboard.html"]),
@@ -696,8 +695,8 @@
       function preview() {
         poster.style.color = c.value === 'high' ? '#49384f' : '#d6b4c5';
         poster.querySelector('h3').style.fontSize = h.value === 'strong' ? '2rem' : '1rem';
-        poster.style.textAlign = a.value === 'left' ? 'left' : 'center';
         poster.querySelector('p').style.textAlign = a.value === 'left' ? 'left' : 'right';
+        poster.querySelector('h3').style.textAlign = a.value === 'left' ? 'left' : 'center';
       }
       [c, h, a].forEach(el => el.addEventListener('change', preview));
       root.querySelector('#bpCheck').addEventListener('click', () => {
