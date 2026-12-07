@@ -831,7 +831,7 @@
       <img
         id="brandLogoImg"
         src="https://drive.google.com/thumbnail?id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN&sz=w400"
-        data-local="https://drive.google.com/thumbnail?sz=w1920&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
+        data-local="../assets/Logo Design101.jpeg"
         data-fallback="https://drive.google.com/uc?export=view&id=1shzBzU8owKcI-NVXRPeTTuBjo9nml9BN"
         alt="Design101 Logo"
         class="brand-logo-img"
@@ -997,6 +997,7 @@
           <h3>Editorial &amp; Display Backdrop</h3>
           <div class="media-frame" id="lessonReferenceFrame">
             <img
+              id="lessonReferenceImg"
               src="https://drive.google.com/thumbnail?id=1yEv9jtLVWyqnJWcHgoeoaM__mSLdH-w1&sz=w1000"
               data-local="https://drive.google.com/thumbnail?id=1yEv9jtLVWyqnJWcHgoeoaM__mSLdH-w1&sz=w1920"
               data-fallback="https://drive.google.com/uc?export=view&id=1yEv9jtLVWyqnJWcHgoeoaM__mSLdH-w1"
@@ -1016,6 +1017,7 @@
           <div class="media-frame">
             <div id="typoYtFrame" class="lesson-player" data-video="KuqIBiin3Ys">
               <iframe
+                id="typoYtIframe"
                 src="https://www.youtube.com/embed/KuqIBiin3Ys?playsinline=1"
                 title="Typography Tutorial: Font Pairing, Styles, and Hierarchy"
                 referrerpolicy="strict-origin-when-cross-origin"
@@ -1060,7 +1062,7 @@
             <tr>
               <td><span class="badge-status badge-pink">basics.html</span></td>
               <td><strong>Typography tutorial Photoshop</strong></td>
-              <td>It shows how to choose fonts, adjust text size, change colours, and arrange text to create an attractive and clear design.</td>
+              <td>Choosing fonts, text size, colours, and text arrangement</td>
               <td>
                 <button
                   type="button"
@@ -1073,7 +1075,7 @@
             <tr>
               <td><span class="badge-status badge-mint">layout.html</span></td>
               <td><strong>The ULTIMATE Guide To Typography For Beginners</strong></td>
-              <td>It helps beginners understand how to make text look attractive, clear, and easy to read.</td>
+              <td>Making text attractive, clear, and easy to read</td>
               <td>
                 <button
                   type="button"
@@ -1100,6 +1102,29 @@
   <script src="../js/pip-chat.js"></script>
   <script>
     (function () {
+      const logo = document.getElementById('brandLogoImg');
+      if (logo) {
+        logo.addEventListener('error', () => {
+          if (!logo.dataset.triedFallback && logo.dataset.fallback) {
+            logo.dataset.triedFallback = '1';
+            logo.src = logo.dataset.fallback;
+          } else if (!logo.dataset.triedLocal && logo.dataset.local) {
+            logo.dataset.triedLocal = '1';
+            logo.src = logo.dataset.local;
+          }
+        });
+      }
+
+      const refImg = document.getElementById('lessonReferenceImg');
+      if (refImg) {
+        refImg.addEventListener('error', () => {
+          if (!refImg.dataset.triedFallback && refImg.dataset.fallback) {
+            refImg.dataset.triedFallback = '1';
+            refImg.src = refImg.dataset.fallback;
+          }
+        });
+      }
+
       const fontSelect = document.getElementById('headingFontSelect');
       const sizeSlider = document.getElementById('sizeSlider');
       const leadingSlider = document.getElementById('leadingSlider');
@@ -1128,6 +1153,82 @@
       if (sizeSlider) sizeSlider.addEventListener('input', updateSpecimen);
       if (leadingSlider) leadingSlider.addEventListener('input', updateSpecimen);
       updateSpecimen();
+
+      const completeBtn = document.getElementById('completeTypoBtn');
+      if (completeBtn) {
+        completeBtn.addEventListener('click', () => {
+          window.Design101?.markLessonComplete?.('typography');
+          completeBtn.textContent = '✓ Completed!';
+        });
+      }
+
+      const videoHost = document.getElementById('typoYtFrame');
+      const videoTitleEl = document.getElementById('typoVideoTitle');
+      function playVideoById(videoId, title) {
+        if (!videoHost || !videoId) return;
+        const embedUrl = `https://www.youtube.com/embed/${videoId}?playsinline=1`;
+        if (videoTitleEl && title) videoTitleEl.textContent = title;
+        try {
+          if (window.LessonVideo && typeof window.LessonVideo.show === 'function') {
+            window.LessonVideo.show(videoHost, embedUrl, title);
+            if (videoHost.querySelector('iframe')) return;
+          }
+        } catch (err) {}
+        const iframe = document.createElement('iframe');
+        iframe.src = embedUrl;
+        iframe.title = title || 'Typography Lesson Video';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        videoHost.replaceChildren(iframe);
+        window.Design101?.pipSay?.(`Playing "${title}"!`);
+      }
+
+      document.querySelectorAll('.play-btn-compact').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playVideoById(btn.dataset.videoId, btn.dataset.videoTitle);
+        });
+      });
+
+      const expandRefBtn = document.getElementById('expandRefBtn');
+      const refFrame = document.getElementById('lessonReferenceFrame');
+      const previewDialog = document.getElementById('lessonReferencePreview');
+      const previewImg = document.getElementById('lessonReferencePreviewImg');
+      const closePreviewBtn = document.getElementById('closePreviewBtn');
+
+      if (expandRefBtn && refFrame && refImg) {
+        expandRefBtn.addEventListener('click', async () => {
+          try {
+            if (refFrame.requestFullscreen) {
+              await refFrame.requestFullscreen();
+              return;
+            }
+          } catch (err) {}
+          if (previewDialog && previewImg) {
+            previewImg.src = refImg.currentSrc || refImg.src;
+            if (previewDialog.showModal) previewDialog.showModal();
+            else previewDialog.setAttribute('open', '');
+          }
+        });
+      }
+
+      if (closePreviewBtn && previewDialog) {
+        closePreviewBtn.addEventListener('click', () => {
+          if (previewDialog.close) previewDialog.close();
+          else previewDialog.removeAttribute('open');
+        });
+      }
+
+      const expandVideoBtn = document.getElementById('expandVideoBtn');
+      if (expandVideoBtn && videoHost) {
+        expandVideoBtn.addEventListener('click', async () => {
+          try {
+            if (videoHost.requestFullscreen) {
+              await videoHost.requestFullscreen();
+            }
+          } catch (err) {}
+        });
+      }
     })();
   </script>
 </body>
