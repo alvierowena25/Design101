@@ -1,6 +1,6 @@
 /* =========================================
    DESIGN101 RESPONSIVE.CSS
-   Mobile First
+   Clean Responsive Layout
    ========================================= */
 
 
@@ -8,10 +8,10 @@
    TABLET
    641px - 1023px
    ========================= */
-@media screen and (min-width: 641px) and (max-width: 1023px) {
+@media screen and (max-width: 1023px) {
 
   .container {
-    padding: 1.5rem;
+    padding: 1rem;
   }
 
   .bento-grid {
@@ -24,15 +24,15 @@
   }
 
   .hero h1 {
-    font-size: 2.3rem;
-  }
-
-  .module-card {
-    padding: 1.4rem;
+    font-size: 2rem;
   }
 
   .brand-logo-img {
-    height: 42px;
+    height: 40px;
+  }
+
+  .module-card {
+    padding: 1.2rem;
   }
 }
 
@@ -43,56 +43,77 @@
    ========================= */
 @media screen and (max-width: 640px) {
 
+  /* Top Bar */
+
   .topbar {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding: 12px;
+
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    flex: 0 0 auto;
   }
 
   .brand-logo-img {
-    height: 40px;
+    height: 32px;
   }
 
   .topbar-progress-pill {
-    font-size: 0.8rem;
-    padding: 6px 12px;
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+    padding: 6px 10px;
   }
 
+  /* Navigation */
+
   .topbar-nav {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: center;
-    gap: 8px;
     width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 6px;
   }
 
   .topbar-link {
-    font-size: 0.85rem;
-    padding: 8px 12px;
+    width: 100%;
     text-align: center;
+
+    font-size: 0.8rem;
+    padding: 8px 5px;
   }
+
+  /* Container */
 
   .container {
-    padding: 1rem;
+    padding: 0.8rem;
   }
 
+  /* Hero */
+
   .hero {
-    padding-top: 1rem;
+    padding: 1rem 0.2rem 1.5rem;
   }
 
   .hero h1 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
+    line-height: 1.2;
   }
 
   .hero p {
     font-size: 0.9rem;
   }
 
+  /* Cards */
+
   .bento-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.8rem;
   }
 
   .module-card {
@@ -100,24 +121,54 @@
   }
 
   .module-icon {
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
   }
 
-  .paint-mascot-btn {
-    width: 50px;
-    height: 50px;
+  .module-card h3 {
+    font-size: 1.1rem;
   }
+
+  .module-card p {
+    font-size: 0.85rem;
+  }
+
+  /* Floating Mascot */
 
   .paint-speech {
     display: none;
   }
 
-  .music-toggle-btn {
-    font-size: 0.75rem;
-    padding: 0.4rem 0.7rem;
+  .paint-mascot-btn {
+    width: 48px;
+    height: 48px;
   }
 
+  .paint-mascot-wrap {
+    bottom: 8px;
+    left: 8px;
+  }
+
+  /* Music Button */
+
+  .music-toggle-btn {
+    right: 8px;
+    bottom: 8px;
+
+    font-size: 0.7rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  /* Reduce Decoration */
+
+  .clay-item {
+    opacity: 0.4;
+    transform: scale(0.65);
+  }
+
+  .sparkle {
+    display: none;
+  }
 }
 
 
